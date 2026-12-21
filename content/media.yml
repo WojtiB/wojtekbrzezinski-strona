@@ -11,9 +11,14 @@ series:
     desc:
       pl: Rozmowy z naukowcami o przyrodzie, technologii i przyszłości. O tym, czego dowiadujemy się o świecie i jak zmienia go działalność człowieka. Od odległych gwiazd po organizmy żyjące tuż pod naszymi stopami.
       en: Conversations with scientists about nature, technology and the future. About what we're discovering and how human activity is changing the world, from distant stars to the organisms living beneath our feet.
+    image: milego-antropocenu.webp   # grafika tytułowa ze strony cyklu w „Tygodniku Powszechnym”
+    image_source: "https://www.tygodnikpowszechny.pl/sites/default/files/styles/display_desktop/public/2024-07/antropocen_brzezinski.jpg.webp?h=94bf0554&itok=OkPEmnvW"
     links:
-      - { label: { pl: "„Tygodnik Powszechny”", en: "Tygodnik Powszechny" }, url: "https://www.tygodnikpowszechny.pl/autor/wojciech-brzezinski-139" }
+      - { label: { pl: "Strona cyklu w „Tygodniku Powszechnym”", en: "Series page at Tygodnik Powszechny" }, url: "https://www.tygodnikpowszechny.pl/milego-antropocenu-podcast" }
     episodes_from_archive: "Miłego antropocenu!"   # odcinki = teksty z data/articles.json z tym cyklem
+    funding:
+      pl: Projekt dofinansowany ze środków budżetu państwa przyznanych przez Ministra Nauki i Szkolnictwa Wyższego w ramach programu „Społeczna Odpowiedzialność Nauki II”.
+      en: "The project was co-funded from the state budget by the Polish Minister of Science and Higher Education under the programme Społeczna Odpowiedzialność Nauki II."
     partners: []
   - slug: horyzont-zdarzen
     title: "Horyzont zdarzeń"

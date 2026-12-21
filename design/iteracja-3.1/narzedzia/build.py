@@ -137,19 +137,19 @@ for a in raw:
         continue
     ov = overrides.get(a['url']) if isinstance(overrides.get(a['url']), dict) else {}
     title = re.sub(r'^Algorytmy demokracji 2023:\s*', 'Algorytmy demokracji 2023: ', a['title'])
-    m = re.search(r'\s*\[(Miłego antropocenu!) #(\d+)\]\s*$', title)
+    m = re.search(r'\s*\[(Miłego antropocenu!) #(\d+)\]\s*$', title) or re.search(r'^(Miłego antropocenu!) \(#(\d+)\)\s*', title)
     kind = 'podcast' if (m or a.get('kind') == 'podcast') else (a.get('kind') or 'article')
     people = a.get('people') or []
     coauthors = ov.get('coauthors', a.get('coauthors', [] if kind == 'podcast' else people))
     guests = ov.get('guests', a.get('guests', people if kind == 'podcast' else []))
-    base = slugify(re.sub(r'\s*\[.*?\]\s*$', '', title)) or 'tekst'
+    base = slugify(re.sub(r'^Miłego antropocenu! \(#\d+\)\s*', '', re.sub(r'\s*\[.*?\]\s*$', '', title))) or 'tekst'
     slug = base
     if slug in seen:
         slug = base + '-' + hashlib.md5(a['url'].encode()).hexdigest()[:5]
     seen.add(slug)
     series = a.get('series') or (m.group(1) if m else ('WybierAI: algorytmy demokracji' if title.startswith('Algorytmy demokracji 2023') else ''))
     ARTS.append({
-        'slug': slug, 'url': a['url'], 'title': title, 'display_title': re.sub(r'\s*\[Miłego antropocenu! #\d+\]\s*$', '', title),
+        'slug': slug, 'url': a['url'], 'title': title, 'display_title': re.sub(r'^Miłego antropocenu! \(#\d+\)\s*', '', re.sub(r'\s*\[Miłego antropocenu! #\d+\]\s*$', '', title)),
         'title_en': ov.get('title_en', ''), 'summary_en': ov.get('lead_en', ''), 'lead': a.get('lead') or '',
         'outlet': a.get('outlet', ''), 'date': (a.get('date') or '')[:10], 'kind': kind, 'topics': ov.get('topics', a.get('topics') or []),
         'coauthors': coauthors, 'guests': guests, 'interviewees': ov.get('interviewees', a.get('interviewees', [])),
@@ -324,7 +324,7 @@ def p_home():
         feat = f'''<section class="section wrap" aria-labelledby="feat"><div class="section-head"><p class="label" id="feat">{t('Na pierwszym planie', 'In focus')}</p></div>
 <div class="feature"><a href="{U('book', slug=b['slug'])}"><img class="cover" src="{A(b['cover'])}" alt="{t('Okładka książki', 'Book cover')}: {e(b['title'])}" width="376" height="531"></a>
 <div><p class="label">{t('Książka', 'Book')} · {b['year']}</p><h2 lang="pl"><a href="{U('book', slug=b['slug'])}">{e(b['title'])}</a></h2>{f'<p class="sub" lang="pl">{e(b["subtitle"])}</p>' if b.get('subtitle') else ''}
-<p class="desc">{e(book_short(b))}</p><p class="meta">{t('z Agatą Kaźmierską', 'with Agata Kaźmierska')} · {e(b['publisher'])}{'' if LANG == 'pl' else ' · <span class="lang">In Polish</span>'}</p>
+<p class="desc">{e(book_short(b))}</p><p class="meta">{t('z Agatą Kaźmierską', 'with Agata Kaźmierska')} · {e(tr(b['publisher']))}{'' if LANG == 'pl' else ' · <span class="lang">In Polish</span>'}</p>
 <p style="margin:16px 0 0"><a class="more" href="{U('book', slug=b['slug'])}">{t('O książce', 'About the book')} →</a></p></div></div></section>'''
     latest = ''.join(entry(kind_label(a) + ' · ' + e(a['outlet']), art_title(a), art_meta(a, outlet=False)) for a in ARTS[:5])
     body = f'''<section class="hero wrap"><div>
@@ -490,7 +490,7 @@ def p_books():
     for b in books:
         note = f'<p style="margin:12px 0 0"><span class="label special">{e(tr(b["note"]))}</span></p>' if b.get('note') else ''
         rows += f'''<article class="book"><a href="{U('book', slug=b['slug'])}"><img class="cover" src="{A(b['cover'])}" alt="{t('Okładka', 'Cover')}: {e(b['title'])}" width="376" height="531"></a><div>
-<p class="label">{e(b['publisher'])} · {b['year']}</p><h2 lang="pl"><a href="{U('book', slug=b['slug'])}">{e(b['title'])}</a></h2>{f'<p class="sub" lang="pl">{e(b["subtitle"])}</p>' if b.get('subtitle') else ''}
+<p class="label">{e(tr(b['publisher']))} · {b['year']}</p><h2 lang="pl"><a href="{U('book', slug=b['slug'])}">{e(b['title'])}</a></h2>{f'<p class="sub" lang="pl">{e(b["subtitle"])}</p>' if b.get('subtitle') else ''}
 <p style="margin:16px 0 0;max-width:40em">{e(book_short(b))}</p><p class="meta">{t('z Agatą Kaźmierską', 'with Agata Kaźmierska')}{'' if LANG == 'pl' else ' · <span class="lang">In Polish</span>'}</p>{note}
 <p style="margin:16px 0 0"><a class="more" href="{U('book', slug=b['slug'])}">{t('O książce', 'About the book')} →</a></p></div></article>'''
     tl = ''.join(dated_row(str(x.get('year', '')), f'<span class="t">{e(x["title"])} — {t("polski przekład", "Polish translation")}</span>', e(tr(x['desc']))) for x in translations)
@@ -502,7 +502,7 @@ def p_book(b):
     global DEPTH
     DEPTH = 2
     ed = (b.get('editions') or [{}])[0] if b.get('editions') else {}
-    facts = f'<dt>{t("Autorzy", "Authors")}</dt><dd>{e(", ".join(b["authors"]))}</dd><dt>{t("Wydawca", "Publisher")}</dt><dd>{e(b["publisher"])}</dd>'
+    facts = f'<dt>{t("Autorzy", "Authors")}</dt><dd>{e(", ".join(b["authors"]))}</dd><dt>{t("Wydawca", "Publisher")}</dt><dd>{e(tr(b["publisher"]))}</dd>'
     facts += f'<dt>{t("Rok wydania", "Published")}</dt><dd>{fdate(ed["date"]) if ed.get("date") else b["year"]}</dd>'
     if ed.get('pages'):
         facts += f'<dt>{t("Liczba stron", "Pages")}</dt><dd>{ed["pages"]}</dd>'
@@ -634,6 +634,12 @@ def p_av():
     return page('av', t('Audio i wideo', 'Audio & Video'), body)
 
 
+def series_visual(s):
+    if s.get('image') and os.path.exists(os.path.join(OUT, 'assets', s['image'])):
+        return f'<figure class="identity-img"><img src="{A(s["image"])}" alt="{e(s["title"])}"></figure>'
+    return f'<div class="identity dark" aria-hidden="true"><p class="label">{t("Podcast", "Podcast") if s["type"] == "podcast" else e(tr(s["publisher"]))}</p><p class="serif">{e(s["title"])}</p></div>'
+
+
 def p_series(s):
     global DEPTH
     DEPTH = 2
@@ -655,7 +661,7 @@ def p_series(s):
     body = f'''<section class="wrap page-head"><nav class="crumbs" aria-label="{t('Ścieżka', 'Breadcrumbs')}"><a href="{U('av')}">{t('Audio i wideo', 'Audio & Video')}</a></nav>
 <div class="series-head"><div><p class="label">{t('Podcast', 'Podcast') if s['type'] == 'podcast' else t('Program telewizyjny', 'Television programme')}{'' if LANG == 'pl' else ' · <span class="lang">In Polish</span>'}</p>
 <h1 lang="pl" style="margin-top:10px">{e(s['title'])}</h1><div class="prose" style="margin-top:16px">{paras(tr(s['desc']))}</div><dl class="facts">{facts}</dl></div>
-<div class="identity dark" aria-hidden="true"><p class="label">{t('Podcast', 'Podcast') if s['type'] == 'podcast' else e(tr(s['publisher']))}</p><p class="serif">{e(s['title'])}</p></div></div></section>
+{series_visual(s)}</div>{f'<p class="meta funding">{e(tr(s["funding"]))}</p>' if s.get('funding') else ''}</section>
 {section('odcinki', t('Odcinki', 'Episodes'), eps_html)}'''
     out = page('series', s['title'], body, desc=tr(s['desc']).split('\n\n')[0], slug=s['slug'])
     DEPTH = 1

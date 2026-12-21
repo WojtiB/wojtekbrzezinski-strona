@@ -417,7 +417,7 @@ def update_orcid(orcid):
 SERIES_RULES = [
     (re.compile(r"^Algorytmy demokracji 2023:\s*"), "WybierAI: algorytmy demokracji"),
 ]
-EPISODE = re.compile(r"\s*\[(Miłego antropocenu!) #(\d+)\]\s*$")
+EPISODE = re.compile(r"\s*\[(Miłego antropocenu!) #(\d+)\]\s*$|^(Miłego antropocenu!) \(#(\d+)\)\s*")
 
 
 def enrich(items):
@@ -433,7 +433,7 @@ def enrich(items):
         if m or a.get("kind") == "podcast":
             a["kind"] = "podcast"
             if m:
-                a["series"], a["episode"] = m.group(1), int(m.group(2))
+                a["series"], a["episode"] = (m.group(1) or m.group(3)), int(m.group(2) or m.group(4))
             a["guests"] = list(a.get("people") or [])
             a["coauthors"] = []
         else:

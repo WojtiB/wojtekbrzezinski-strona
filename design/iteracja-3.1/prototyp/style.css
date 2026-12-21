@@ -335,3 +335,6 @@ h4 { font: 600 15px/1.4 var(--sans); }
 }
 @media (max-width: 560px) { .more-filters { grid-template-columns: minmax(0, 1fr); } }
 .year > h2.undated { font: 400 22px/1.3 var(--serif); color: var(--muted); }
+.identity-img { margin: 0; }
+.identity-img img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.funding { max-width: 60ch; margin-top: var(--s5); }

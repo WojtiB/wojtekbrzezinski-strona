@@ -1,5 +1,5 @@
 # Tylko dla gałęzi projektowej: pełny import tekstów (daty, współautorzy, cykle)
-# do data/ w gałęzi projekt-graficzny. Nie buduje i nie publikuje strony. (przebieg 2: daty pozostałych tekstów)
+# do data/ w gałęzi projekt-graficzny. Nie buduje i nie publikuje strony. (przebieg 3: daty, odcinki podcastu, grafika cyklu)
 name: Dane dla prototypu (projekt-graficzny)
 on:
   push:
@@ -21,10 +21,15 @@ jobs:
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - name: Pełny import
         run: python scripts/update.py
+      - name: Grafika tytułowa podcastu (strona cyklu w TP)
+        run: |
+          mkdir -p design/iteracja-3.1/prototyp/assets
+          curl -sSfL -A "Mozilla/5.0" -o design/iteracja-3.1/prototyp/assets/milego-antropocenu.webp \
+            "https://www.tygodnikpowszechny.pl/sites/default/files/styles/display_desktop/public/2024-07/antropocen_brzezinski.jpg.webp?h=94bf0554&itok=OkPEmnvW" || true
       - name: Zapis danych w gałęzi projektowej
         run: |
           git config user.name "portfolio-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/
+          git add data/ design/iteracja-3.1/prototyp/assets/milego-antropocenu.webp || git add data/
           git diff --cached --quiet || git commit -m "Dane dla prototypu: pełny import $(date -u +%F)"
           git pull --rebase origin projekt-graficzny && git push origin HEAD:projekt-graficzny
