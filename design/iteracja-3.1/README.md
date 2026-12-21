@@ -66,7 +66,7 @@ Przygotowane na później (bez przebudowy): osobna zakładka badań (osobne kate
 
 ## Dane archiwum (stan 21.12.2026)
 
-Pełny import uruchomiony w GitHub Actions (workflow `dane-projekt.yml`, tylko gałąź projektowa): **528 tekstów, wszystkie z datą publikacji, 517 z leadem** (Tygodnik Powszechny 506, Logo 10 — po ukryciu poradników 2 widoczne, Tygodnik Interii 8, TVN24 Premium 4; bez materiałów sponsorowanych). Wykryty i naprawiony błąd importera: strona autorska Tygodnika Interii podsuwała teksty innych autorów (29 pozycji) — importer odrzuca teraz teksty, których autorem w metadanych nie jestem. Naprawione kodowanie tytułów TVN24. Odcinki „Miłego antropocenu!” #1–21 z gośćmi (według strony cyklu w TP).
+Pełny import uruchomiony w GitHub Actions (workflow `dane-projekt.yml`, tylko gałąź projektowa): **528 tekstów (w tym 21 odcinków podcastu), wszystkie z datą publikacji, 512 z leadem**: Tygodnik Powszechny 514, Tygodnik Interii 8, TVN24 Premium 4, Logo 2 (pozostałe 8 z Logo to ukryte poradniki); bez materiałów sponsorowanych. Wykryty i naprawiony błąd importera: strona autorska Tygodnika Interii podsuwała teksty innych autorów (29 pozycji) — importer odrzuca teraz teksty, których autorem w metadanych nie jestem. Naprawione kodowanie tytułów TVN24. Odcinki „Miłego antropocenu!” #1–21 z gośćmi (według strony cyklu w TP).
 
 ## Testy (Chromium, Playwright, kroje Instrument)
 
