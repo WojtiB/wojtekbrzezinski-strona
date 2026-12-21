@@ -1,14 +1,12 @@
 {
- "started": "2026-12-21T14:37+00:00",
+ "started": "2026-12-21T14:39+00:00",
  "model": "gemini-flash-latest",
- "translated": 0,
+ "translated": 3,
  "incomplete": 0,
  "skipped_manual": 0,
- "problems": [
-  "paczka od https://www.tygodnikpowszechny.pl/tajemnice-swiatla-jak-fizyka-rozumie-jego-falowo-czasteczkowa-nature: RuntimeError: HTTP 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to us"
- ],
+ "problems": [],
  "stopped": "",
  "queued": 3,
  "endpoint": "generativelanguage.googleapis.com",
- "finished": "2026-12-21T14:38+00:00"
+ "finished": "2026-12-21T14:44+00:00"
 }
