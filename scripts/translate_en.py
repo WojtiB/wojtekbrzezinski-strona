@@ -23,7 +23,7 @@ Zmienne:
   TRANSLATE_API_KEY   klucz innego dostawcy zgodnego z OpenAI Chat Completions (ma pierwszeństwo przed GITHUB_TOKEN)
   TRANSLATE_ENDPOINT  adres API (domyślnie GitHub Models), np. Gemini:
                       https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
-  TRANSLATE_MODEL     model, np. openai/gpt-4o-mini (GitHub Models) albo gemini-2.0-flash (Gemini)
+  TRANSLATE_MODEL     model, np. openai/gpt-4o-mini (GitHub Models) albo gemini-flash-latest (Gemini; zapasowe: TRANSLATE_FALLBACK_MODELS)
 """
 import argparse
 import datetime as dt

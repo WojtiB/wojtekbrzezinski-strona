@@ -1,6 +1,6 @@
 # Test rzeczywistego API tłumacza. Tłumaczy 3 teksty do osobnego pliku w reports/ — nie zmienia data/articles_en.json.
 # Dostawca jak w update.yml: domyślnie GitHub Models; inny — sekret TRANSLATE_API_KEY + zmienne TRANSLATE_ENDPOINT/TRANSLATE_MODEL.
-# (przebieg 17: modele zapasowe 3.x)
+# (przebieg 18: bez diagnostyki)
 name: Test tłumacza
 on:
   push:
@@ -16,18 +16,6 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
-      - name: Diagnostyka klucza (bez ujawniania wartości)
-        env: { K: "${{ secrets.TRANSLATE_API_KEY }}" }
-        run: |
-          mkdir -p reports
-          {
-            echo "dlugosc_klucza=${#K}"
-            echo "poczatek=${K:0:2}"
-            printf 'spacje_lub_nowe_linie=%s\n' "$(printf '%s' "$K" | grep -c '[[:space:]]' || true)"
-            echo -n "lista_modeli_status="; curl -s -o /dev/null -w "%{http_code}\n" "https://generativelanguage.googleapis.com/v1beta/models?key=$K"
-            echo "modele_flash:"; curl -s -H "x-goog-api-key: $K" "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200" | python3 -c "import json,sys;[print(' ',m['name']) for m in json.load(sys.stdin).get('models',[]) if 'flash' in m['name'] and 'generateContent' in m.get('supportedGenerationMethods',[])]"
-            echo -n "lista_modeli_naglowek_status="; curl -s -o /dev/null -w "%{http_code}\n" -H "x-goog-api-key: $K" "https://generativelanguage.googleapis.com/v1beta/models"
-          } > reports/klucz-diagnostyka.txt
       - name: Tłumaczenie 3 tekstów
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
