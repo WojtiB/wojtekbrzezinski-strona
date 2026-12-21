@@ -404,6 +404,38 @@ def update_orcid(orcid):
     print(f"ORCID: {len(works)} prac")
 
 
+# ---------------------------------------------------------------- porządkowanie metadanych
+
+SERIES_RULES = [
+    (re.compile(r"^Algorytmy demokracji 2023:\s*"), "WybierAI: algorytmy demokracji"),
+]
+EPISODE = re.compile(r"\s*\[(Miłego antropocenu!) #(\d+)\]\s*$")
+
+
+def enrich(items):
+    """Rozdziela metadane: współautorzy / goście / cykl / odcinek / data importu.
+    Pole people zostaje dla zgodności wstecz. Rozmówców (interviewees) i tłumaczenia
+    tytułów wpisuje się ręcznie w content/overrides.yml."""
+    today = datetime.now(timezone.utc).date().isoformat()
+    for a in items:
+        a.setdefault("lang", "pl")
+        a.setdefault("imported", today)
+        title = a.get("title") or ""
+        m = EPISODE.search(title)
+        if m or a.get("kind") == "podcast":
+            a["kind"] = "podcast"
+            if m:
+                a["series"], a["episode"] = m.group(1), int(m.group(2))
+            a["guests"] = list(a.get("people") or [])
+            a["coauthors"] = []
+        else:
+            a["coauthors"] = list(a.get("people") or [])
+            a.setdefault("guests", [])
+        for rx, name in SERIES_RULES:
+            if rx.search(title):
+                a["series"] = name
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -439,6 +471,7 @@ def main():
     if cfg.get("orcid"):
         update_orcid(cfg["orcid"])
 
+    enrich(items)
     save_articles(items)
     stamp = {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "count": len(items)}
     (DATA / "status.json").write_text(json.dumps(stamp) + "\n", encoding="utf-8")
