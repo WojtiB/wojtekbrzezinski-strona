@@ -24,6 +24,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -73,8 +74,28 @@ def call(items, model, token):
         if ex.code == 413 or "too large" in text.lower() or "maximum context" in text.lower() or "tokens" in text.lower():
             raise TooLarge(text)
         raise RuntimeError(f"HTTP {ex.code}: {text}")
-    content = body["choices"][0]["message"]["content"]
-    return json.loads(content)
+    return parse_content(body)
+
+
+def parse_content(body):
+    """Treść odpowiedzi modelu → dict. Toleruje blok ```json … ``` i tekst wokół obiektu JSON."""
+    try:
+        content = body["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError):
+        raise ValueError(f"nieoczekiwana odpowiedź API: {json.dumps(body)[:200]}")
+    if not isinstance(content, str) or not content.strip():
+        raise ValueError(f"pusta treść odpowiedzi; finish_reason={body['choices'][0].get('finish_reason')}")
+    text = content.strip()
+    fence = re.match(r"^```(?:json)?\s*(.*?)\s*```$", text, re.S)
+    if fence:
+        text = fence.group(1)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        i, j = text.find("{"), text.rfind("}")
+        if i >= 0 and j > i:
+            return json.loads(text[i:j + 1])
+        raise ValueError(f"treść nie jest JSON: {text[:160]!r}")
 
 
 def validate(resp, chunk):

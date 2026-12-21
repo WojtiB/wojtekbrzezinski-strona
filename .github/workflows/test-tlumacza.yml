@@ -1,5 +1,5 @@
 # Jednorazowy test rzeczywistego API GitHub Models (darmowy limit, token Actions).
-# Tłumaczy 3 teksty do osobnego pliku raportu — nie zmienia data/articles_en.json.
+# Tłumaczy 3 teksty do osobnego pliku raportu — nie zmienia data/articles_en.json. (przebieg 2)
 name: Test tłumacza (GitHub Models)
 on:
   push:
