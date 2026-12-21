@@ -3,7 +3,7 @@
   org: Tygodnik Powszechny
   role: { pl: "stały współpracownik", en: "contributing writer" }
   desc: { pl: "Ponad 400 tekstów o nauce i technologii. Twórca i prowadzący podcastu „Miłego antropocenu!” (do 2025).", en: "More than 400 science and technology features. Creator and host of the podcast Miłego antropocenu! until 2025." }
-- period: "2025–"
+- period: { pl: "maj 2025–", en: "May 2025–" }
   org: Academia PAN
   role: { pl: "redaktor portalu", en: "editor" }
   desc: { pl: "Redakcja odnowionego portalu popularnonaukowego Polskiej Akademii Nauk.", en: "Editor of the Polish Academy of Sciences' relaunched popular-science news portal." }

@@ -114,12 +114,12 @@ Możliwości (bez płatnego rozliczania GitHub Models):
 ## 9. Nierozstrzygnięte fakty
 
 1. ~~TVN24~~ — rozstrzygnięte: 2021–2024.
-2. Academia PAN: start „maj 2025” (CV 2026); na stronie „od 2025”.
-3. Studia magisterskie (stosunki międzynarodowe): Collegium Civitas czy Uniwersytet Civitas na dyplomie; rok ukończenia (na stronie 2023–2025).
-4. Angielskie nazwy: AON („National Defense University” w CV vs „National Defence Academy” w biogramie EN); Civitas („Civitas University” vs „Collegium Civitas”).
+2. ~~Academia PAN~~ — rozstrzygnięte: od maja 2025 (na stronie „maj 2025–” / „May 2025–”).
+3. ~~Studia magisterskie~~ — rozstrzygnięte: dziennikarstwo — Uniwersytet Jagielloński, stosunki międzynarodowe — Uniwersytet Civitas.
+4. ~~Angielskie nazwy~~ — rozstrzygnięte: National Defense University (AON), Civitas University.
 5. ~~Zielona Gruszka~~ — rozstrzygnięte: nagroda Małopolskiego Oddziału Stowarzyszenia Dziennikarzy RP (SDRP) dla młodych dziennikarzy (Radio Kraków, RMF24).
-6. Grand Press 2023: potwierdzone w biogramie TP i CV, nieodczytane w archiwum Fundacji Grand Press.
-7. Wydawca „Stref cyberwojny”: Oficyna 4eM vs „Wydawnictwo 4eM”.
+6. Grand Press 2023: potwierdzone w biogramie TP i CV; w archiwum Fundacji Grand Press nieodczytane — zostaje bez zmian.
+7. ~~Wydawca „Stref cyberwojny”~~ — rozstrzygnięte: Oficyna 4eM.
 8. **Okresy kursów:**
    - Civitas: uczysz od 2023 (potwierdzone); znane kursy są z lat 2025/26–2026/27 — kursy z lat 2023/24–2024/25 do uzupełnienia, jeśli mają być na stronie.
    - „Digital Disinformation”: 2025/26 (semestr letni, wcześniejsza edycja) i 2026/27 (semestr zimowy) — zgodne z Twoimi informacjami, do potwierdzenia, że edycja letnia 2025/26 to pierwsza.

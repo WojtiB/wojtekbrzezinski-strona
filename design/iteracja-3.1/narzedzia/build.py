@@ -439,7 +439,7 @@ def now_section():
 
 
 def p_about():
-    exp = ''.join(dated_row(e(str(x['period'])), f'<span class="t">{e(x["org"])}</span>', e(tr(x['role'])) + (f'<br>{e(tr(x["desc"]))}' if x.get('desc') else '')) for x in experience)
+    exp = ''.join(dated_row(e(str(tr(x['period']))), f'<span class="t">{e(x["org"])}</span>', e(tr(x['role'])) + (f'<br>{e(tr(x["desc"]))}' if x.get('desc') else '')) for x in experience)
     fel = ''.join(dated_row(e(x['period']), f'<span class="t">{e(tr(x["title"]))}</span>', e(tr(x['institution'])) + (f' · {e(tr(x["note"]))}' if x.get('note') else '')) for x in fellowships)
     aw = ''.join(dated_row(e(str(x['year'])), (f'<a class="t" href="{e(x["url"])}">{e(tr(x["title"]))}</a>' if x.get('url') else f'<span class="t">{e(tr(x["title"]))}</span>'), e(tr(x.get('note')))) for x in sorted(awards, key=lambda x: -x['year']))
     edu = ''.join(dated_row(e(x['year']), f'<span class="t">{e(tr(x["degree"]))}</span>', e(tr(x['school']))) for x in research.get('education', []))
@@ -704,7 +704,7 @@ def p_av():
     guests = ''.join(dated_row(fdate(str(g['date'])), f'<span class="t"><a href="{e(g["url"])}"{"" if LANG == "pl" else " lang=\"pl\""}>{e(tr(g["title"]))}</a></span>' + (f'<span class="title-tr">{e(g["about_en"])}</span>' if LANG == 'en' and g.get('about_en') else ''),
                                ' · '.join(x for x in [e(g['station']), e(tr(g.get('note', ''))), '' if LANG == 'pl' else '<span class="lang">In Polish</span>'] if x))
                      for g in sorted(media.get('guest') or [], key=lambda g: str(g['date']), reverse=True))
-    tv = ''.join(dated_row(e(x['period']), f'<span class="t">{e(x["org"])}</span>', e(tr(x['role']))) for x in experience if x['org'] in ('Polsat News', 'TVP1', 'TVP Kraków', 'TVN'))
+    tv = ''.join(dated_row(e(str(tr(x['period']))), f'<span class="t">{e(x["org"])}</span>', e(tr(x['role']))) for x in experience if x['org'] in ('Polsat News', 'TVP1', 'TVP Kraków', 'TVN'))
     body = head(t('Audio i wideo', 'Audio & Video'), tr(pages['av_intro']))
     body += section('cykle', t('Moje programy', 'My programmes'), f'<div class="cols-2">{cards}</div>')
     body += section('goscinnie', t('Gościnnie w mediach', 'Guest appearances'), guests)
