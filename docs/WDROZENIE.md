@@ -106,10 +106,8 @@ Lokalnie, na gałęzi `wdrozenie`:
 
 **Rzeczywisty test API w GitHub Actions** (workflow `test-tlumacza.yml`, wynik w `reports/`): **GitHub Models nie działa dla tego konta** — endpoint `models.github.ai/inference/chat/completions` odpowiada `HTTP 200, text/plain, „OK”` zamiast odpowiedzi modelu. Tak samo odpowiada przy zapytaniu curl, oficjalnej akcji `actions/ai-inference@v2.1.1` i bibliotece `openai`, więc to nie błąd skryptu; ten sam objaw opisywały w grudniu 2026 inne repozytoria. Translator rozpoznaje ten przypadek, kończy po jednym zapytaniu, nie zmienia danych i zapisuje przyczynę w raporcie. Nowe teksty pokażą się wtedy w EN z polskim tytułem.
 
-Możliwości (bez płatnego rozliczania GitHub Models):
-1. poczekać, aż GitHub Models zacznie odpowiadać — skrypt zadziała bez zmian (test: Actions → „Test tłumacza” → Run workflow);
-2. darmowy klucz innego dostawcy zgodnego z OpenAI Chat Completions, np. Google Gemini (Google AI Studio): sekret repozytorium `TRANSLATE_API_KEY`, zmienne `TRANSLATE_ENDPOINT=https://generativelanguage.googleapis.com/v1beta/openai/chat/completions` i `TRANSLATE_MODEL` (np. `gemini-2.0-flash`) — bez zmian w kodzie; warunki darmowego planu do sprawdzenia przy zakładaniu klucza;
-3. tłumaczenie ręczne w paczkach (lista nieprzetłumaczonych w raporcie przebiegu).
+**Stan na 21.12.2026: tłumaczenie działa przez Google Gemini (darmowy plan, bez rozliczeń).** Konfiguracja: sekret `TRANSLATE_API_KEY` (klucz z Google AI Studio, projekt „Strona”), zmienne `TRANSLATE_ENDPOINT=https://generativelanguage.googleapis.com/v1beta/openai/chat/completions` i `TRANSLATE_MODEL=gemini-flash-latest`. Klucz idzie w nagłówku `x-goog-api-key`. Odporność: przy HTTP 500/502/503/504 dwa ponowienia (10 s, 30 s), potem modele zapasowe `gemini-3.5-flash`, `gemini-3.1-flash-lite`, `gemini-3.5-flash-lite` (zmienna `TRANSLATE_FALLBACK_MODELS`); model niedostępny (404) → od razu następny. Przy każdym tłumaczeniu zapisuje się model, który je wykonał (`source: auto:<model>`). Test 21.12: 3/3 teksty przetłumaczone (`gemini-3.5-flash-lite`; `gemini-flash-latest` był przeciążony, `gemini-2.0-flash` wycofany, `gemini-2.5-flash` niedostępny dla nowych kont). Wynik w `reports/translate-api-test.json`. GitHub Models pozostaje domyślnym dostawcą w kodzie, gdy nie ustawiono zmiennych.
+
 
 ## 9. Nierozstrzygnięte fakty
 
@@ -136,5 +134,4 @@ Możliwości (bez płatnego rozliczania GitHub Models):
 - Teksty: przegląd tłumaczeń maszynowych; wyjątki od reguły współautorstwa (np. Michał Kuźmiński); decyzja o klasyfikacji form; teksty spoza automatu (Poland Today, Warsaw Business Journal).
 - Zdjęcia: zgoda autorów potwierdzona; do akceptacji tylko brzmienie zasad wykorzystania (`content/bios.yml`).
 - Poczta `wojtek@wojtekbrzezinski.pl` (punkt 7) — przed publikacją adresu.
-- Tłumaczenie nowych tekstów: wybór wariantu z punktu 8.
 - Dostęp do Google Search Console (inwentarz starych adresów).
