@@ -1,0 +1,17 @@
+ok 1082 stron; 528 publikacji; 0 przekierowań
+OK   produkcja: wszystkie wewnętrzne linki i zasoby istnieją
+OK   produkcja: PL w korzeniu, EN pod /en/
+Traceback (most recent call last):
+  File "/home/runner/work/wojtekbrzezinski-strona/wojtekbrzezinski-strona/tests/test_site.py", line 213, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/wojtekbrzezinski-strona/wojtekbrzezinski-strona/tests/test_site.py", line 73, in main
+    check("produkcja: CNAME, robots z mapą strony, 404, .nojekyll", (prod / "CNAME").read_text().strip() == "wojtekbrzezinski.pl"
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmptd8pcms8/dist/CNAME'

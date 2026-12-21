@@ -1,0 +1,12 @@
+{
+ "started": "2026-12-21T13:55+00:00",
+ "model": "openai/gpt-4o-mini",
+ "translated": 0,
+ "incomplete": 0,
+ "skipped_manual": 0,
+ "problems": [],
+ "stopped": "",
+ "queued": 0,
+ "endpoint": "models.github.ai",
+ "finished": "2026-12-21T13:55+00:00"
+}
