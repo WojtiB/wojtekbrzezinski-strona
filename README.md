@@ -1,5 +1,10 @@
 # wojtekbrzezinski.pl — strona autorska (PL/EN)
 
+> **Stan (21.12.2026):** wersja produkcyjna zaakceptowanej iteracji 3.1 — generator `scripts/build.py`, dane w `content/` i `data/`,
+> testy w `tests/`. Aktualny opis wdrożenia, adresów, SEO, workflow, DNS, poczty i wycofania: **`docs/WDROZENIE.md`**.
+> Domena nie jest jeszcze przełączona; codzienny workflow uruchamia się tylko ręcznie (Actions → „Aktualizacja i publikacja” → Run workflow).
+> Poniższy opis dotyczy w części wcześniejszej wersji generatora.
+
 Statyczna strona do samodzielnego hostowania, która sama dopisuje nowe teksty.
 Nie ma bazy danych ani serwera aplikacji: Python generuje gotowy HTML do katalogu `dist/`.
 

@@ -1,0 +1,35 @@
+# Test rzeczywistego API tłumacza. Tłumaczy 3 teksty do osobnego pliku w reports/ — nie zmienia data/articles_en.json.
+# Dostawca jak w update.yml: domyślnie GitHub Models; inny — sekret TRANSLATE_API_KEY + zmienne TRANSLATE_ENDPOINT/TRANSLATE_MODEL.
+# (przebieg 6)
+name: Test tłumacza
+on:
+  push:
+    branches: [wdrozenie]
+    paths: [".github/workflows/test-tlumacza.yml"]
+  workflow_dispatch:
+permissions: { contents: write, models: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Tłumaczenie 3 tekstów
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TRANSLATE_API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
+          TRANSLATE_ENDPOINT: ${{ vars.TRANSLATE_ENDPOINT || 'https://models.github.ai/inference/chat/completions' }}
+          TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL || 'openai/gpt-4o-mini' }}
+          TRANSLATE_REPORT: reports/translate-api-test-report.json
+        run: |
+          mkdir -p reports
+          python scripts/translate_en.py --out reports/translate-api-test.json --limit 3 --batch 3
+      - name: Zapis wyniku testu
+        run: |
+          git config user.name "portfolio-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/
+          git diff --cached --quiet || git commit -m "Test tłumacza: wynik"
+          git pull --rebase origin wdrozenie && git push origin HEAD:wdrozenie

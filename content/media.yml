@@ -1,0 +1,85 @@
+# Audio i wideo. series = cykle autorskie (każdy ma podstronę); guest = gościnne wystąpienia medialne.
+# Nie dopisywać cykli bez potwierdzenia autora. Okres emisji „Horyzontu zdarzeń” ≠ okres zatrudnienia w Polsat News.
+series:
+  - slug: milego-antropocenu
+    title: "Miłego antropocenu!"
+    type: podcast
+    publisher: { pl: "„Tygodnik Powszechny”", en: "Tygodnik Powszechny" }
+    role: { pl: "twórca i prowadzący", en: "creator and host" }
+    period: "do 2025"
+    period_en: "until 2025"
+    desc:
+      pl: Rozmowy z naukowcami o przyrodzie, technologii i przyszłości. O tym, czego dowiadujemy się o świecie i jak zmienia go działalność człowieka. Od odległych gwiazd po organizmy żyjące tuż pod naszymi stopami.
+      en: Conversations with scientists about nature, technology and the future. About what we're discovering and how human activity is changing the world, from distant stars to the organisms living beneath our feet.
+    image: milego-antropocenu.webp   # grafika tytułowa ze strony cyklu w „Tygodniku Powszechnym”
+    image_source: "https://www.tygodnikpowszechny.pl/sites/default/files/styles/display_desktop/public/2024-07/antropocen_brzezinski.jpg.webp?h=94bf0554&itok=OkPEmnvW"
+    links:
+      - { label: { pl: "Strona cyklu w „Tygodniku Powszechnym”", en: "Series page at Tygodnik Powszechny" }, url: "https://www.tygodnikpowszechny.pl/milego-antropocenu-podcast" }
+    episodes_from_archive: "Miłego antropocenu!"   # odcinki = teksty z data/articles.json z tym cyklem
+    # goście odcinków według strony cyklu w TP (uzupełnia brakujące dane importu)
+    episode_guests:
+      1: [Sławosz Uznański]
+      2: [Jan Zalasiewicz]
+      3: [Kamil Muzyka]
+      4: [Jacek Jemielity]
+      5: [Marcin Pawłowski]
+      6: [Katarzyna Nowaczyk-Basińska]
+      7: [Richard Thompson]
+      8: [Tomasz Noga]
+      9: [Alek Tarkowski]
+      10: [Sebastian Kondracki]
+      12: [Jacek Bełdowski]
+      13: [Anna Łosiak]
+      14: [Daria Hemmerling]
+      15: [Joanna Bagniewska]
+      16: [Michał Kosiński]
+      17: [Katarzyna Lindner-Cendrowska, Marek Konefał]
+      18: [Jan Kocoń]
+      19: [Marcin Gawroński]
+      20: [Anna Wierzbicka]
+      21: [Ewelina Kurtys]
+    funding:
+      pl: Projekt dofinansowany ze środków budżetu państwa przyznanych przez Ministra Nauki i Szkolnictwa Wyższego w ramach programu „Społeczna Odpowiedzialność Nauki II”.
+      en: "The project was co-funded from the state budget by the Polish Minister of Science and Higher Education under the programme Społeczna Odpowiedzialność Nauki II."
+    partners: []
+  - slug: horyzont-zdarzen
+    title: "Horyzont zdarzeń"
+    type: tv
+    publisher: { pl: "Polsat News", en: "Polsat News" }
+    role: { pl: "twórca i prowadzący", en: "creator and host" }
+    period: ""          # okres emisji — do potwierdzenia
+    image: horyzont-zdarzen.png
+    desc:
+      pl: |
+        Pierwszy w Polsce tygodniowy telewizyjny magazyn naukowo-technologiczny, którego byłem twórcą i prowadzącym.
+
+        W ponad 340 odcinkach opowiadaliśmy o odkryciach naukowych, wyprawach kosmicznych, nowych wynalazkach i zmianach, jakie technologia wprowadzała w nasze życie.
+
+        Dziś to także zapis tego, jak bardzo zmienił się świat w ciągu zaledwie kilku lat.
+      en: |
+        Poland's first weekly television magazine dedicated to science and technology, which I created and hosted.
+
+        Across more than 340 episodes, we covered scientific discoveries, space exploration, inventions and the ways technology was transforming our lives.
+
+        Today, it also serves as a record of how much the world can change in just a few years.
+    links:
+      - { label: { pl: "Polsat Box Go (dostęp płatny)", en: "Polsat Box Go (subscription)" }, url: "https://polsatboxgo.pl/wideo/horyzont-zdarzen/5028843" }
+    episodes: []
+    partners: []
+guest:
+  # Gościnne wystąpienia w radiu i podcastach (źródła: strona gościa TOK FM, rdc.pl, polskieradio.pl).
+  - { date: "2026-12-20", station: "TOK FM", title: "Czy człowiek przestał być najinteligentniejszą istotą na Ziemi?", note: { pl: "Niedzielny Poranek TOK FM, prow. Michał Tomasik", en: "Niedzielny Poranek TOK FM, host: Michał Tomasik" }, about_en: "Have humans stopped being the most intelligent beings on Earth? On artificial intelligence.", url: "https://audycje.tokfm.pl/podcast/202271,Czy-czlowiek-przestal-byc-najinteligentniejsza-istota-na-Ziemi" }
+  - { date: "2026-08-18", station: "TOK FM", title: "„Rząd już dawno nauczył się obchodzić Trybunał Konstytucyjny”", note: { pl: "Poranek TOK FM, prow. Jacek Żakowski", en: "Poranek TOK FM, host: Jacek Żakowski" }, about_en: "Panel discussion on leaks of Polish patients' medical data, US Big Tech and algorithms that influence elections.", url: "https://audycje.tokfm.pl/podcast/196756,Rzad-juz-dawno-nauczyl-sie-obchodzic-Trybunal-Konstytucyjny" }
+  - { date: "2026-06-14", station: "TOK FM", title: "Najpotężniejszy indywiduum na świecie. Źródła władzy i fenomenu Elona Muska", note: { pl: "Jest temat!, prow. Agata Szczęśniak", en: "Jest temat!, host: Agata Szczęśniak" }, about_en: "Discussion on Elon Musk: the sources of his power and influence.", url: "https://audycje.tokfm.pl/podcast/193900,Najpotezniejszy-indywiduum-na-swiecie-zrodla-wladzy-i-fenomenu-Elona-Muska" }
+  - { date: "2026-02-18", station: "Radio dla Ciebie", title: "Sztuczna inteligencja diagnozuje coraz szybciej", note: { pl: "Poranek RDC, prow. Grzegorz Chlasta", en: "Poranek RDC, host: Grzegorz Chlasta" }, about_en: "Artificial intelligence in medical diagnosis.", url: "https://rdc.pl/podcast/poranek-rdc_p3mbvmpmqgcjfcne8k5o?episode=2Ikxf5xjd7PT2aupXZd7" }
+  - { date: "2025-09-12", station: "TOK FM", title: "Z piekarnika do zamrażarki i z powrotem", note: { pl: "Pierwszy Program, prow. Filip Kekusz", en: "Pierwszy Program, host: Filip Kekusz" }, about_en: "How the planet is responding to warming: melting Arctic glaciers and rising sea levels.", url: "https://audycje.tokfm.pl/podcast/181129,Z-piekarnika-do-zamrazarki-i-z-powrotem" }
+  - { date: "2025-06-17", station: "Czwórka (Polskie Radio)", title: "O prawdopodobnych i absurdalnych scenariuszach końca świata", note: { pl: "", en: "" }, about_en: "Likely and absurd end-of-the-world scenarios, discussed around the book Co to będzie?.", url: "https://www.polskieradio.pl/10/10944/artykul/3538924,wojciech-brzezinski-o-prawdopodobnych-i-absurdalnych-scenariuszach-konca-swiata" }
+  - { date: "2023-10-05", station: "TOK FM", title: "„Na koniec dnia to od nas zależy, w co klikniemy”. O wpływie algorytmów na kampanię wyborczą", note: { pl: "Panoptykon 4.0, prow. Katarzyna Szymielewicz, z Agatą Kaźmierską", en: "Panoptykon 4.0, host: Katarzyna Szymielewicz, with Agata Kaźmierska" }, about_en: "How algorithms influence election campaigns.", url: "https://audycje.tokfm.pl/podcast/146892,Na-koniec-dnia-to-od-nas-zalezy-w-co-klikniemy-O-wplywie-algorytmow-na-kampanie-wyborcza" }
+  - { date: "2022-04-27", station: "Radio dla Ciebie", title: "Co widać z kosmosu? Jak na Ziemię patrzą astronauci?", note: { pl: "Poranek RDC, prow. Grzegorz Chlasta", en: "Poranek RDC, host: Grzegorz Chlasta" }, about_en: "What astronauts see when they look at the Earth from space.", url: "https://rdc.pl/podcast/poranek-rdc_p3mbvmpmqgcjfCnE8K5O?episode=nV4hlUkP9FbYIyVpUr6t" }
+  - { date: "2021-08-18", station: "Radio dla Ciebie", title: "Raport klimatyczny IPCC", note: { pl: "Poranek RDC, prow. Grzegorz Chlasta", en: "Poranek RDC, host: Grzegorz Chlasta" }, about_en: "The IPCC climate report and the consequences of global warming.", url: "https://www.rdc.pl/podcast/poranek-rdc_p3mbvmpmqgcjfCnE8K5O?episode=Lkp2zImf7kEDivX7vf16" }
+  - { date: "2019-10-09", station: "Radio dla Ciebie", title: "Czy geoinżynieria uratuje nas przed zmianą klimatu?", note: { pl: "Poranek RDC", en: "Poranek RDC" }, about_en: "Can geoengineering save us from climate change?", url: "https://www.rdc.pl/public/podcast/poranek-rdc_p3mbvmpmqgcjfCnE8K5O?episode=aefu5PygclE9y1Apz2wI" }
+  - { date: "2019-05-11", station: "TOK FM", title: "Cyberwojny: od memów politycznych do paraliżu na skalę miasta", note: { pl: "Sobotni Magazyn Radia TOK FM, prow. Karolina Głowacka", en: "Sobotni Magazyn Radia TOK FM, host: Karolina Głowacka" }, about_en: "Cyberwar: from political memes to paralysing an entire city.", url: "https://audycje.tokfm.pl/podcast/75578,Cyberwojny-od-memow-politycznych-do-paralizu-na-skale-miasta" }
+  - { date: "2019-02-27", station: "Radio dla Ciebie", title: "Stan nieważkości", note: { pl: "Poranek RDC, prow. Grzegorz Chlasta", en: "Poranek RDC, host: Grzegorz Chlasta" }, about_en: "Weightlessness and its effects on the human body.", url: "https://www.rdc.pl/podcast/poranek-rdc_p3mbvmpmqgcjfCnE8K5O?episode=Qe760Bb2MPOH9zwW0kpA" }
+  - { date: "2018-11-24", station: "TOK FM", title: "Na ilu frontach toczy się cyberwojna?", note: { pl: "Człowiek 2.0, prow. Jan Stradowski, z Agatą Kaźmierską", en: "Człowiek 2.0, host: Jan Stradowski, with Agata Kaźmierska" }, about_en: "How many fronts is cyberwar being fought on?", url: "https://audycje.tokfm.pl/podcast/69545,Na-ilu-frontach-toczy-sie-cyberwojna" }
+  - { date: "2018-11-15", station: "TOK FM", title: "„Strefy cyberwojny”, czyli jak algorytmy wskazują sprawców, zanim dojdzie do przestępstwa", note: { pl: "Przedpołudnie TOK FM, prow. Przemysław Iwańczyk, z Agatą Kaźmierską", en: "Przedpołudnie TOK FM, host: Przemysław Iwańczyk, with Agata Kaźmierska" }, about_en: "Strefy cyberwojny: how algorithms identify offenders before a crime is committed.", url: "https://audycje.tokfm.pl/podcast/69181,Strefy-cyberwojny-czyli-jak-algorytmy-wskazuja-sprawcow-zanim-dojdzie-do-przestepstwa" }
+  - { date: "2018-10-03", station: "TOK FM", title: "Jak się bronić przed polityczną manipulacją w internecie?", note: { pl: "Światopodgląd, prow. Agnieszka Lichnerowicz, z Agatą Kaźmierską", en: "Światopodgląd, host: Agnieszka Lichnerowicz, with Agata Kaźmierska" }, about_en: "How to defend yourself against political manipulation online.", url: "https://audycje.tokfm.pl/podcast/67600,Jak-sie-bronic-przed-polityczna-manipulacja-w-internecie" }

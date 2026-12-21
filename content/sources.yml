@@ -3,7 +3,7 @@ tygodnik_powszechny:
   enabled: true
   author_url: https://www.tygodnikpowszechny.pl/autor/wojciech-brzezinski-139
   max_pages: 30          # ile stron listy autorskiej przejść przy --full
-  refresh_per_run: 150   # ile artykułów maksymalnie uzupełnić metadanymi w jednym przebiegu
+  refresh_per_run: 600   # ile artykułów maksymalnie uzupełnić metadanymi w jednym przebiegu
 
 feeds:
   - id: substack
@@ -12,13 +12,8 @@ feeds:
     url: https://wojtekb.substack.com/feed
     kind: newsletter
     lang: pl
-  # Przykład: kanał autora w WordPressie (np. Academia PAN). Uzupełnij adres i włącz.
-  - id: academia
-    enabled: false
-    outlet: Academia PAN
-    url: https://academia.pan.pl/author/TWOJ-SLUG/feed/
-    lang: pl
-    author_contains: ["brzeziński"]
+  # Academia PAN — NIE importować automatycznie: teksty w portalu nie są podpisywane
+  # nazwiskami autorów. Pojedyncze materiały dodaje się ręcznie (content/to_import.txt).
 
 orcid: 0009-0007-5343-5955
 

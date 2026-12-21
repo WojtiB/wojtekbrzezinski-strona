@@ -1,18 +1,32 @@
+# Nagrody i wyróżnienia. Polskie nazwy nagród zachowane także w EN (note objaśnia charakter nagrody).
+# kind: award | nomination | fellowship
 - year: 2023
-  title: { pl: "Grand Press — laureat, kategoria Digital i Technologia", en: "Grand Press — winner, Digital & Technology" }
-  note: { pl: "cykl „WybierAI: algorytm demokracji”, „Tygodnik Powszechny” (z Agatą Kaźmierską)", en: "“WybierAI: algorytm demokracji” series on AI and democracy, Tygodnik Powszechny (with Agata Kaźmierska)" }
+  kind: award
+  title: { pl: "Grand Press Digital and Technology", en: "Grand Press Digital and Technology" }
+  note: { pl: "za cykl „WybierAI: algorytmy demokracji” w „Tygodniku Powszechnym” (z Agatą Kaźmierską)", en: "for the Tygodnik Powszechny series “WybierAI: algorytmy demokracji” (with Agata Kaźmierska)" }
 - year: 2024
-  title: { pl: "Grand Press — nominacja (z Agatą Kaźmierską)", en: "Grand Press — nomination (with Agata Kaźmierska)" }
-- year: "2022–23"
-  title: { pl: "Knight Science Journalism Fellowship, MIT", en: "Knight Science Journalism Fellowship, MIT" }
+  kind: nomination
+  title: { pl: "Grand Press — nominacja", en: "Grand Press — nomination" }
+  note: { pl: "kategoria Dziennikarstwo specjalistyczne i nowe formy dziennikarstwa, „Czy media społecznościowe są dzieciom potrzebne do szczęścia?” („Tygodnik Powszechny”, z Agatą Kaźmierską)", en: "specialist journalism category, for “Czy media społecznościowe są dzieciom potrzebne do szczęścia?” (Tygodnik Powszechny, with Agata Kaźmierska)" }
+- year: 2023
+  kind: nomination
+  title: { pl: "Pióro Nadziei — nominacja", en: "Pióro Nadziei — nomination" }
+  note: { pl: "nagroda Amnesty International; długa lista nominowanych (z Agatą Kaźmierską)", en: "Amnesty International Poland award; longlist (with Agata Kaźmierska)" }
+  url: "https://www.amnesty.org.pl/pioro-nadziei-2023-znamy-dluga-liste-osob-nominowanych-do-nagrody/"
 - year: 2025
-  title: { pl: "Mądra Książka Roku — nominacja za „Co to będzie?”", en: "Mądra Książka Roku — nomination for “Co to będzie?”" }
+  kind: nomination
+  title: { pl: "Mądra Książka Roku — nominacja", en: "Mądra Książka Roku — nomination" }
+  note: { pl: "za książkę „Co to będzie? Krótki przewodnik po końcach świata”", en: "for the book Co to będzie? Krótki przewodnik po końcach świata" }
 - year: 2014
-  title: { pl: "Złota Halabarda rektora Akademii Obrony Narodowej", en: "Golden Halberd, National Defence University (AON)" }
-  note: { pl: "za materiały o technologiach wojskowych", en: "for reporting on military technology" }
+  kind: award
+  title: { pl: "Halabarda rektora Akademii Obrony Narodowej", en: "Halabarda" }
+  note: { pl: "za materiały o technologiach wojskowych", en: "awarded by the rector of Poland's National Defence Academy (AON), for reporting on military technology" }
 - year: 2006
+  kind: award
   title: { pl: "Prix CIRCOM Regional", en: "Prix CIRCOM Regional" }
   note: { pl: "europejska nagroda za najlepszy regionalny materiał telewizyjny", en: "European award for the best regional television news story" }
 - year: 2005
-  title: { pl: "Zielona Gruszka SDRP", en: "Green Pear, SDRP" }
-  note: { pl: "dla najbardziej obiecującego młodego dziennikarza", en: "for the most promising young journalist" }
+  kind: award
+  title: { pl: "Zielona Gruszka SDRP", en: "Zielona Gruszka" }
+  note: { pl: "dla najbardziej obiecującego młodego dziennikarza", en: "awarded by the Association of Journalists of the Republic of Poland (SDRP) to the most promising young journalist" }
+

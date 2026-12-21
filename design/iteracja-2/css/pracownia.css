@@ -1,0 +1,25 @@
+/* Hybryda H+G — Pracownia. Spectral + IBM Plex Sans; panel boczny. */
+.p{background:#fdfcfa;color:#1c1c1a;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6}
+.p a{color:inherit;text-decoration:none}
+.p a:hover{color:#1f5249;text-decoration:underline;text-underline-offset:3px}
+.p .serif,.p h1,.p h2,.p h3{font-family:'Spectral',Georgia,serif;font-weight:400}
+.p h1,.p h2,.p h3{margin:0;line-height:1.12}
+.p .shell{display:flex;min-height:100%}
+.p .side{width:330px;flex-shrink:0;background:#1f3b36;color:#f4f1ea;padding:44px 36px;box-sizing:border-box}
+.p .side a:hover{color:#e3c79a}
+.p .side .muted{color:#b9c9c3}
+.p .side .grp{margin-top:26px;font-size:12px;font-weight:600;color:#e3c79a;letter-spacing:.03em}
+.p .side nav a{display:block;padding:5px 0;font-size:16px}
+.p .main{flex:1;min-width:0;padding:52px 64px}
+.p .label{font-size:12px;font-weight:600;color:#1f5249;letter-spacing:.03em}
+.p .muted{color:#5c5a55}
+.p .rule{border-top:1px solid #dedad2}
+.p .h2{font-size:34px}
+.p .entry{padding:16px 0;border-top:1px solid #dedad2}
+.p .entry .t{font-family:'Spectral',Georgia,serif;font-size:22px;line-height:1.3}
+.p .entry .m{font-size:13px;color:#5c5a55;margin-top:4px}
+.p .sample{font-style:italic;color:#5c5a55}
+.p .tag-sample{display:inline-block;font-size:11px;font-style:normal;border:1px dashed #9a978f;padding:1px 6px;margin-left:8px;color:#5c5a55;vertical-align:middle}
+.p .more{font-size:14px;font-weight:600;color:#1f5249}
+.p .lang{font-size:11px;border:1px solid #9a978f;padding:0 4px;margin-left:8px;color:#5c5a55;vertical-align:3px}
+.p .oxblood{color:#7a2e2a}

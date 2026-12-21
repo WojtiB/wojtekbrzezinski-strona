@@ -1,30 +1,80 @@
-- title: "Krzemowa Kompania. Jak kolonizuje nas Big Tech"
-  authors: Agata Kaźmierska, Wojciech Brzeziński
-  publisher: Wydawnictwo Port
+# Książki. Tytuły i podtytuły zawsze w oryginale (także w wersji EN).
+# desc: akapity; w katalogu pokazywany jest pierwszy, na podstronie całość.
+# Sekcje reviews / interviews / events / excerpt / related (lista adresów tekstów) pokazują się tylko, gdy nie są puste.
+# editions: lista wydań (na przyszłość kolejnych wydań).
+- slug: krzemowa-kompania
+  title: Krzemowa kompania
+  subtitle: Jak kolonizuje nas Big Tech
+  authors: [Agata Kaźmierska, Wojciech Brzeziński]
+  publisher: { pl: Wydawnictwo Port, en: Port }
   year: 2026
-  cover: assets/okladka-krzemowa-kompania.jpg
-  url: ""       # link do wydawcy / księgarni
+  cover: okladka-krzemowa-kompania.jpg
+  url: https://wydawnictwoport.pl/ksiazki/krzemowa-kompania/
+  editions:
+    - { date: 2026-08-26, isbn: 978-83-68380-56-9, pages: 336 }
   desc:
-    pl: O władzy wielkich firm technologicznych — od analogii z Kompanią Wschodnioindyjską po centra danych, sztuczną inteligencję i państwa, które oddają swoje funkcje platformom („suwerenność na abonament”).
-    en: On the power of Big Tech — from parallels with the East India Company to data centres, AI and states that hand their functions over to platforms ("sovereignty by subscription").
-- title: "Co to będzie? Krótki przewodnik po końcach świata"
-  authors: Agata Kaźmierska, Wojciech Brzeziński
-  publisher: Wydawnictwo Port
+    pl: |
+      Przed kilkuset laty europejskie kompanie handlowe budowały własne imperia, podporządkowywały sobie całe kraje i przejmowały funkcje państw. Dziś jesteśmy świadkami narodzin imperiów innego rodzaju.
+
+      Największe firmy technologiczne kontrolują infrastrukturę, za pośrednictwem której pracujemy, rozmawiamy, robimy zakupy i dowiadujemy się o świecie. Od ich decyzji coraz częściej zależy także funkcjonowanie państw. Przyglądamy się temu, jak powstała ta potęga, kto sprawuje nad nią kontrolę i ile suwerenności jesteśmy gotowi oddać w zamian za wygodę.
+    en: |
+      Centuries ago, European trading companies built empires, ruled territories and assumed the powers of governments. Today, we're witnessing the rise of a different kind of empire.
+
+      The world's largest technology companies control much of the infrastructure through which we work, communicate, shop and learn about the world. Governments, too, increasingly depend on their decisions. We explore how these companies acquired their power, who can hold them accountable, and how much sovereignty we're willing to trade for convenience.
+  reviews: []
+  interviews: []
+  events: []
+  excerpt: null
+  related: []
+
+- slug: co-to-bedzie
+  title: Co to będzie?
+  subtitle: Krótki przewodnik po końcach świata
+  authors: [Agata Kaźmierska, Wojciech Brzeziński]
+  publisher: { pl: Wydawnictwo Port, en: Port }
   year: 2025
-  cover: assets/okladka-co-to-bedzie.jpg
+  cover: okladka-co-to-bedzie.jpg
   url: https://wydawnictwoport.pl/ksiazki/co-to-bedzie/
+  editions: []
   note:
     pl: Nominacja do nagrody Mądra Książka Roku
-    en: Nominated for the Mądra Książka Roku (Wise Book of the Year) award
+    en: Nominated for the Mądra Książka Roku award
   desc:
-    pl: Jak mógłby skończyć się świat i jak niewiele brakowało, by już się skończył — od zagrożeń z kosmosu i zmiany klimatu po pandemie, bunt robotów i wyłączenie internetu. Z przymrużeniem oka o tym, jak się przygotować.
-    en: How the world might end, and how close it has already come — from threats from space and climate change to pandemics, a robot uprising and an internet shutdown. With tongue-in-cheek advice on how to prepare.
-- title: "Strefy cyberwojny"
-  authors: Agata Kaźmierska, Wojciech Brzeziński
-  publisher: Wydawnictwo 4eM
+    pl: |
+      Świat miał się już skończyć wiele razy. Wciąż tu jesteśmy, ale lista rzeczy, które mogą pójść nie tak, jest całkiem długa. Zagrożenia z kosmosu, zmiana klimatu, pandemie, bunt robotów, a nawet wyłączenie internetu.
+
+      Przyglądamy się możliwym scenariuszom końca świata, sprawdzamy, jak blisko katastrofy znaleźliśmy się już w przeszłości, i zastanawiamy się, czy na koniec świata można się przygotować. O sprawach śmiertelnie poważnych piszemy z przymrużeniem oka.
+    en: |
+      The world was supposed to end many times. We're still here, but there's a remarkably long list of things that could go wrong: cosmic disasters, climate change, pandemics, rebellious robots and even the collapse of the internet.
+
+      We explore possible scenarios for the end of the world, examine how close humanity has already come to catastrophe, and ask whether there's anything we can do to prepare. A book about deadly serious subjects, written with a sense of humour.
+  reviews: []
+  interviews: []
+  events: []
+  excerpt: null
+  related: []
+
+- slug: strefy-cyberwojny
+  title: Strefy cyberwojny
+  subtitle: ""
+  authors: [Agata Kaźmierska, Wojciech Brzeziński]
+  publisher: { pl: Oficyna 4eM, en: Oficyna 4eM }
   year: 2018
-  cover: assets/okladka-strefy-cyberwojny.jpg
+  cover: okladka-strefy-cyberwojny.jpg
   url: https://www.4em.pl/cyberwojny/
+  editions: []
   desc:
-    pl: Jak działają manipulacja w sieci i zagrożenia napędzane przez algorytmy — i jak się przed nimi chronić.
-    en: How online manipulation and algorithm-driven threats work — and how to protect yourself.
+    pl: |
+      Internet daje nam dostęp do ogromnych zasobów wiedzy, pozwala komunikować się z ludźmi na całym świecie i ułatwia codzienne życie. Daje też ogromne możliwości tym, którzy chcą nami manipulować, wpływać na nasze decyzje i wykorzystywać nasze dane.
+
+      Przyglądamy się mechanizmom internetowej propagandy, cyfrowej inwigilacji i zagrożeniom związanym z algorytmami. Pokazujemy, jak działają i co możemy zrobić, żeby się przed nimi bronić.
+    en: |
+      The internet gives us access to vast amounts of knowledge, connects us with people around the world and makes everyday life easier. It also provides powerful tools for those who want to manipulate us, influence our decisions and exploit our data.
+
+      We examine online propaganda, digital surveillance and the threats posed by algorithms, exploring how they work and what we can do to protect ourselves.
+  reviews: []
+  interviews: []
+  events: []
+  excerpt: null
+  related: []
+

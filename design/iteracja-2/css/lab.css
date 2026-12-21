@@ -1,0 +1,23 @@
+/* Kierunek B — Laboratorium. Archivo, siatka 12 kolumn. */
+.b{background:#f6f6f3;color:#111;font-family:'Archivo',system-ui,sans-serif;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
+.b a{color:inherit;text-decoration:none}
+.b a:hover{color:#2140e8}
+.b .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:0 56px}
+.b .top{display:flex;justify-content:space-between;align-items:center;padding:22px 56px;font-size:14px;font-weight:500;border-bottom:1px solid #111}
+.b .top nav{display:flex;gap:26px}
+.b .top .util{display:flex;gap:18px;color:#5f5f5a}
+.b h1,.b h2,.b h3{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1}
+.b .name{font-size:148px;letter-spacing:-.05em;line-height:.86;font-weight:800}
+.b .h2{font-size:40px}
+.b .label{font-size:12px;font-weight:600;color:#5f5f5a}
+.b .accent{color:#2140e8}
+.b .muted{color:#5f5f5a}
+.b .row{display:grid;grid-template-columns:110px 130px minmax(0,1fr) 200px;gap:24px;padding:16px 0;border-top:1px solid #d4d4cf;align-items:baseline}
+.b .row .t{font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.b .row .d,.b .row .o{font-size:13px;color:#5f5f5a}
+.b .row .ty{font-size:13px;font-weight:600;color:#2140e8}
+.b .sample{color:#5f5f5a;font-style:italic;font-weight:500}
+.b .tag-sample{display:inline-block;font-size:11px;font-style:normal;font-weight:600;border:1px dashed #8c8c86;padding:1px 6px;margin-left:8px;color:#5f5f5a;vertical-align:middle}
+.b .more{font-size:14px;font-weight:600;color:#2140e8}
+.b .foot{border-top:2px solid #111;padding:40px 56px;font-size:14px}
+.b .lang{font-size:11px;font-weight:600;border:1px solid #111;padding:0 4px;margin-left:8px;vertical-align:3px}

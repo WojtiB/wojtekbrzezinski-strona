@@ -16,10 +16,12 @@
   desc: { pl: "Teksty o nauce, kosmosie i sztucznej inteligencji.", en: "Features on science, space and AI." }
 - name: Zielona Interia
   url: https://zielona.interia.pl/autor/wojciech-brzezinski   # TODO: sprawdź adres strony autora
+  verified: false
   listing: secondary
   desc: { pl: "Stała współpraca — bieżące informacje o klimacie, energetyce i przyrodzie.", en: "Ongoing collaboration — news on climate, energy and nature." }
 - name: GeekWeek (Interia)
   url: https://geekweek.interia.pl   # TODO: adres strony autora
+  verified: false
   period: "2020–"
   listing: secondary
   desc: { pl: "Teksty o nauce i technologii.", en: "Science and technology pieces." }
@@ -30,7 +32,7 @@
   desc: { pl: "Reportaże o przygodzie, nauce i technologii — m.in. komercyjne loty kosmiczne i darknet. Magazyn już nie istnieje; linki prowadzą do Internet Archive.", en: "Features on adventure, science and technology, including commercial spaceflight and the darknet. The magazine has closed; links go to the Internet Archive." }
 - name: Academia PAN
   url: https://academia.pan.pl
-  listing: main
+  listing: none   # afiliacja; teksty niepodpisane — bez importu i bez listy
   desc: { pl: "Wywiady z naukowcami i materiały multimedialne.", en: "Interviews with scientists and multimedia features." }
 - name: Substack
   url: https://wojtekb.substack.com

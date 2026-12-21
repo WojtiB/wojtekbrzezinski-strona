@@ -28,8 +28,8 @@ import requests
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).parent))
-from common import (DATA, ROOT, clean_people, load_articles, load_yaml, norm_url,  # noqa: E402
-                    save_articles)
+from common import (DATA, ROOT, assign_ids, atomic_write_json, clean_people, find_moved,  # noqa: E402
+                    load_articles, load_yaml, norm_url, save_articles)
 
 UA = "Mozilla/5.0 (compatible; portfolio-updater/1.0; +https://wojtekbrzezinski.pl)"
 S = requests.Session()
@@ -245,7 +245,7 @@ def generic_meta(url):
     r = get(url)
     if not r:
         return {}
-    soup = BeautifulSoup(r.text, "html.parser")
+    soup = BeautifulSoup(r.content, "html.parser")  # bajty: bs4 sam rozpozna kodowanie (TVN24)
 
     def meta(*names):
         for n in names:
@@ -279,6 +279,7 @@ def generic_meta(url):
         d["title"] = soup.title.get_text(strip=True)
     if d["title"]:
         d["title"] = re.sub(r"\s+[-|–]\s+(TVN24|Tygodnik w INTERIA\.PL|Zielona w INTERIA\.PL|INTERIA\.PL).*$", "", d["title"])
+    d["authors_raw"] = people
     d["people"] = clean_people(people)
     return {k: v for k, v in d.items() if v}
 
@@ -312,7 +313,7 @@ def update_queue(items):
     print(f"Kolejka linków: nowych {added}")
 
 
-def refresh_generic(items, limit=100):
+def refresh_generic(items, limit=200):
     todo = [a for a in items if a.get("source") not in ("tp",) and a.get("needs_refresh")]
     for a in todo[:limit]:
         m = generic_meta(a["url"])
@@ -324,6 +325,13 @@ def refresh_generic(items, limit=100):
                 a[k] = m[k]
         if m.get("people"):
             a["people"] = m["people"]
+        # strony autorskie redakcji (np. Interia) potrafią linkować teksty innych autorów:
+        # odrzucamy tekst, jeśli strona podaje autorów, a wśród nich nie ma mnie
+        raw = m.get("authors_raw") or []
+        if a.get("source") not in ("import", "tp") and raw and not any("brzezi" in x.lower() for x in raw):
+            a["_reject"] = True
+            print(f"  ✗ inny autor ({', '.join(raw)}): {str(a.get('title'))[:60]}")
+            continue
         if not a.get("outlet") and m.get("outlet"):
             a["outlet"] = m["outlet"]
         a["needs_refresh"] = False
@@ -404,6 +412,45 @@ def update_orcid(orcid):
     print(f"ORCID: {len(works)} prac")
 
 
+# ---------------------------------------------------------------- porządkowanie metadanych
+
+# Cykl rozpoznawany tylko po jawnym oznaczeniu redakcji: tytuł zaczynający się od „Algorytmy demokracji”
+# albo lead zaczynający się od „WybierAI” (TP oznacza tak odcinki cyklu).
+SERIES_RULES = [
+    (re.compile(r"^Algorytmy demokracji( 2023)?\s*[:.]"), re.compile(r"^WybierAI\b", re.I), "WybierAI: algorytmy demokracji"),
+]
+SERIES_EPISODE = re.compile(r"\bodc\.\s*(\d+)", re.I)
+EPISODE = re.compile(r"\s*\[(Miłego antropocenu!) #(\d+)\]\s*$|^(Miłego antropocenu!) \(#(\d+)\)\s*")
+
+
+def enrich(items):
+    """Rozdziela metadane: współautorzy / goście / cykl / odcinek / data importu.
+    Pole people zostaje dla zgodności wstecz. Rozmówców (interviewees) i tłumaczenia
+    tytułów wpisuje się ręcznie w content/overrides.yml."""
+    today = datetime.now(timezone.utc).date().isoformat()
+    for a in items:
+        a.setdefault("lang", "pl")
+        a.setdefault("imported", today)
+        title = a.get("title") or ""
+        m = EPISODE.search(title)
+        if m or a.get("kind") == "podcast":
+            a["kind"] = "podcast"
+            if m:
+                a["series"], a["episode"] = (m.group(1) or m.group(3)), int(m.group(2) or m.group(4))
+            a["guests"] = list(a.get("people") or [])
+            a["coauthors"] = []
+        else:
+            a["coauthors"] = list(a.get("people") or [])
+            a.setdefault("guests", [])
+        lead = a.get("lead") or ""
+        for rx_title, rx_lead, name in SERIES_RULES:
+            if rx_title.search(title) or rx_lead.search(lead):
+                a["series"] = name
+                m_ep = SERIES_EPISODE.search(lead[:60])
+                if m_ep and not a.get("episode"):
+                    a["episode"] = int(m_ep.group(1))
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -425,24 +472,54 @@ def main():
     cfg = load_yaml("sources.yml") or {}
     items = load_articles()
     before = len(items)
+    report = {"started": datetime.now(timezone.utc).isoformat(timespec="minutes"), "sources": [], "errors": 0}
+
+    def run(name, fn, *a, **kw):
+        """Awaria jednego źródła nie przerywa importu ani nie kasuje danych — trafia do raportu."""
+        n0 = len(items)
+        try:
+            fn(*a, **kw)
+            report["sources"].append({"source": name, "ok": True, "new": len(items) - n0})
+        except Exception as ex:  # noqa: BLE001
+            report["errors"] += 1
+            report["sources"].append({"source": name, "ok": False, "error": f"{type(ex).__name__}: {ex}"[:300]})
+            print(f"BŁĄD źródła {name}: {ex}", file=sys.stderr)
 
     if cfg.get("tygodnik_powszechny", {}).get("enabled", True):
-        update_tp(cfg["tygodnik_powszechny"], items, full=args.full, refresh=args.refresh)
+        run("tygodnik_powszechny", update_tp, cfg["tygodnik_powszechny"], items, full=args.full, refresh=args.refresh)
     for feed in cfg.get("feeds", []) or []:
         if feed.get("enabled", True):
-            update_feed(feed, items)
+            run(feed.get("id", feed.get("url")), update_feed, feed, items)
     for page in cfg.get("author_pages", []) or []:
         if page.get("enabled", True):
-            update_author_page(page, items)
-    update_queue(items)
-    refresh_generic(items)
+            run(page.get("id", page.get("url")), update_author_page, page, items)
+    run("to_import", update_queue, items)
+    run("refresh_generic", refresh_generic, items)
+    items[:] = [a for a in items if not a.get("_reject")]
     if cfg.get("orcid"):
-        update_orcid(cfg["orcid"])
+        run("orcid", update_orcid, cfg["orcid"])
 
-    save_articles(items)
-    stamp = {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "count": len(items)}
+    enrich(items)
+    # Teksty, które redakcja przeniosła pod nowy adres: zachowują id i slug, stary adres → url_aliases.
+    moved = 0
+    for a in [x for x in items if not x.get("id")]:
+        old = find_moved([x for x in items if x.get("id") and x is not a], a)
+        if old:
+            old.setdefault("url_aliases", []).append(old["url"])
+            old["url"] = a["url"]
+            for k in ("title", "lead", "image", "date"):
+                if a.get(k):
+                    old[k] = a[k]
+            items.remove(a)
+            moved += 1
+    new_ids = assign_ids(items)
+    save_articles(items)          # odmawia zapisu przy podejrzanym ubytku danych (DataLossError)
+    report.update({"finished": datetime.now(timezone.utc).isoformat(timespec="minutes"), "count": len(items),
+                   "added": len(items) - before, "new_ids": new_ids, "moved": moved})
+    atomic_write_json(DATA / "import_report.json", report)
+    stamp = {"updated": report["finished"], "count": len(items)}
     (DATA / "status.json").write_text(json.dumps(stamp) + "\n", encoding="utf-8")
-    print(f"Razem: {len(items)} (+{len(items) - before})")
+    print(f"Razem: {len(items)} (+{len(items) - before}); błędy źródeł: {report['errors']}")
 
 
 if __name__ == "__main__":
