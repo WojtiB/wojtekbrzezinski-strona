@@ -14,6 +14,9 @@ import unicodedata
 
 import yaml
 
+sys.path.insert(0, os.path.join(sys.argv[1], 'scripts'))
+from common import topics_for  # noqa: E402  ten sam słownik tematów co generator strony
+
 REPO, OUT = sys.argv[1], sys.argv[2]
 ASSETS_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'zasoby')
 TODAY = dt.date(2026, 12, 21) if os.environ.get('PROTO_TODAY') is None else dt.date.fromisoformat(os.environ['PROTO_TODAY'])
@@ -151,7 +154,7 @@ for a in raw:
     ARTS.append({
         'slug': slug, 'url': a['url'], 'title': title, 'display_title': re.sub(r'^Miłego antropocenu! \(#\d+\)\s*', '', re.sub(r'\s*\[Miłego antropocenu! #\d+\]\s*$', '', title)),
         'title_en': ov.get('title_en', ''), 'summary_en': ov.get('lead_en', ''), 'lead': a.get('lead') or '',
-        'outlet': a.get('outlet', ''), 'date': (a.get('date') or '')[:10], 'kind': kind, 'topics': ov.get('topics', a.get('topics') or []),
+        'outlet': a.get('outlet', ''), 'date': (a.get('date') or '')[:10], 'kind': kind, 'topics': ov.get('topics', a.get('topics') or topics_for(title + ' ' + (a.get('lead') or ''))),
         'coauthors': coauthors, 'guests': guests, 'interviewees': ov.get('interviewees', a.get('interviewees', [])),
         'series': series, 'episode': a.get('episode') or (int(m.group(2)) if m else None), 'lang': a.get('lang') or 'pl',
         'alt_lang_url': ov.get('alt_lang_url', ''), 'featured': bool(ov.get('featured')),
@@ -611,7 +614,11 @@ SERIES = {s['slug']: s for s in media.get('series', [])}
 def series_eps(s):
     if not s.get('episodes_from_archive'):
         return []
-    return sorted([a for a in ARTS if a['series'] == s['episodes_from_archive']], key=lambda a: a['episode'] or 0, reverse=True)
+    eps = sorted([a for a in ARTS if a['series'] == s['episodes_from_archive']], key=lambda a: a['episode'] or 0, reverse=True)
+    for a in eps:
+        if not a['guests'] and a['episode'] in (s.get('episode_guests') or {}):
+            a['guests'] = s['episode_guests'][a['episode']]
+    return eps
 
 
 def p_av():
@@ -654,7 +661,8 @@ def p_series(s):
     if links:
         facts += f'<dt>{t("Gdzie słuchać" if s["type"] == "podcast" else "Gdzie obejrzeć", "Listen" if s["type"] == "podcast" else "Watch")}</dt><dd><ul class="link-list plain">{links}</ul></dd>'
     def ep(a):
-        g = (t('gość: ', 'guest: ') + e(', '.join(a['guests']))) if a['guests'] else ''
+        many = len(a['guests']) > 1
+        g = (t('goście: ' if many else 'gość: ', 'guests: ' if many else 'guest: ') + e(', '.join(a['guests']))) if a['guests'] else ''
         d = fdate(a['date']) if a['date'] else ''
         return dated_row(f'#{a["episode"]}' if a['episode'] else '', art_title(a), ' · '.join(x for x in (d, g) if x), f'<a class="more" href="{e(a["url"])}">{t("Słuchaj", "Listen")} →</a>')
     eps_html = ''.join(ep(a) for a in eps)
@@ -693,6 +701,8 @@ def write(rel, s):
 
 def main():
     global LANG, DEPTH
+    for s in media.get('series', []):
+        series_eps(s)
     for L in ('pl', 'en'):
         LANG, DEPTH = L, 1
         i = 0 if L == 'pl' else 1

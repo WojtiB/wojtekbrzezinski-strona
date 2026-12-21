@@ -6,7 +6,7 @@
   title: Krzemowa kompania
   subtitle: Jak kolonizuje nas Big Tech
   authors: [Agata Kaźmierska, Wojciech Brzeziński]
-  publisher: Wydawnictwo Port
+  publisher: { pl: Wydawnictwo Port, en: Port }
   year: 2026
   cover: okladka-krzemowa-kompania.jpg
   url: https://wydawnictwoport.pl/ksiazki/krzemowa-kompania/
@@ -31,7 +31,7 @@
   title: Co to będzie?
   subtitle: Krótki przewodnik po końcach świata
   authors: [Agata Kaźmierska, Wojciech Brzeziński]
-  publisher: Wydawnictwo Port
+  publisher: { pl: Wydawnictwo Port, en: Port }
   year: 2025
   cover: okladka-co-to-bedzie.jpg
   url: https://wydawnictwoport.pl/ksiazki/co-to-bedzie/
@@ -58,7 +58,7 @@
   title: Strefy cyberwojny
   subtitle: ""
   authors: [Agata Kaźmierska, Wojciech Brzeziński]
-  publisher: Oficyna 4eM
+  publisher: { pl: Oficyna 4eM, en: Oficyna 4eM }
   year: 2018
   cover: okladka-strefy-cyberwojny.jpg
   url: https://www.4em.pl/cyberwojny/

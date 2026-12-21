@@ -16,6 +16,28 @@ series:
     links:
       - { label: { pl: "Strona cyklu w „Tygodniku Powszechnym”", en: "Series page at Tygodnik Powszechny" }, url: "https://www.tygodnikpowszechny.pl/milego-antropocenu-podcast" }
     episodes_from_archive: "Miłego antropocenu!"   # odcinki = teksty z data/articles.json z tym cyklem
+    # goście odcinków według strony cyklu w TP (uzupełnia brakujące dane importu)
+    episode_guests:
+      1: [Sławosz Uznański]
+      2: [Jan Zalasiewicz]
+      3: [Kamil Muzyka]
+      4: [Jacek Jemielity]
+      5: [Marcin Pawłowski]
+      6: [Katarzyna Nowaczyk-Basińska]
+      7: [Richard Thompson]
+      8: [Tomasz Noga]
+      9: [Alek Tarkowski]
+      10: [Sebastian Kondracki]
+      12: [Jacek Bełdowski]
+      13: [Anna Łosiak]
+      14: [Daria Hemmerling]
+      15: [Joanna Bagniewska]
+      16: [Michał Kosiński]
+      17: [Katarzyna Lindner-Cendrowska, Marek Konefał]
+      18: [Jan Kocoń]
+      19: [Marcin Gawroński]
+      20: [Anna Wierzbicka]
+      21: [Ewelina Kurtys]
     funding:
       pl: Projekt dofinansowany ze środków budżetu państwa przyznanych przez Ministra Nauki i Szkolnictwa Wyższego w ramach programu „Społeczna Odpowiedzialność Nauki II”.
       en: "The project was co-funded from the state budget by the Polish Minister of Science and Higher Education under the programme Społeczna Odpowiedzialność Nauki II."

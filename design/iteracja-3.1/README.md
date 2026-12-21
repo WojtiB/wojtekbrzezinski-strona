@@ -51,3 +51,56 @@ Przygotowane na później (bez przebudowy): osobna zakładka badań (osobne kate
 - Importer (`scripts/update.py`): rozdziela współautorów, gości, cykl, odcinek, datę importu.
 - Zdjęcia prasowe w pełnej rozdzielczości z autorami i zasadami wykorzystania; biogramy .txt.
 - RSS z tekstów z datą.
+
+## Brakujące materiały
+
+1. Aktualny wykaz kursów i sylabusy (zwłaszcza: czy istnieje kurs o AI w pracy dziennikarzy, wymieniony w tekście „Dydaktyka”; opis i okres „Digital Disinformation”; opisy kursów Professional Standards vs. Propaganda Agents, warsztatu audio storytellingu i warsztatu researchu).
+2. Dane bibliograficzne „Co to będzie?” i „Strefy cyberwojny”: data wydania, ISBN, liczba stron.
+3. Recenzje, wywiady o książkach, spotkania autorskie, fragmenty (sekcje gotowe, ukryte do czasu uzupełnienia).
+4. „Horyzont zdarzeń”: okres emisji, ewentualne wybrane odcinki lub materiały wideo, grafika programu.
+5. „Miłego antropocenu!”: okres (początek), linki do platform (Spotify, Apple Podcasts, YouTube), jeśli istnieją.
+6. Gościnne wystąpienia w radiu i telewizji (sekcja ukryta, dopóki pusta).
+7. Szczegóły Wiosennej Szkoły Dziennikarstwa o Nauce (daty, miejsce, rola).
+8. Angielskie tytuły i streszczenia tekstów — obecnie 6 tytułów (`content/overrides.yml`).
+9. Zasady wykorzystania zdjęć prasowych — w `content/bios.yml` jest proponowane brzmienie do akceptacji.
+
+## Dane archiwum (stan 21.12.2026)
+
+Pełny import uruchomiony w GitHub Actions (workflow `dane-projekt.yml`, tylko gałąź projektowa): **528 tekstów, wszystkie z datą publikacji, 517 z leadem** (Tygodnik Powszechny 506, Logo 10 — po ukryciu poradników 2 widoczne, Tygodnik Interii 8, TVN24 Premium 4; bez materiałów sponsorowanych). Wykryty i naprawiony błąd importera: strona autorska Tygodnika Interii podsuwała teksty innych autorów (29 pozycji) — importer odrzuca teraz teksty, których autorem w metadanych nie jestem. Naprawione kodowanie tytułów TVN24. Odcinki „Miłego antropocenu!” #1–21 z gośćmi (według strony cyklu w TP).
+
+## Testy (Chromium, Playwright, kroje Instrument)
+
+- **Szerokości 320, 390, 768, 1024, 1440 px** — 33 strony (wszystkie strony główne i podstrony PL/EN, przykładowe strony tekstów, spis, system): brak poziomego przewijania, brak błędów JS, brak niedziałających odsyłaczy wewnętrznych. Jedyne zgłoszenia to zdjęcia prasowe ładowane leniwie (`loading="lazy"`) w chwili pomiaru — pobierają się poprawnie (test pobierania).
+- **Testy funkcjonalne** (`narzedzia/test_funkcje.py`) — 24/24: filtry z adresu URL, aktualizacja adresu, „Wyczyść filtry”, wyszukiwanie bez polskich znaków, komunikat przy braku wyników, lata z danych, teksty bez daty nie na początku, przełącznik PL↔EN na stronie tekstu, „In Polish”, pobieranie biogramów i zdjęć, kopiowanie biogramu, „Przejdź do treści”, widoczny fokus, menu mobilne (fokus, Esc), zwijany panel filtrów, rozwinięcie panelu przy aktywnych filtrach z adresu.
+- **Brakujące dane**: generator uruchomiony na okrojonych danych (bez wystąpień, kursów bez harmonogramu, książek bez wydań, tekstów bez dat i tematów) — wszystkie puste sekcje ukryte, bez nagłówków bez treści.
+- **Kontrast** (WCAG 2.1): tekst 15,0:1, pomocniczy 6,1:1 (5,4:1 na polu), odsyłacze 7,8:1, bordo 8,2:1, na zieleni: tekst 10,6:1, pomocniczy 7,0:1, mosiądz 7,4:1.
+- Niewykonane: Safari/iOS, czytniki ekranu. Miniatura nagrania z YouTube nie ładuje się w środowisku testowym (blokada sieci) — strona pokazuje wtedy ciemne pole z przyciskiem odtwarzania.
+
+## Fakty do potwierdzenia
+
+1. **TVN24**: CV z 2023 r. — „2021–obecnie”, CV z 2026 r. — „2021–2024”. Na stronie: 2021–2024.
+2. **Academia PAN**: CV z 2026 r. podaje start „maj 2025”; na stronie „od 2025”.
+3. **Studia magisterskie**: CV 2023 — Collegium Civitas, MSc 2023–obecnie; CV 2026 — Civitas University 2023–2025. Nazwa uczelni na dyplomie (Collegium Civitas czy Uniwersytet Civitas) i rok ukończenia.
+4. **Angielskie nazwy instytucji**: AON — CV: „National Defense University”, biogram EN: „National Defence Academy”; Civitas — „Civitas University” czy „Collegium Civitas”.
+5. **Zielona Gruszka**: CV 2023 — Stowarzyszenie Dziennikarzy Polskich, CV 2026 — SDRP (Stowarzyszenie Dziennikarzy RP).
+6. **Grand Press 2023**: kategoria Digital and Technology potwierdzona w biogramie TP i obu CV; w archiwum Fundacji Grand Press nie udało się odczytać roku 2023 (strona ucięta). Nominacja 2024 potwierdzona w archiwum (kategoria Dziennikarstwo specjalistyczne i nowe formy dziennikarstwa).
+7. **Książki**: „Krzemowa kompania” — dane z Portu (premiera 26.08.2026, ISBN 978-83-68380-56-9, 336 s.); CV 2026 ma nieaktualny podtytuł „Jak skolonizował nas Big Tech”. „Co to będzie?” i „Strefy cyberwojny” — brak daty wydania, ISBN, stron; wydawca „Strefy”: Oficyna 4eM (dokument redakcyjny) vs „Wydawnictwo 4eM” (CV).
+8. **KSJ Science Editing Handbook**: status publikacji przekładu i zakres roli (CV 2026: pełny przekład, 2026, za zgodą KSJ; brak publicznego adresu).
+9. **Kursy**: aktualny wykaz. „Media a nauka” (UJ) — nazwa z programu; w kalendarzu „Nauka a Media”, w profilu „Nauka i media”. Czy publikować współprowadzącego (Tomasz Aleksandrowicz), formę (30 h, 5 ECTS) i daty bloków (6–27.10.2026)? „Digital Disinformation” — okres (od którego semestru).
+10. **„Horyzont zdarzeń”**: okres emisji (CV podaje tylko zatrudnienie w Polsat News 2008–2021).
+11. **„Miłego antropocenu!”**: odcinki z dat importu: #1 — 11.12.2023, #21 — 6.06.2025 (okres „do 2025” zgodny). Strona TP podaje finansowanie z programu „Społeczna Odpowiedzialność Nauki II” — dodane; inni współtwórcy — brak danych.
+12. **Wiosenna Szkoła Dziennikarstwa o Nauce**: daty, miejsce, organizator (przyjęłam: z Uniwersytetem Civitas), Twoja rola.
+13. **Zdjęcia prasowe**: zgoda autorów (Rafał Meszka, Grażyna Makara) na udostępnianie do pobrania; brzmienie zasad wykorzystania (`content/bios.yml`).
+14. **Adres kontaktowy** wojtek@wojtekbrzezinski.pl — skrzynka jeszcze nie działa (konfiguracja w nazwa.pl).
+15. **Współautorzy w archiwum**: importer bierze autorów z metadanych TP. Część osób może być rozmówcami (np. Juan Luis Arsuaga, Michał Sikorski, Jan Zalasiewicz) — do oznaczenia w `overrides.yml` jako `interviewees`.
+16. **Frontiers** (rada doradcza od 2023) — czy nadal aktualne.
+
+## Do rozwiązania przed wdrożeniem
+
+1. **Przeniesienie szablonów do generatora produkcyjnego** (`scripts/build.py`, `templates/`): prototyp ma już działać na tych samych danych; w tej gałęzi `site.yml` nie zawiera już biogramów (są w `bios.yml`), więc stary generator wymaga przepisania przed scaleniem z `main`.
+2. **Codzienny workflow na `main` kończy się błędem**, bo GitHub Pages nie jest włączony (Settings → Pages → GitHub Actions) — do włączenia przy wdrożeniu albo wstrzymania harmonogramu do tego czasu.
+3. **Domena i poczta w nazwa.pl** (rekordy DNS dla GitHub Pages + MX dla skrzynki).
+4. **Kroje z Google Fonts** — przy wdrożeniu warto hostować je lokalnie (RODO, szybkość).
+5. **Miniatura YouTube** ładowana z serwerów Google — jak wyżej, można zapisać lokalnie.
+6. **Grafika „Miłego antropocenu!”** pobrana ze strony TP — do potwierdzenia, czy można jej używać na stronie.
+7. Proponuję zostawić `dane-projekt.yml` tylko w gałęzi projektowej i usunąć przed scaleniem.
