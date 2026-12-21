@@ -125,6 +125,8 @@ def _call_once(items, model, token):
                 body = json.loads(raw)
             except json.JSONDecodeError:
                 raise ServiceDown(f"odpowiedź API nie jest JSON (HTTP {r.status}, {r.headers.get('Content-Type')}, adres {r.geturl()}): {raw[:200]!r}")
+    except (TimeoutError, ConnectionError) as ex:
+        raise Transient(f"{type(ex).__name__}: {ex}")
     except urllib.error.HTTPError as ex:
         text = ex.read().decode(errors="replace")[:300]
         if ex.code == 429:
@@ -136,6 +138,8 @@ def _call_once(items, model, token):
         if ex.code == 413 or "too large" in text.lower() or "maximum context" in text.lower() or "tokens" in text.lower():
             raise TooLarge(text)
         raise RuntimeError(f"HTTP {ex.code}: {text}")
+    except urllib.error.URLError as ex:
+        raise Transient(f"URLError: {ex.reason}")
     return parse_content(body)
 
 

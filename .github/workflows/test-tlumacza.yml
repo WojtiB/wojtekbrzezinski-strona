@@ -1,6 +1,6 @@
 # Test rzeczywistego API tłumacza. Tłumaczy 3 teksty do osobnego pliku w reports/ — nie zmienia data/articles_en.json.
 # Dostawca jak w update.yml: domyślnie GitHub Models; inny — sekret TRANSLATE_API_KEY + zmienne TRANSLATE_ENDPOINT/TRANSLATE_MODEL.
-# (przebieg 18: bez diagnostyki)
+# (przebieg 19: timeout jako błąd chwilowy)
 name: Test tłumacza
 on:
   push:
