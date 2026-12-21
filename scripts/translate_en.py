@@ -63,10 +63,15 @@ def call(items, model, token):
                "messages": [{"role": "system", "content": RULES},
                             {"role": "user", "content": json.dumps({"items": items}, ensure_ascii=False)}]}
     req = urllib.request.Request(ENDPOINT, data=json.dumps(payload).encode(), method="POST", headers={
-        "Authorization": f"Bearer {token}", "Content-Type": "application/json", "Accept": "application/json"})
+        "Authorization": f"Bearer {token}", "Content-Type": "application/json",
+        "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "wojtekbrzezinski-strona"})
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
-            body = json.load(r)
+            raw = r.read()
+            try:
+                body = json.loads(raw)
+            except json.JSONDecodeError:
+                raise ValueError(f"odpowiedź API nie jest JSON (HTTP {r.status}, {r.headers.get('Content-Type')}): {raw[:200]!r}")
     except urllib.error.HTTPError as ex:
         text = ex.read().decode(errors="replace")[:300]
         if ex.code == 429:
