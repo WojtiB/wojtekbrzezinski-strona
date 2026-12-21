@@ -1,8 +1,8 @@
-- title: "Krzemowa Kompania. Jak skolonizował nas Big Tech"
+- title: "Krzemowa Kompania. Jak kolonizuje nas Big Tech"
   authors: Agata Kaźmierska, Wojciech Brzeziński
   publisher: Wydawnictwo Port
   year: 2026
-  cover: ""     # np. assets/krzemowa-kompania.jpg
+  cover: assets/okladka-krzemowa-kompania.jpg
   url: ""       # link do wydawcy / księgarni
   desc:
     pl: O władzy wielkich firm technologicznych — od analogii z Kompanią Wschodnioindyjską po centra danych, sztuczną inteligencję i państwa, które oddają swoje funkcje platformom („suwerenność na abonament”).
@@ -11,6 +11,7 @@
   authors: Agata Kaźmierska, Wojciech Brzeziński
   publisher: Wydawnictwo Port
   year: 2025
+  cover: assets/okladka-co-to-bedzie.jpg
   url: https://wydawnictwoport.pl/ksiazki/co-to-bedzie/
   note:
     pl: Nominacja do nagrody Mądra Książka Roku
@@ -22,6 +23,7 @@
   authors: Agata Kaźmierska, Wojciech Brzeziński
   publisher: Wydawnictwo 4eM
   year: 2018
+  cover: assets/okladka-strefy-cyberwojny.jpg
   url: https://www.4em.pl/cyberwojny/
   desc:
     pl: Jak działają manipulacja w sieci i zagrożenia napędzane przez algorytmy — i jak się przed nimi chronić.

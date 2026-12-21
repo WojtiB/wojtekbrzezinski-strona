@@ -173,3 +173,4 @@ nav .lang{font-family:var(--mono);font-size:13px;border:1px solid #ffffff40;padd
 .outlets li{border-top:2px solid var(--gold);padding-top:12px}
 .outlets h3 a{text-decoration:none}
 .outlets p{color:var(--muted);font-size:15px;margin-bottom:6px}
+.cover-shelf{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;box-shadow:0 10px 24px #0f1f3a33;transition:transform .2s}.book:hover .cover-shelf{transform:translateY(-4px)}

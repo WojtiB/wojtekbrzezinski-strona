@@ -58,7 +58,7 @@
     <div class="shelf">
       {% for b in books %}
       <a class="book" href="{{ url('books') }}#b{{ loop.index }}">
-        <span class="cover c{{ loop.index }}"><span class="cv-t">{{ b.title.split('.')[0].split('?')[0] ~ ('?' if '?' in b.title else '') }}</span><span class="cv-a">Kaźmierska · Brzeziński</span></span>
+        {% if b.cover %}<img class="cover-shelf" src="{{ root }}{{ b.cover }}" alt="{{ b.title }}">{% else %}<span class="cover c{{ loop.index }}"><span class="cv-t">{{ b.title.split('.')[0].split('?')[0] ~ ('?' if '?' in b.title else '') }}</span><span class="cv-a">Kaźmierska · Brzeziński</span></span>{% endif %}
         <span class="bk-meta">{{ b.publisher }}{% if b.year %}, {{ b.year }}{% endif %}</span>
       </a>
       {% endfor %}
