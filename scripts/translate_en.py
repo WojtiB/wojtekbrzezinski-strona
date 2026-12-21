@@ -74,7 +74,7 @@ RETRY_WAITS = (10, 30)   # sekundy między ponowieniami przy 500/502/503/504 (pr
 # Modele zapasowe (po przecinku), próbowane, gdy główny model jest trwale przeciążony.
 FALLBACK_MODELS = [m.strip() for m in os.environ.get(
     "TRANSLATE_FALLBACK_MODELS",
-    "gemini-2.5-flash,gemini-2.5-flash-lite" if "googleapis.com" in ENDPOINT else "").split(",") if m.strip()]
+    "gemini-3.5-flash,gemini-3.1-flash-lite,gemini-3.5-flash-lite" if "googleapis.com" in ENDPOINT else "").split(",") if m.strip()]
 USED_MODEL = {}
 
 
@@ -87,6 +87,10 @@ def call(items, model, token):
                 out = _call_once(items, m, token)
                 USED_MODEL["last"] = m
                 return out
+            except ModelUnavailable as ex:
+                last = ex
+                print(f"  model {m} niedostępny, próbuję następnego", flush=True)
+                break
             except Transient as ex:
                 last = ex
                 if wait is None:
@@ -94,10 +98,14 @@ def call(items, model, token):
                     break
                 print(f"  chwilowy błąd dostawcy ({m}), ponawiam za {wait} s", flush=True)
                 time.sleep(wait)
-    raise RuntimeError(f"dostawca przeciążony (modele: {', '.join([model] + FALLBACK_MODELS)}): {last}")
+    raise RuntimeError(f"żaden model nie odpowiedział (modele: {', '.join([model] + FALLBACK_MODELS)}): {last}")
 
 
 class Transient(Exception):
+    pass
+
+
+class ModelUnavailable(Exception):
     pass
 
 
@@ -123,6 +131,8 @@ def _call_once(items, model, token):
             raise RateLimited(text)
         if ex.code in (500, 502, 503, 504):
             raise Transient(f"HTTP {ex.code}: {text}")
+        if ex.code == 404 and "model" in text.lower():
+            raise ModelUnavailable(f"HTTP 404: {text}")
         if ex.code == 413 or "too large" in text.lower() or "maximum context" in text.lower() or "tokens" in text.lower():
             raise TooLarge(text)
         raise RuntimeError(f"HTTP {ex.code}: {text}")
