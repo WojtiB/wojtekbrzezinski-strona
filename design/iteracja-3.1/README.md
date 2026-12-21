@@ -104,3 +104,12 @@ Pełny import uruchomiony w GitHub Actions (workflow `dane-projekt.yml`, tylko g
 5. **Miniatura YouTube** ładowana z serwerów Google — jak wyżej, można zapisać lokalnie.
 6. **Grafika „Miłego antropocenu!”** pobrana ze strony TP — do potwierdzenia, czy można jej używać na stronie.
 7. Proponuję zostawić `dane-projekt.yml` tylko w gałęzi projektowej i usunąć przed scaleniem.
+
+## Poprawki po przeglądzie (21.12.2026)
+
+- Strona główna: trzeci rząd afiliacji (KSJ@MIT · Grand Press 2023 · Prix CIRCOM Regional 2006); podpis „fot. Rafał Meszka” pod zdjęciem (podpisy zdjęć brane z `bios.yml` na wszystkich stronach); w „Czym się zajmuję” bez zdania o pisaniu z Agatą.
+- O mnie: usunięty ostatni akapit (PL i EN). Nagrody: nominacja Pióro Nadziei 2023 (Amnesty International, długa lista, z Agatą Kaźmierską).
+- Teksty: wstęp mówi, że to wybór większych tekstów. TP podpisuje rozmówców jak współautorów — generator traktuje jako współautorkę tylko Agatę Kaźmierską (`CO_AUTHORS`), pozostałe osoby z podpisu pokazuje jako „Rozmówca/Rozmówcy”; korekta pojedynczych tekstów w `overrides.yml` (`coauthors`).
+- Nauka: bez osobnych stron kursów i bez dat zajęć; opisy kursów w wykazie na stronie „Nauka”.
+- Wystąpienia: 9 nowych pozycji (Forcepoint, Tygodnik Trzeciego Wieku, „Kraków — wspólnota kultury”, Hevelianum, Cyber-Wawer, Ada and the Engine, Kongres Nauka i Media, YESI, techBrainers) z rolą. Nagranie: tylko 3-minutowa relacja TP z debaty krakowskiej; dla pozostałych nie znalazłam nagrań.
+- Audio i wideo: logo „Horyzontu zdarzeń”; „Gościnnie w mediach” — 15 audycji (TOK FM ×9, Radio dla Ciebie ×5, Czwórka ×1), linki do odcinków.

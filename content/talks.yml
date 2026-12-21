@@ -8,9 +8,10 @@
   place: { pl: "z Uniwersytetem Civitas", en: "with Civitas University" }
 - date: 2026-12-03
   type: talk
-  title: { pl: "Sztuczna inteligencja a polityka — wystąpienie otwierające (z Agatą Kaźmierską)", en: "AI and politics — opening talk (with Agata Kaźmierska)" }
+  title: { pl: "„Welcome to the brand-new AI world!” — wystąpienie otwierające", en: "“Welcome to the brand-new AI world!” — opening talk" }
   event: Forcepoint AI Security Forum
-  place: { pl: "Warszawa, Centrum Praskie Koneser", en: "Warsaw, Koneser" }
+  place: { pl: "Warszawa, Koneser", en: "Warsaw, Koneser" }
+  role: { pl: "prelegent i prowadzący, z Agatą Kaźmierską", en: "speaker and host, with Agata Kaźmierska" }
 - date: 2026-09-07
   type: hearing
   title: { pl: "Debata klimatyczna w Sejmie RP", en: "Climate debate in the Polish Sejm" }
@@ -19,3 +20,54 @@
   url: "https://www.youtube.com/watch?v=DCudkozuQns"
   video: DCudkozuQns
   featured: true   # pokazywane na stronie głównej
+- date: 2026-05-08
+  type: talk
+  title: { pl: "Konferencja Tygodnika Trzeciego Wieku", en: "Konferencja Tygodnika Trzeciego Wieku" }
+  event: { pl: "Tygodnik Trzeciego Wieku", en: "Tygodnik Trzeciego Wieku" }
+  place: { pl: "Kraków, Narodowe Centrum Kultury", en: "Kraków, National Centre for Culture" }
+  role: { pl: "prelegent", en: "speaker" }
+- date: 2026-04-29
+  type: panel
+  title: { pl: "„Kultura po algorytmie — AI i gospodarka kreatywna”", en: "“Kultura po algorytmie” — AI and the creative economy" }
+  event: { pl: "Debata „Kraków — wspólnota kultury” („Tygodnik Powszechny” i Miasto Kraków)", en: "Kraków — wspólnota kultury debate (Tygodnik Powszechny and the City of Kraków)" }
+  place: { pl: "Kraków, Bunkier Sztuki", en: "Kraków, Bunkier Sztuki" }
+  role: { pl: "moderator", en: "moderator" }
+  url: "https://www.youtube.com/watch?v=sYhInD1--Hk"
+  video: sYhInD1--Hk
+  video_note: { pl: "Relacja wideo z całej debaty (3 min), kanał „Tygodnika Powszechnego”.", en: "Video report from the whole debate (3 min), Tygodnik Powszechny channel." }
+- date: 2026-02-27
+  type: panel
+  title: { pl: "„Nauka mówi. (Nie)Ludzka sztuczna inteligencja”", en: "“Nauka mówi. (Nie)Ludzka sztuczna inteligencja” — on artificial empathy" }
+  event: { pl: "Hevelianum, cykl „Nauka mówi”", en: "Hevelianum, Nauka mówi series" }
+  place: { pl: "Gdańsk", en: "Gdańsk" }
+  role: { pl: "moderator debaty z prof. Włodzisławem Duchem i dr Adą Florentyną Pawlak", en: "moderator; with Prof. Włodzisław Duch and Dr Ada Florentyna Pawlak" }
+- date: "2024-05"
+  type: talk
+  title: { pl: "Cyber-Wawer", en: "Cyber-Wawer" }
+  event: { pl: "konferencja Cyber-Wawer", en: "Cyber-Wawer conference" }
+  place: { pl: "Warszawa", en: "Warsaw" }
+  role: { pl: "prelegent", en: "speaker" }
+- date: 2022-10-13
+  type: panel
+  title: { pl: "Ada and the Engine: Post-Show Conversation", en: "Ada and the Engine: Post-Show Conversation" }
+  event: { pl: "Central Square Theater (rozmowa po spektaklu)", en: "Central Square Theater" }
+  place: { pl: "Cambridge (Massachusetts)", en: "Cambridge, MA" }
+  role: { pl: "uczestnik dyskusji", en: "panellist" }
+- date: 2018-12-20
+  type: panel
+  title: { pl: "Panel o komunikacji naukowej", en: "Panel on science communication" }
+  event: { pl: "I Kongres Nauka i Media", en: "1st Science and Media Congress (I Kongres Nauka i Media)" }
+  place: { pl: "Warszawa", en: "Warsaw" }
+  role: { pl: "panelista", en: "panellist" }
+- date: 2018-03-16
+  type: panel
+  title: { pl: "„Science communication — mirror images?”", en: "“Science communication — mirror images?”" }
+  event: { pl: "PL-UK Year of Entrepreneurship, Science and Innovation (YESI)", en: "PL-UK Year of Entrepreneurship, Science and Innovation (YESI)" }
+  place: { pl: "Warszawa, Ambasada Wielkiej Brytanii", en: "Warsaw, British Embassy" }
+  role: { pl: "panelista", en: "panellist" }
+- date: 2017-09-12
+  type: talk
+  title: { pl: "techBrainers R&D Summit 2017", en: "techBrainers R&D Summit 2017" }
+  event: { pl: "międzynarodowa konferencja o innowacjach i badaniach i rozwoju", en: "international conference on innovation and R&D" }
+  place: { pl: "Warszawa", en: "Warsaw" }
+  role: { pl: "prowadzący konferencję", en: "conference host" }

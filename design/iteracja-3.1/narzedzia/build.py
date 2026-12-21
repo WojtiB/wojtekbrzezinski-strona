@@ -94,6 +94,7 @@ PAGES = {
     'books': ('ksiazki.html', 'books.html'), 'science': ('nauka.html', 'research-teaching.html'), 'speaking': ('wystapienia.html', 'speaking.html'),
     'av': ('audio-i-wideo.html', 'audio-video.html'), 'contact': ('kontakt.html', 'contact.html'),
 }
+CO_AUTHORS = {'Agata Kaźmierska'}
 SUBDIR = {'piece': ('teksty', 'writing'), 'book': ('ksiazki', 'books'), 'course': ('kursy', 'courses'), 'series': ('audio-i-wideo', 'audio-video')}
 NAV = [('about', 'O mnie', 'About'), ('writing', 'Teksty', 'Writing'), ('books', 'Książki', 'Books'), ('science', 'Nauka', 'Research & Teaching'),
        ('speaking', 'Wystąpienia', 'Speaking'), ('av', 'Audio i wideo', 'Audio & Video'), ('contact', 'Kontakt', 'Contact')]
@@ -145,6 +146,12 @@ for a in raw:
     people = a.get('people') or []
     coauthors = ov.get('coauthors', a.get('coauthors', [] if kind == 'podcast' else people))
     guests = ov.get('guests', a.get('guests', people if kind == 'podcast' else []))
+    interviewees = ov.get('interviewees', a.get('interviewees', []))
+    if 'coauthors' not in ov:
+        # „Tygodnik Powszechny” podpisuje rozmówców tak samo jak współautorów — współautorką jest tylko
+        # Agata Kaźmierska (CO_AUTHORS); pozostałe osoby z podpisu trafiają do rozmówców (korekta: overrides.yml).
+        interviewees = interviewees + [p for p in coauthors if p not in CO_AUTHORS and p not in interviewees]
+        coauthors = [p for p in coauthors if p in CO_AUTHORS]
     base = slugify(re.sub(r'^Miłego antropocenu! \(#\d+\)\s*', '', re.sub(r'\s*\[.*?\]\s*$', '', title))) or 'tekst'
     slug = base
     if slug in seen:
@@ -155,7 +162,7 @@ for a in raw:
         'slug': slug, 'url': a['url'], 'title': title, 'display_title': re.sub(r'^Miłego antropocenu! \(#\d+\)\s*', '', re.sub(r'\s*\[Miłego antropocenu! #\d+\]\s*$', '', title)),
         'title_en': ov.get('title_en', ''), 'summary_en': ov.get('lead_en', ''), 'lead': a.get('lead') or '',
         'outlet': a.get('outlet', ''), 'date': (a.get('date') or '')[:10], 'kind': kind, 'topics': ov.get('topics', a.get('topics') or topics_for(title + ' ' + (a.get('lead') or ''))),
-        'coauthors': coauthors, 'guests': guests, 'interviewees': ov.get('interviewees', a.get('interviewees', [])),
+        'coauthors': coauthors, 'guests': guests, 'interviewees': interviewees,
         'series': series, 'episode': a.get('episode') or (int(m.group(2)) if m else None), 'lang': a.get('lang') or 'pl',
         'alt_lang_url': ov.get('alt_lang_url', ''), 'featured': bool(ov.get('featured')),
     })
@@ -183,6 +190,8 @@ def art_meta(a, date=True, outlet=True):
         bits.append(fdate(a['date']))
     if a['coauthors']:
         bits.append(t('współautorstwo: ', 'with ') + e(', '.join(a['coauthors'])))
+    if a['interviewees']:
+        bits.append(t('rozmówca: ' if len(a['interviewees']) == 1 else 'rozmówcy: ', 'interviewee: ' if len(a['interviewees']) == 1 else 'interviewees: ') + e(', '.join(a['interviewees'])))
     if a['guests']:
         bits.append(t('gość: ' if len(a['guests']) == 1 else 'goście: ', 'guest: ' if len(a['guests']) == 1 else 'guests: ') + e(', '.join(a['guests'])))
     if LANG == 'en' and a['lang'] == 'pl':
@@ -257,6 +266,11 @@ def page(key, title, body, desc='', slug=None, alt=None):
 '''
 
 
+def photo_credit(f):
+    cr = next((p.get('credit') for p in bios['photos'] if p['file'] == f), '')
+    return f'<figcaption class="meta">{t("fot.", "Photo:")} {e(cr)}</figcaption>' if cr else ''
+
+
 def head(h1, lede='', crumbs=None, extra='', photo=None, label=''):
     c = ''
     if crumbs:
@@ -266,7 +280,7 @@ def head(h1, lede='', crumbs=None, extra='', photo=None, label=''):
     if photo:
         return (f'<section class="page-head wrap with-photo"><div>{c}{lab}<h1>{h1}</h1>{ledes}{extra}</div>'
                 f'<figure style="margin:0"><img src="{A(photo[0])}" alt="Wojciech Brzeziński" style="aspect-ratio:4/5;object-fit:cover;object-position:{photo[1]};width:100%">'
-                + (f'<figcaption class="meta">{t("fot.", "Photo:")} {e(photo[2])}</figcaption>' if len(photo) > 2 and photo[2] else '') + '</figure></section>')
+                + photo_credit(photo[0]) + '</figure></section>')
     return f'<section class="page-head wrap">{c}{lab}<h1>{h1}</h1>{ledes}{extra}</section>'
 
 
@@ -334,7 +348,7 @@ def p_home():
 <h1 class="name">Wojciech Brzeziński</h1>
 <p class="lede">{e(tr(pages['personal_statement']))}</p>
 <p class="affil">{'<br>'.join(' '.join(f'<span class="nowrap">{e(tr(x))}</span>' for x in row) for row in pages['affiliations'])}</p></div>
-<figure><img src="{A('portret-biurko.jpg')}" alt="Wojciech Brzeziński" width="2048" height="1366"></figure></section>
+<figure><img src="{A('portret-biurko.jpg')}" alt="Wojciech Brzeziński" width="2048" height="1366">{photo_credit('portret-biurko.jpg')}</figure></section>
 {feat}
 <div class="wrap section"><div class="cols-2">
 <section class="latest" aria-labelledby="h-latest"><div class="section-head"><h2 id="h-latest">{t('Najnowsze publikacje', 'Latest publications')}</h2><a class="more" href="{U('writing')}">{t('Wszystkie teksty', 'All writing')} →</a></div>{latest}</section>
@@ -388,7 +402,7 @@ def now_section():
 def p_about():
     exp = ''.join(dated_row(e(str(x['period'])), f'<span class="t">{e(x["org"])}</span>', e(tr(x['role'])) + (f'<br>{e(tr(x["desc"]))}' if x.get('desc') else '')) for x in experience)
     fel = ''.join(dated_row(e(x['period']), f'<span class="t">{e(tr(x["title"]))}</span>', e(tr(x['institution'])) + (f' · {e(tr(x["note"]))}' if x.get('note') else '')) for x in fellowships)
-    aw = ''.join(dated_row(e(str(x['year'])), f'<span class="t">{e(tr(x["title"]))}</span>', e(tr(x.get('note')))) for x in awards)
+    aw = ''.join(dated_row(e(str(x['year'])), (f'<a class="t" href="{e(x["url"])}">{e(tr(x["title"]))}</a>' if x.get('url') else f'<span class="t">{e(tr(x["title"]))}</span>'), e(tr(x.get('note')))) for x in sorted(awards, key=lambda x: -x['year']))
     edu = ''.join(dated_row(e(x['year']), f'<span class="t">{e(tr(x["degree"]))}</span>', e(tr(x['school']))) for x in research.get('education', []))
     langs = research.get('languages', {}).get(LANG, '')
     body = head(t('O mnie', 'About'), tr(pages['personal_statement']), photo=('portret-postac.jpg', '50% 12%', 'Grażyna Makara'),
@@ -465,7 +479,7 @@ def p_piece(a):
     if a['guests']:
         people += f'<dt>{t("Goście", "Guests")}</dt><dd>{e(", ".join(a["guests"]))}</dd>'
     if a['interviewees']:
-        people += f'<dt>{t("Rozmówcy", "Interviewees")}</dt><dd>{e(", ".join(a["interviewees"]))}</dd>'
+        people += f'<dt>{t("Rozmówca" if len(a["interviewees"]) == 1 else "Rozmówcy", "Interviewee" if len(a["interviewees"]) == 1 else "Interviewees")}</dt><dd>{e(", ".join(a["interviewees"]))}</dd>'
     if a['topics']:
         people += f'<dt>{t("Tematy", "Topics")}</dt><dd>{", ".join(topic(k) for k in a["topics"])}</dd>'
     if a['series']:
@@ -537,6 +551,8 @@ def p_science():
     courses = ''
     for c in teaching.get('courses', []):
         title = f'<a class="t" href="{U("course", slug=c["slug"])}">{e(tr(c["title"]))}</a>' if c.get('page') else f'<span class="t">{e(tr(c["title"]))}</span>'
+        if tr(c.get('desc')):
+            title += f'<p class="small" style="margin:4px 0 0">{e(tr(c["desc"]))}</p>'
         right = f'<a class="more" href="{U("course", slug=c["slug"])}">{t("Strona kursu", "Course page")} →</a>' if c.get('page') else ''
         courses += dated_row(e(c.get('period') or ''), title, e(tr(c['institution'])) + (f' · {e(tr(c["unit"]))}' if c.get('unit') else ''), right)
     training = ''.join(dated_row(e(x['period']), f'<span class="t">{e(tr(x["title"]))}</span>', e(tr(x['note']))) for x in teaching.get('training', []))
@@ -589,12 +605,12 @@ def p_speaking():
     up_, past = [], []
     for x in sorted(talks, key=lambda x: talk_date(x)[0], reverse=True):
         d, ds = talk_date(x)
-        row = dated_row(ds, f'<span class="t">{e(tr(x["title"]))}</span>', e(tr(x['event'])) + ' · ' + e(tr(x['place'])),
+        row = dated_row(ds, f'<span class="t">{e(tr(x["title"]))}</span>', ' · '.join(v for v in [e(tr(x['event'])), e(tr(x['place'])), e(tr(x.get('role', '')))] if v),
                         f'<a class="more" href="#nagrania">{t("Nagranie", "Recording")} →</a>' if x.get('video') else '')
         (up_ if d >= TODAY else past).append(row)
     videos = ''.join(f'''<div class="cols-2 video-row"><a class="video" href="{e(x['url'])}"><img src="https://img.youtube.com/vi/{e(x["video"])}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play" aria-hidden="true"></span></a>
 <div><p class="label">{talk_date(x)[1]}</p><h3 style="margin-top:6px">{e(tr(x['title']))}</h3><p class="meta">{e(tr(x['event']))} · {e(tr(x['place']))}{'' if LANG == 'pl' else ' · <span class="lang">In Polish</span>'}</p>
-<p><a class="more" href="{e(x['url'])}">{t('Obejrzyj w YouTube', 'Watch on YouTube')} →</a></p></div></div>''' for x in talks if x.get('video'))
+{f'<p class="small">{e(tr(x["video_note"]))}</p>' if x.get('video_note') else ''}<p><a class="more" href="{e(x['url'])}">{t('Obejrzyj w YouTube', 'Watch on YouTube')} →</a></p></div></div>''' for x in talks if x.get('video'))
     topics = ''.join(f'<article class="rule-top topic"><h3>{e(tr(x["title"]))}</h3><p class="small">{e(tr(x["text"]))}</p></article>' for x in sp['topics'])
     body = head(t('Wystąpienia', 'Speaking'), tr(sp['intro']), photo=('portret-ciemne-tlo.jpg', '58% 30%'),
                 extra=on_page([('najblizsze' if up_ else '', t('Najbliższe', 'Upcoming')), ('archiwum', t('Wcześniejsze', 'Past events')), ('nagrania' if videos else '', t('Nagrania', 'Recordings')),
@@ -632,7 +648,9 @@ def p_av():
         cards += f'''<article class="rule-top"><p class="label">{t('Podcast', 'Podcast') if s['type'] == 'podcast' else t('Telewizja', 'Television')}</p>
 <h3 class="series-title" lang="pl"><a href="{U('series', slug=s['slug'])}">{e(s['title'])}</a></h3><p class="small">{e(first)}</p><p class="meta">{' · '.join(meta)}</p>
 <p><a class="more" href="{U('series', slug=s['slug'])}">{t('Więcej o cyklu', 'About the series')} →</a></p></article>'''
-    guests = ''.join(entry(e(tr(g.get('label'))), f'<span class="t"><a href="{e(g.get("url", "#"))}">{e(tr(g.get("title")))}</a></span>', e(tr(g.get('note', '')))) for g in media.get('guest') or [])
+    guests = ''.join(dated_row(fdate(str(g['date'])), f'<span class="t"><a href="{e(g["url"])}"{"" if LANG == "pl" else " lang=\"pl\""}>{e(tr(g["title"]))}</a></span>',
+                               ' · '.join(x for x in [e(g['station']), e(tr(g.get('note', ''))), '' if LANG == 'pl' else '<span class="lang">In Polish</span>'] if x))
+                     for g in sorted(media.get('guest') or [], key=lambda g: str(g['date']), reverse=True))
     tv = ''.join(dated_row(e(x['period']), f'<span class="t">{e(x["org"])}</span>', e(tr(x['role']))) for x in experience if x['org'] in ('Polsat News', 'TVP1', 'TVP Kraków', 'TVN'))
     body = head(t('Audio i wideo', 'Audio & Video'), tr(pages['av_intro']))
     body += section('cykle', t('Moje programy', 'My programmes'), f'<div class="cols-2">{cards}</div>')
@@ -679,7 +697,7 @@ def p_series(s):
 def p_contact():
     links = [(U('speaking', 'materialy-prasowe'), t('Redakcje', 'Editors'), t('Biogramy i zdjęcia prasowe', 'Biographies and press photographs')),
              (U('speaking', 'dla-organizatorow'), t('Organizatorzy wydarzeń', 'Event organisers'), t('Tematy i formy wystąpień', 'Topics and formats')),
-             (U('science', 'dydaktyka'), t('Studenci', 'Students'), t('Zajęcia i strony kursów', 'Courses and course pages')),
+             (U('science', 'dydaktyka'), t('Studenci', 'Students'), t('Prowadzone zajęcia', 'Courses I teach')),
              (U('science', 'wspolpraca'), t('Partnerzy badawczy', 'Research partners'), t('Zainteresowania i współpraca naukowa', 'Research interests and collaboration'))]
     grid = '<div class="cols-2 contact-links">' + ''.join(f'<div class="rule-top"><p class="label">{a}</p><p class="small" style="margin:6px 0 0"><a class="link" href="{h}">{b}</a></p></div>' for h, a, b in links) + '</div>'
     elsewhere = ''.join(f'<li><a href="{e(l["url"])}">{e(l["label"])}</a></li>' for l in site['links'])

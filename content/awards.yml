@@ -8,6 +8,11 @@
   kind: nomination
   title: { pl: "Grand Press — nominacja", en: "Grand Press — nomination" }
   note: { pl: "kategoria Dziennikarstwo specjalistyczne i nowe formy dziennikarstwa, „Czy media społecznościowe są dzieciom potrzebne do szczęścia?” („Tygodnik Powszechny”, z Agatą Kaźmierską)", en: "specialist journalism category, for “Czy media społecznościowe są dzieciom potrzebne do szczęścia?” (Tygodnik Powszechny, with Agata Kaźmierska)" }
+- year: 2023
+  kind: nomination
+  title: { pl: "Pióro Nadziei — nominacja", en: "Pióro Nadziei — nomination" }
+  note: { pl: "nagroda Amnesty International; długa lista nominowanych (z Agatą Kaźmierską)", en: "Amnesty International Poland award; longlist (with Agata Kaźmierska)" }
+  url: "https://www.amnesty.org.pl/pioro-nadziei-2023-znamy-dluga-liste-osob-nominowanych-do-nagrody/"
 - year: 2025
   kind: nomination
   title: { pl: "Mądra Książka Roku — nominacja", en: "Mądra Książka Roku — nomination" }

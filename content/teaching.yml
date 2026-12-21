@@ -1,9 +1,9 @@
-# Dydaktyka. courses = zajęcia (strona kursu tworzona, gdy jest opis: page: true).
+# Dydaktyka. courses = zajęcia (bez osobnych stron kursów; page: false).
 # training = szkolenia, rady, jury. Badania są w research.yml (osobna kategoria danych).
 # Nie dopisywać kursów bez potwierdzenia (sylabus / plan zajęć).
 courses:
   - slug: media-a-nauka
-    page: true
+    page: false
     current: true
     title: { pl: "Media a nauka", en: "Media a nauka" }
     institution: { pl: Uniwersytet Jagielloński, en: Jagiellonian University }
@@ -15,17 +15,12 @@ courses:
     desc:
       pl: Warsztaty o tym, jak pisać o nauce — z gośćmi-naukowcami, oparte m.in. na „KSJ Science Editing Handbook”.
       en: Workshops on reporting science, with guest scientists, based in part on the KSJ Science Editing Handbook.
-    schedule:
-      - { date: 2026-10-06, time: "9:30–13:00" }
-      - { date: 2026-10-13, time: "9:30–13:00" }
-      - { date: 2026-10-20, time: "9:30–13:00" }
-      - { date: 2026-10-27, time: "9:30–13:00" }
     syllabus: ""        # adres pliku sylabusa (PDF), gdy będzie publiczny
     reading:
       - { title: "KSJ Science Editing Handbook", note: { pl: "Knight Science Journalism Program, MIT", en: "Knight Science Journalism Program, MIT" } }
     materials: []
   - slug: digital-disinformation
-    page: true
+    page: false
     current: true
     title: { pl: "Digital Disinformation", en: "Digital Disinformation" }
     institution: { pl: Uniwersytet Civitas, en: Civitas University }
@@ -35,7 +30,6 @@ courses:
     format: { pl: "ocena: prezentacja i zadania w trakcie semestru oraz projekt końcowy o największej wadze", en: "assessment: presentation and coursework during the semester, plus a final project carrying most of the weight" }
     co_teachers: []
     desc: { pl: "", en: "" }
-    schedule: []
     syllabus: ""
     reading: []
     materials: []

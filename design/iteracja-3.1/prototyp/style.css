@@ -102,6 +102,7 @@ h4 { font: 600 15px/1.4 var(--sans); }
 /* strona główna */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: var(--s7); align-items: end; padding-top: clamp(32px, 5vw, 64px); }
 .hero figure { margin: 0; }
+.hero figcaption { margin-top: var(--s2); text-align: right; }
 .hero img { width: 240px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 28%; }
 .affil { margin: var(--s5) 0 0; font-size: 14px; color: var(--muted); max-width: 54em; }
 .affil span:not(:last-child)::after { content: " ·"; }

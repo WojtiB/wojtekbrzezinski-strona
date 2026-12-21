@@ -12,8 +12,9 @@ affiliations:
     - { pl: "Zielona Interia", en: "Zielona Interia" }
   - - { pl: "Uniwersytet Civitas", en: "Civitas University" }
     - { pl: "Uniwersytet Jagielloński", en: "Jagiellonian University" }
-    - { pl: "Knight Science Journalism Fellow, MIT 2022–23", en: "Knight Science Journalism Fellow, MIT 2022–23" }
+  - - { pl: "Knight Science Journalism Fellow, MIT 2022–23", en: "Knight Science Journalism Fellow, MIT 2022–23" }
     - { pl: "Grand Press 2023", en: "Grand Press 2023" }
+    - { pl: "Prix CIRCOM Regional 2006", en: "Prix CIRCOM Regional 2006" }
 
 # Wyróżniona pozycja na stronie głównej: book | article | project | podcast
 featured: { type: book, ref: krzemowa-kompania }
@@ -27,8 +28,8 @@ areas:
   - key: books
     title: { pl: Książki, en: Books }
     text:
-      pl: O manipulacji w internecie, końcach świata i potędze technologicznych gigantów. Książki, które piszę wspólnie z Agatą Kaźmierską.
-      en: Online manipulation, the ends of the world and the power of technology giants. Books co-written with Agata Kaźmierska.
+      pl: O manipulacji w internecie, końcach świata i potędze technologicznych gigantów.
+      en: Online manipulation, the ends of the world and the power of technology giants.
   - key: science
     title: { pl: Nauka, en: Research & Teaching }
     text:
@@ -56,8 +57,6 @@ about:
     Rok akademicki 2022/2023 spędziłem w Massachusetts Institute of Technology jako stypendysta programu Knight Science Journalism. Moje wykształcenie obejmuje dziennikarstwo i komunikację społeczną, cyberbezpieczeństwo oraz stosunki międzynarodowe.
 
     Dziś, obok pracy dziennikarskiej i redakcyjnej, prowadzę zajęcia na Uniwersytecie Civitas i Uniwersytecie Jagiellońskim. Jestem redaktorem portalu Academia Polskiej Akademii Nauk i współpracuję z Interią. Moje zainteresowania badawcze koncentrują się wokół sztucznej inteligencji, dezinformacji i zmian zachodzących w mediach.
-
-    Nauka dostarcza nam odpowiedzi na pytania, które jeszcze niedawno wydawały się nierozstrzygalne. Technologia daje nam możliwości, z których konsekwencjami często nie potrafimy sobie poradzić. Jedno i drugie sprawia, że dziennikarzom zajmującym się tymi tematami pracy raczej nie zabraknie.
   en: |
     I've spent more than a quarter of a century asking questions for a living. For much of that time, I did so in front of a television camera. These days, I mostly write. I'm interested in what science tells us about the world and what we choose to do with that knowledge. That's why my writing about physics, biology or astronomy so often sits alongside stories about politics, economics and the future of democracy.
 
@@ -69,17 +68,15 @@ about:
 
     Alongside my work as a journalist and editor, I now teach at Civitas University and Jagiellonian University. I'm an editor at Academia, the Polish Academy of Sciences' science communication website, and a contributor to Interia. My research interests focus on artificial intelligence, disinformation and the changing media landscape.
 
-    Science is answering questions that once seemed impossible to resolve. Technology is giving us capabilities whose consequences we often struggle to understand. Between the two, science and technology journalists are unlikely to run out of stories.
-
 writing_intro:
   pl: |
     Piszę o odkryciach naukowych, nowych technologiach i ich konsekwencjach dla naszego życia. Czasem tematem jest to, co dzieje się w laboratoriach lub na odległych planetach, czasem to, co dzieje się w Dolinie Krzemowej albo za kulisami kampanii wyborczych.
 
-    Tutaj znajdziesz moje artykuły, reportaże, analizy i wywiady publikowane na przestrzeni lat.
+    Tutaj znajdziesz wybór moich artykułów, reportaży, analiz i wywiadów publikowanych na przestrzeni lat — przede wszystkim większe teksty, nie wszystkie publikacje.
   en: |
     I write about scientific discoveries, emerging technologies and their consequences for our lives. My subjects range from research laboratories and distant planets to Silicon Valley and the inner workings of election campaigns.
 
-    This is an archive of my features, reporting, analysis and interviews published over the years. Most of my published work is in Polish.
+    This is a selection of my features, reporting, analysis and interviews published over the years — mainly longer pieces rather than everything I have published. Most of my published work is in Polish.
 
 books_intro:
   pl: "Niektóre historie są zbyt duże, by zmieścić je w artykule. Wspólnie z Agatą Kaźmierską napisaliśmy trzy książki: o manipulacji w internecie, zagrożeniach dla przyszłości naszej cywilizacji i rosnącej potędze firm technologicznych."
