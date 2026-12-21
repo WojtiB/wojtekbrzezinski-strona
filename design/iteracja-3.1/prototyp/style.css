@@ -339,3 +339,6 @@ h4 { font: 600 15px/1.4 var(--sans); }
 .identity-img { margin: 0; }
 .identity-img img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .funding { max-width: 60ch; margin-top: var(--s5); }
+
+/* tłumaczenie tytułu w wersji EN — dopisek pod oryginałem */
+.title-tr { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; font-style: italic; }

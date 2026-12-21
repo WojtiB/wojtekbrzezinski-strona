@@ -113,3 +113,4 @@ Pełny import uruchomiony w GitHub Actions (workflow `dane-projekt.yml`, tylko g
 - Nauka: bez osobnych stron kursów i bez dat zajęć; opisy kursów w wykazie na stronie „Nauka”.
 - Wystąpienia: 9 nowych pozycji (Forcepoint, Tygodnik Trzeciego Wieku, „Kraków — wspólnota kultury”, Hevelianum, Cyber-Wawer, Ada and the Engine, Kongres Nauka i Media, YESI, techBrainers) z rolą. Nagranie: tylko 3-minutowa relacja TP z debaty krakowskiej; dla pozostałych nie znalazłam nagrań.
 - Audio i wideo: logo „Horyzontu zdarzeń”; „Gościnnie w mediach” — 15 audycji (TOK FM ×9, Radio dla Ciebie ×5, Czwórka ×1), linki do odcinków.
+- Tytuły tekstów w wersji EN: zawsze oryginalny (polski) tytuł; jeśli w `overrides.yml` jest `title_en`, pokazuje się pod nim kursywą jako tłumaczenie (wcześniej 6 tekstów miało tytuł zastąpiony tłumaczeniem, a reszta nie). Filtr języka w EN: „with English summary”.

@@ -173,15 +173,13 @@ ARTS = dated + undated
 
 
 def art_title(a, link=True, cls='t'):
-    if LANG == 'en' and a['title_en']:
-        tt = e(a['title_en'])
-        attr = ''
-    else:
-        tt = e(a['display_title'])
-        attr = ' lang="pl"' if LANG == 'en' else ''
+    # Zasada: zawsze oryginalny tytuł; w wersji EN — jeśli jest — tłumaczenie tytułu jako dopisek pod spodem.
+    tt = e(a['display_title'])
+    attr = ' lang="pl"' if LANG == 'en' else ''
     href = U('piece', slug=a['slug'])
     inner = f'<a href="{href}"{attr}>{tt}</a>' if link else f'<span{attr}>{tt}</span>'
-    return f'<span class="{cls}">{inner}</span>'
+    tr_ = f'<span class="title-tr">{e(a["title_en"])}</span>' if LANG == 'en' and a['title_en'] else ''
+    return f'<span class="{cls}">{inner}</span>{tr_}'
 
 
 def art_meta(a, date=True, outlet=True):
@@ -428,7 +426,7 @@ def p_writing():
         f'<li><button type="button" data-topic="{k}" aria-pressed="false">{topic(k)}</button></li>' for k in used_topics)
     sec = [o for o in outlets if o.get('listing') == 'secondary' and o.get('verified', True)]
     opt = lambda vals, names=None: ''.join(f'<option value="{e(v)}">{e(names.get(v, v) if names else v)}</option>' for v in vals)
-    lang_opts = '' if LANG == 'pl' else '<label class="field">Language<select id="f-lang"><option value="">all</option><option value="en">with English headline</option></select></label>'
+    lang_opts = '' if LANG == 'pl' else '<label class="field">Language<select id="f-lang"><option value="">all</option><option value="en">with English summary</option></select></label>'
     body = head(t('Teksty', 'Writing'), tr(pages['writing_intro'])) + f'''
 <section class="wrap section" id="archive" data-lang="{LANG}" style="margin-top:40px">
 <form class="filters" role="search" onsubmit="return false">
@@ -459,12 +457,8 @@ def p_piece(a):
     same_series = [x for x in ARTS if a['series'] and x['series'] == a['series'] and x is not a][:6]
     related = [x for x in ARTS if x is not a and x not in same_series and set(x['topics']) & set(a['topics'])][:4]
     rel = lambda xs: ''.join(entry(kind_label(x) + ' · ' + e(x['outlet']), art_title(x), art_meta(x, outlet=False)) for x in xs)
-    if LANG == 'en' and a['title_en']:
-        h1 = e(a['title_en'])
-        orig = f'<p class="meta" lang="pl">{t("", "Original headline")}: {e(a["display_title"])}</p>'
-    else:
-        h1 = f'<span{" lang=pl" if LANG == "en" else ""}>{e(a["display_title"])}</span>'
-        orig = ''
+    h1 = f'<span{" lang=pl" if LANG == "en" else ""}>{e(a["display_title"])}</span>'
+    orig = f'<p class="meta">English headline: {e(a["title_en"])}</p>' if LANG == 'en' and a['title_en'] else ''
     lead = a['lead'] if LANG == 'pl' else (a['summary_en'] or '')
     meta = [kind_label(a), e(a['outlet'])]
     if a['date']:
@@ -497,7 +491,7 @@ def p_piece(a):
 <aside><dl class="facts stacked">{people}</dl></aside></div></article>
 {section('cykl', t('W tym cyklu', 'In this series'), rel(same_series))}
 {section('powiazane', t('Na podobny temat', 'Related'), rel(related))}'''
-    out = page('piece', a['title_en'] if (LANG == 'en' and a['title_en']) else a['display_title'], body, desc=lead or '', slug=a['slug'])
+    out = page('piece', a['display_title'], body, desc=lead or '', slug=a['slug'])
     DEPTH = 1
     return out
 

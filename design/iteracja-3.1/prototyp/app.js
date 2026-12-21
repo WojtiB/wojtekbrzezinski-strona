@@ -69,14 +69,14 @@
     return true;
   }
   function row(a) {
-    var en = L === 'en' && a.title_en;
-    var title = en ? a.title_en : a.title;
-    var langAttr = (L === 'en' && !en) ? ' lang="pl"' : '';
+    var title = a.title;
+    var langAttr = L === 'en' ? ' lang="pl"' : '';
+    var trl = (L === 'en' && a.title_en) ? '<span class="title-tr">' + esc(a.title_en) + '</span>' : '';
     var o = [esc(a.outlet)]; if (a.date) o.push(fmt(a.date));
     var who = a.co.length ? '<br>' + T.co + esc(a.co.join(', ')) : (a.guests.length ? '<br>' + T.guest + esc(a.guests.join(', ')) : '');
     var tags = (a.kind === 'podcast' ? [T.podcast] : []).concat(a.topics.map(function (t) { return TOP[t]; }));
     var inPl = L === 'en' && a.lang === 'pl' ? '<span class="lang">In Polish</span>' : '';
-    return '<div class="arow"><div><a class="t" href="' + DIR + a.slug + '.html"' + langAttr + '>' + esc(title) + '</a>' + inPl +
+    return '<div class="arow"><div><a class="t" href="' + DIR + a.slug + '.html"' + langAttr + '>' + esc(title) + '</a>' + trl + inPl +
       (tags.length ? '<span class="tp">' + esc(tags.join(' · ')) + '</span>' : '') + '</div><div class="o">' + o.join(' · ') + who + '</div></div>';
   }
   function render() {
