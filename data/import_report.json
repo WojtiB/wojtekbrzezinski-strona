@@ -1,0 +1,46 @@
+{
+ "started": "2026-12-21T14:00+00:00",
+ "sources": [
+  {
+   "source": "tygodnik_powszechny",
+   "ok": true,
+   "new": 0
+  },
+  {
+   "source": "substack",
+   "ok": true,
+   "new": 0
+  },
+  {
+   "source": "tvn24",
+   "ok": true,
+   "new": 0
+  },
+  {
+   "source": "tygodnik-interia",
+   "ok": true,
+   "new": 29
+  },
+  {
+   "source": "to_import",
+   "ok": true,
+   "new": 0
+  },
+  {
+   "source": "refresh_generic",
+   "ok": true,
+   "new": 0
+  },
+  {
+   "source": "orcid",
+   "ok": true,
+   "new": 0
+  }
+ ],
+ "errors": 0,
+ "finished": "2026-12-21T14:01+00:00",
+ "count": 541,
+ "added": 0,
+ "new_ids": 0,
+ "moved": 0
+}
