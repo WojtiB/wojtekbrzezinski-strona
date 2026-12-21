@@ -1,23 +1,68 @@
-- institution: { pl: Uniwersytet Civitas, en: Civitas University }
-  course: { pl: "Szkoła Dziennikarstwa — wykładowca", en: "School of Journalism — lecturer" }
-  level: { pl: "Digital Disinformation (po angielsku) · Professional Standards vs. Propaganda Agents · Warsztat audio storytellingu · Warsztat researchu", en: "Digital Disinformation · Professional Standards vs. Propaganda Agents · Audio Storytelling Workshop · Research Workshop" }
-  period: "2023–"
-- institution: { pl: Uniwersytet Jagielloński, en: Jagiellonian University }
-  course: { pl: "Media a nauka", en: "Science and the Media" }
-  level: { pl: dziennikarstwo, studia II stopnia (warsztat), en: "journalism, MA level (workshop)" }
-  period: "2026/27"
-  desc:
-    pl: Warsztaty o tym, jak pisać o nauce — z gośćmi-naukowcami, oparte m.in. na „KSJ Science Editing Handbook”.
-    en: Workshops on reporting science, with guest scientists, based in part on the KSJ Science Editing Handbook.
-- institution: { pl: "Jesienna Szkoła Dziennikarstwa o Nauce", en: "Autumn School of Science Journalism" }
-  course: { pl: "główny trener", en: "lead trainer" }
-  level: { pl: szkolenie wyjazdowe dla dziennikarzy, z Uniwersytetem Civitas, en: residential training for journalists, with Civitas University }
-  period: "22–25.11.2026"
-- institution: Frontiers
-  course: { pl: "członek rady doradczej", en: "Board of Advisors" }
-  level: { pl: "program rezydencji dla dziennikarzy naukowych finansowany przez ERC", en: "ERC-funded residency programme for science journalists" }
-  period: "2023–"
-- institution: FameLab
-  course: { pl: "jury półfinałów", en: "semi-final jury" }
-  level: { pl: "międzynarodowy konkurs komunikacji naukowej", en: "international science communication competition" }
-  period: "2016–2020"
+# Dydaktyka. courses = zajęcia (strona kursu tworzona, gdy jest opis: page: true).
+# training = szkolenia, rady, jury. Badania są w research.yml (osobna kategoria danych).
+# Nie dopisywać kursów bez potwierdzenia (sylabus / plan zajęć).
+courses:
+  - slug: media-a-nauka
+    page: true
+    current: true
+    title: { pl: "Media a nauka", en: "Media a nauka" }
+    institution: { pl: Uniwersytet Jagielloński, en: Jagiellonian University }
+    unit: { pl: "dziennikarstwo, studia II stopnia", en: "journalism, second-cycle (MA) programme" }
+    period: "2026/27"
+    language: { pl: polski, en: Polish }
+    format: { pl: "warsztat, 30 godzin, 5 ECTS; moja część: cztery czterogodzinne bloki", en: "workshop, 30 hours, 5 ECTS; my part: four four-hour blocks" }
+    co_teachers: [Tomasz Aleksandrowicz]
+    desc:
+      pl: Warsztaty o tym, jak pisać o nauce — z gośćmi-naukowcami, oparte m.in. na „KSJ Science Editing Handbook”.
+      en: Workshops on reporting science, with guest scientists, based in part on the KSJ Science Editing Handbook.
+    schedule:
+      - { date: 2026-10-06, time: "9:30–13:00" }
+      - { date: 2026-10-13, time: "9:30–13:00" }
+      - { date: 2026-10-20, time: "9:30–13:00" }
+      - { date: 2026-10-27, time: "9:30–13:00" }
+    syllabus: ""        # adres pliku sylabusa (PDF), gdy będzie publiczny
+    reading:
+      - { title: "KSJ Science Editing Handbook", note: { pl: "Knight Science Journalism Program, MIT", en: "Knight Science Journalism Program, MIT" } }
+    materials: []
+  - slug: digital-disinformation
+    page: true
+    current: true
+    title: { pl: "Digital Disinformation", en: "Digital Disinformation" }
+    institution: { pl: Uniwersytet Civitas, en: Civitas University }
+    unit: { pl: "Szkoła Dziennikarstwa, studia stacjonarne w języku angielskim", en: "School of Journalism, full-time English-language programme" }
+    period: ""
+    language: { pl: angielski, en: English }
+    format: { pl: "ocena: prezentacja i zadania w trakcie semestru oraz projekt końcowy o największej wadze", en: "assessment: presentation and coursework during the semester, plus a final project carrying most of the weight" }
+    co_teachers: []
+    desc: { pl: "", en: "" }
+    schedule: []
+    syllabus: ""
+    reading: []
+    materials: []
+  - slug: professional-standards
+    page: false
+    title: { pl: "Professional Standards vs. Propaganda Agents", en: "Professional Standards vs. Propaganda Agents" }
+    institution: { pl: Uniwersytet Civitas, en: Civitas University }
+    unit: { pl: "Szkoła Dziennikarstwa", en: "School of Journalism" }
+    period: ""
+  - slug: audio-storytelling
+    page: false
+    title: { pl: "Warsztat audio storytellingu", en: "Warsztat audio storytellingu (audio storytelling workshop)" }
+    institution: { pl: Uniwersytet Civitas, en: Civitas University }
+    unit: { pl: "Szkoła Dziennikarstwa", en: "School of Journalism" }
+    period: ""
+  - slug: warsztat-researchu
+    page: false
+    title: { pl: "Warsztat researchu", en: "Warsztat researchu (research workshop)" }
+    institution: { pl: Uniwersytet Civitas, en: Civitas University }
+    unit: { pl: "Szkoła Dziennikarstwa", en: "School of Journalism" }
+    period: ""
+civitas_since: "2023"
+
+training:
+  - period: "2023–"
+    title: { pl: "Frontiers — członek rady doradczej", en: "Frontiers — Board of Advisors" }
+    note: { pl: "program rezydencji dla dziennikarzy naukowych finansowany przez ERC", en: "ERC-funded residency programme for science journalists" }
+  - period: "2016–2020"
+    title: { pl: "FameLab — jury półfinałów", en: "FameLab — semi-final jury" }
+    note: { pl: "międzynarodowy konkurs komunikacji naukowej", en: "international science communication competition" }

@@ -2,13 +2,15 @@ interests:
   - { pl: Generatywna AI a dezinformacja, en: Generative AI and disinformation }
   - { pl: Syntetyczne „portale informacyjne” i ich wykrywanie, en: Synthetic "news sites" and how to detect them }
   - { pl: Odporność informacyjna społeczeństw, en: Societal information resilience }
-  - { pl: Regulacja AI i platform (AI Act, DSA), en: "Regulating AI and platforms (AI Act, DSA)" }
+  - { pl: "Regulacja AI i platform (AI Act, DSA)", en: "Regulating AI and platforms (AI Act, DSA)" }
 education:
   - { degree: { pl: "magister stosunków międzynarodowych", en: "MSc, International Relations" }, school: { pl: Uniwersytet Civitas, en: Civitas University }, year: "2023–2025" }
-  - { degree: { pl: "Knight Science Journalism Fellow; wolny słuchacz: AI, cyberbezpieczeństwo, fizyka", en: "Knight Science Journalism Fellow; auditor: AI, cybersecurity, physics" }, school: MIT, year: "2022–23" }
-  - { degree: { pl: "wolny słuchacz: AI, cyberbezpieczeństwo", en: "Auditor: AI, cybersecurity" }, school: Harvard Law School, year: "2022–23" }
   - { degree: { pl: "licencjat, cyberbezpieczeństwo", en: "BSc, Cybersecurity" }, school: Collegium Civitas, year: "2020–2023" }
   - { degree: { pl: "magister dziennikarstwa i komunikacji społecznej", en: "MA, Journalism and Mass Communication" }, school: { pl: Uniwersytet Jagielloński, en: Jagiellonian University }, year: "1998–2005" }
 languages:
   pl: "Polski (ojczysty), angielski (C2, TOEFL iBT 117/120; tłumaczenia na żywo na antenie), podstawy niemieckiego i rosyjskiego."
   en: "Polish (native), English (C2, TOEFL iBT 117/120; live on-air interpreting), basic German and Russian."
+
+# Projekty badawcze, granty i publikacje naukowe — wyświetlane tylko, gdy lista nie jest pusta.
+projects: []
+publications: []

@@ -1,0 +1,41 @@
+# Audio i wideo. series = cykle autorskie (każdy ma podstronę); guest = gościnne wystąpienia medialne.
+# Nie dopisywać cykli bez potwierdzenia autora. Okres emisji „Horyzontu zdarzeń” ≠ okres zatrudnienia w Polsat News.
+series:
+  - slug: milego-antropocenu
+    title: "Miłego antropocenu!"
+    type: podcast
+    publisher: { pl: "„Tygodnik Powszechny”", en: "Tygodnik Powszechny" }
+    role: { pl: "twórca i prowadzący", en: "creator and host" }
+    period: "do 2025"
+    period_en: "until 2025"
+    desc:
+      pl: Rozmowy z naukowcami o przyrodzie, technologii i przyszłości. O tym, czego dowiadujemy się o świecie i jak zmienia go działalność człowieka. Od odległych gwiazd po organizmy żyjące tuż pod naszymi stopami.
+      en: Conversations with scientists about nature, technology and the future. About what we're discovering and how human activity is changing the world, from distant stars to the organisms living beneath our feet.
+    links:
+      - { label: { pl: "„Tygodnik Powszechny”", en: "Tygodnik Powszechny" }, url: "https://www.tygodnikpowszechny.pl/autor/wojciech-brzezinski-139" }
+    episodes_from_archive: "Miłego antropocenu!"   # odcinki = teksty z data/articles.json z tym cyklem
+    partners: []
+  - slug: horyzont-zdarzen
+    title: "Horyzont zdarzeń"
+    type: tv
+    publisher: { pl: "Polsat News", en: "Polsat News" }
+    role: { pl: "twórca i prowadzący", en: "creator and host" }
+    period: ""          # okres emisji — do potwierdzenia
+    desc:
+      pl: |
+        Pierwszy w Polsce tygodniowy telewizyjny magazyn naukowo-technologiczny, którego byłem twórcą i prowadzącym.
+
+        W ponad 340 odcinkach opowiadaliśmy o odkryciach naukowych, wyprawach kosmicznych, nowych wynalazkach i zmianach, jakie technologia wprowadzała w nasze życie.
+
+        Dziś to także zapis tego, jak bardzo zmienił się świat w ciągu zaledwie kilku lat.
+      en: |
+        Poland's first weekly television magazine dedicated to science and technology, which I created and hosted.
+
+        Across more than 340 episodes, we covered scientific discoveries, space exploration, inventions and the ways technology was transforming our lives.
+
+        Today, it also serves as a record of how much the world can change in just a few years.
+    links:
+      - { label: { pl: "Polsat Box Go (dostęp płatny)", en: "Polsat Box Go (subscription)" }, url: "https://polsatboxgo.pl/wideo/horyzont-zdarzen/5028843" }
+    episodes: []
+    partners: []
+guest: []

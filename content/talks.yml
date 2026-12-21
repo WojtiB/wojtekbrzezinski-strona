@@ -1,16 +1,17 @@
 # Wystąpienia publiczne. date: RRRR-MM-DD (albo RRRR-MM / RRRR). Przyszłe pokazują się jako „Najbliższe”.
 # type: talk | panel | workshop | hearing | media | jury
+# date może być miesiącem (RRRR-MM), gdy dokładne dni nie są jeszcze znane.
+- date: "2027-03"
+  type: workshop
+  title: { pl: "Wiosenna Szkoła Dziennikarstwa o Nauce", en: "Wiosenna Szkoła Dziennikarstwa o Nauce (spring school of science journalism)" }
+  event: { pl: "szkolenie dla dziennikarzy", en: "training for journalists" }
+  place: { pl: "z Uniwersytetem Civitas", en: "with Civitas University" }
 - date: 2026-12-03
   type: talk
   title: { pl: "Sztuczna inteligencja a polityka — wystąpienie otwierające (z Agatą Kaźmierską)", en: "AI and politics — opening talk (with Agata Kaźmierska)" }
   event: Forcepoint AI Security Forum
   place: { pl: "Warszawa, Centrum Praskie Koneser", en: "Warsaw, Koneser" }
-- date: 2026-11-22
-  type: workshop
-  title: { pl: "Jesienna Szkoła Dziennikarstwa o Nauce — zajęcia dla dziennikarzy", en: "Autumn School of Science Journalism — sessions for journalists" }
-  event: { pl: "Jesienna Szkoła Dziennikarstwa o Nauce 2026", en: "Autumn School of Science Journalism 2026" }
-  place: { pl: "z Uniwersytetem Civitas", en: "with Civitas University" }
-- date: 2026
+- date: 2026-09-07
   type: hearing
   title: { pl: "Debata klimatyczna w Sejmie RP", en: "Climate debate in the Polish Sejm" }
   event: { pl: Sejm RP, en: Polish Parliament (Sejm) }

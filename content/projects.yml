@@ -11,14 +11,14 @@
     pl: Podcast „Tygodnika Powszechnego” — rozmowy z naukowcami o technologii, przyrodzie i przyszłości.
     en: A Tygodnik Powszechny podcast — conversations with scientists about technology, nature and the future.
 - name: "Horyzont zdarzeń"
-  role: { pl: "twórca, szef i prowadzący, 2008–2021", en: "creator, showrunner and host, 2008–2021" }
+  role: { pl: "twórca i prowadzący", en: "creator and host" }
   desc:
-    pl: Pierwszy w Polsce tygodniowy telewizyjny magazyn naukowo-technologiczny (Polsat News). Ponad 340 odcinków, sześć lat kierowania zespołem.
-    en: Poland's first weekly TV science and technology magazine (Polsat News). More than 340 episodes, six years leading the team.
+    pl: Pierwszy w Polsce tygodniowy telewizyjny magazyn naukowo-technologiczny (Polsat News). Ponad 340 odcinków.
+    en: Poland's first weekly television science and technology magazine (Polsat News). More than 340 episodes.
 - name: "KSJ Science Editing Handbook — przekład"
-  role: { pl: "tłumacz, 2026", en: "translator, 2026" }
+  role: { pl: "przekład, 2026", en: "translation, 2026" }
   desc:
-    pl: Pełny polski przekład podręcznika redagowania tekstów naukowych Knight Science Journalism Program (MIT), przygotowany za zgodą KSJ dla redakcji i studentów dziennikarstwa.
+    pl: Polski przekład podręcznika redagowania tekstów naukowych Knight Science Journalism Program (MIT), przygotowany za zgodą KSJ dla redakcji i studentów dziennikarstwa.
     en: Polish translation of the Knight Science Journalism Program's (MIT) Science Editing Handbook, prepared with KSJ's permission.
 - name: Newsletter
   role: { pl: Substack, en: Substack }
