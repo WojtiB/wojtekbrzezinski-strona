@@ -1,5 +1,5 @@
 # Codzienna aktualizacja i publikacja strony.
-# Kolejność: import → tłumaczenie nowych tekstów (GitHub Models, darmowy limit) → identyfikatory → walidacja →
+# Kolejność: import → tłumaczenie nowych tekstów (Gemini, darmowy plan; zapasowo GitHub Models) → identyfikatory → walidacja →
 # budowa → testy → zapis danych w repozytorium → publikacja artefaktu zbudowanego z tej samej wersji danych.
 # Awaria źródła lub tłumaczenia nie zatrzymuje publikacji (raport w podsumowaniu przebiegu);
 # błąd walidacji lub testów zatrzymuje publikację — zostaje poprzednia wersja strony.
@@ -10,20 +10,19 @@
 # Wycofanie: Actions → „Aktualizacja i publikacja” → Run workflow → rollback_ref = SHA wcześniejszego commitu.
 name: Aktualizacja i publikacja
 on:
-  # Harmonogram i automatyczne uruchamianie WYŁĄCZONE do akceptacji podglądu (21.12.2026).
-  # Po akceptacji odkomentować:
-  # schedule:
-  #   - cron: "17 5 * * *"
+  # Włączone po przełączeniu domeny (21.12.2026): codziennie ok. 6:17 czasu polskiego (zimą) + po zmianie treści.
+  schedule:
+    - cron: "17 5 * * *"
   workflow_dispatch:
     inputs:
       full: { description: "Pełne przejście po archiwum TP", type: boolean, default: false }
       rollback_ref: { description: "Odtwórz stronę z tego commitu (puste = zwykła aktualizacja)", required: false, default: "" }
-  # workflow_run:
-  #   workflows: ["Dodaj tekst"]
-  #   types: [completed]
-  # push:
-  #   branches: [main]
-  #   paths: ["content/**", "static/**", "scripts/**", "tests/**"]
+  workflow_run:
+    workflows: ["Dodaj tekst"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["content/**", "static/**", "scripts/**", "tests/**"]
 permissions:
   contents: write
   pages: write
