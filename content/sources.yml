@@ -3,7 +3,7 @@ tygodnik_powszechny:
   enabled: true
   author_url: https://www.tygodnikpowszechny.pl/autor/wojciech-brzezinski-139
   max_pages: 30          # ile stron listy autorskiej przejść przy --full
-  refresh_per_run: 150   # ile artykułów maksymalnie uzupełnić metadanymi w jednym przebiegu
+  refresh_per_run: 600   # ile artykułów maksymalnie uzupełnić metadanymi w jednym przebiegu
 
 feeds:
   - id: substack

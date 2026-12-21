@@ -11,6 +11,7 @@ DATA = ROOT / "data"
 ARTICLES = DATA / "articles.json"
 
 # Imię i nazwisko autora strony — pomijane na liście współautorów
+ORG_NAMES = {"tvn24", "tvn24.pl", "polsat news", "interia", "interia.pl", "tygodnik powszechny", "pap", "redakcja"}
 SELF_NAMES = {"wojciech brzeziński", "wojtek brzeziński", "wojciech brzezinski"}
 
 # Tematy przypisywane automatycznie na podstawie tytułu i leadu.
@@ -83,6 +84,11 @@ def clean_people(names) -> list[str]:
     out = []
     for n in names or []:
         n = re.sub(r"^(dr|prof\.?|dr inż\.?|inż\.?)\s+", "", n.strip(), flags=re.I).strip()
-        if n and n.lower() not in SELF_NAMES and n not in out:
+        n = re.sub(r"^(tekst|text|autor|author)\s*:?\s+", "", n, flags=re.I).strip()
+        low = n.lower()
+        # siebie (także „Wojciech Brzeziński, Polsat News”) i nazwy redakcji nie są współautorami
+        if not n or "brzezi" in low or low in ORG_NAMES:
+            continue
+        if n not in out:
             out.append(n)
     return out

@@ -1,5 +1,5 @@
 # Tylko dla gałęzi projektowej: pełny import tekstów (daty, współautorzy, cykle)
-# do data/ w gałęzi projekt-graficzny. Nie buduje i nie publikuje strony.
+# do data/ w gałęzi projekt-graficzny. Nie buduje i nie publikuje strony. (przebieg 2: daty pozostałych tekstów)
 name: Dane dla prototypu (projekt-graficzny)
 on:
   push:
@@ -20,7 +20,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - name: Pełny import
-        run: python scripts/update.py --full
+        run: python scripts/update.py
       - name: Zapis danych w gałęzi projektowej
         run: |
           git config user.name "portfolio-bot"

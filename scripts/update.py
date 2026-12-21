@@ -245,7 +245,7 @@ def generic_meta(url):
     r = get(url)
     if not r:
         return {}
-    soup = BeautifulSoup(r.text, "html.parser")
+    soup = BeautifulSoup(r.content, "html.parser")  # bajty: bs4 sam rozpozna kodowanie (TVN24)
 
     def meta(*names):
         for n in names:
@@ -279,6 +279,7 @@ def generic_meta(url):
         d["title"] = soup.title.get_text(strip=True)
     if d["title"]:
         d["title"] = re.sub(r"\s+[-|–]\s+(TVN24|Tygodnik w INTERIA\.PL|Zielona w INTERIA\.PL|INTERIA\.PL).*$", "", d["title"])
+    d["authors_raw"] = people
     d["people"] = clean_people(people)
     return {k: v for k, v in d.items() if v}
 
@@ -312,7 +313,7 @@ def update_queue(items):
     print(f"Kolejka linków: nowych {added}")
 
 
-def refresh_generic(items, limit=100):
+def refresh_generic(items, limit=200):
     todo = [a for a in items if a.get("source") not in ("tp",) and a.get("needs_refresh")]
     for a in todo[:limit]:
         m = generic_meta(a["url"])
@@ -324,6 +325,13 @@ def refresh_generic(items, limit=100):
                 a[k] = m[k]
         if m.get("people"):
             a["people"] = m["people"]
+        # strony autorskie redakcji (np. Interia) potrafią linkować teksty innych autorów:
+        # odrzucamy tekst, jeśli strona podaje autorów, a wśród nich nie ma mnie
+        raw = m.get("authors_raw") or []
+        if a.get("source") not in ("import", "tp") and raw and not any("brzezi" in x.lower() for x in raw):
+            a["_reject"] = True
+            print(f"  ✗ inny autor ({', '.join(raw)}): {str(a.get('title'))[:60]}")
+            continue
         if not a.get("outlet") and m.get("outlet"):
             a["outlet"] = m["outlet"]
         a["needs_refresh"] = False
@@ -468,6 +476,7 @@ def main():
             update_author_page(page, items)
     update_queue(items)
     refresh_generic(items)
+    items[:] = [a for a in items if not a.get("_reject")]
     if cfg.get("orcid"):
         update_orcid(cfg["orcid"])
 
