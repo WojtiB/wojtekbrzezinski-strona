@@ -74,7 +74,8 @@ def call(items, model, token):
     req = urllib.request.Request(ENDPOINT, data=json.dumps(payload).encode(), method="POST", headers={
         "Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "wojtekbrzezinski-strona",
         **({"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"} if "models.github.ai" in ENDPOINT
-           else {"Accept": "application/json"})})
+           else {"Accept": "application/json"}),
+        **({"x-goog-api-key": token} if "googleapis.com" in ENDPOINT else {})})
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             raw = r.read()
@@ -184,7 +185,7 @@ def main(argv=None):
     if args.dry_run:
         print(json.dumps([a["url"] for a in todo], ensure_ascii=False, indent=1))
         return 0
-    token = os.environ.get("TRANSLATE_API_KEY") or os.environ.get("GITHUB_TOKEN")
+    token = (os.environ.get("TRANSLATE_API_KEY") or os.environ.get("GITHUB_TOKEN") or "").strip()
     report["endpoint"] = ENDPOINT.split("/")[2]
     if not token:
         report["stopped"] = "brak GITHUB_TOKEN"
