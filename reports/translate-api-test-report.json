@@ -1,12 +1,12 @@
 {
- "started": "2026-12-21T13:41+00:00",
- "model": "openai/gpt-4o-mini",
- "translated": 0,
+ "started": "2026-12-21T14:39+00:00",
+ "model": "gemini-flash-latest",
+ "translated": 3,
  "incomplete": 0,
  "skipped_manual": 0,
  "problems": [],
- "stopped": "usługa tłumaczenia nie zwraca odpowiedzi modelu: odpowiedź API nie jest JSON (HTTP 200, text/plain, adres https://models.github.ai/inference/chat/completions): b'OK\\r\\n'",
+ "stopped": "",
  "queued": 3,
- "endpoint": "models.github.ai",
- "finished": "2026-12-21T13:41+00:00"
+ "endpoint": "generativelanguage.googleapis.com",
+ "finished": "2026-12-21T14:44+00:00"
 }

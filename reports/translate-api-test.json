@@ -2,5 +2,30 @@
  "_meta": {
   "updated": "2026-12-21"
  },
- "items": {}
+ "items": {
+  "https://www.tygodnikpowszechny.pl/tajemnice-swiatla-jak-fizyka-rozumie-jego-falowo-czasteczkowa-nature": {
+   "title_en": "The mysteries of light. How physics understands its wave-particle nature",
+   "lead_en": "Jakub Zakrzewski, physicist: We can describe light brilliantly in our theories and use it for many tasks. But I prefer not to imagine what it actually is.",
+   "status": "complete",
+   "source_hash": "a27b8876344b",
+   "source": "auto:gemini-3.5-flash-lite",
+   "translated": "2026-12-21"
+  },
+  "https://www.tygodnikpowszechny.pl/twoje-dane-sa-zaszyfrowane-jak-dlugo-pozostana-tajemnica": {
+   "title_en": "Your data is encrypted. How long will it remain a secret?",
+   "lead_en": "Recent announcements from Anthropic prompt the question: how much time do we have to replace the security measures upon which our economy and privacy depend. All because of artificial intelligence, naturally.",
+   "status": "complete",
+   "source_hash": "63543e7d8808",
+   "source": "auto:gemini-3.5-flash-lite",
+   "translated": "2026-12-21"
+  },
+  "https://www.tygodnikpowszechny.pl/cyberatak-na-autopay-sztuczna-inteligencja-zmienia-metody-dzialania-hakerow": {
+   "title_en": "Cyberattack on Autopay. Artificial intelligence is changing hackers' methods",
+   "lead_en": "The hacker attack on the online payment operator is the tip of the iceberg. The use of artificial intelligence in it means that the scale and speed of such attacks are changing radically today.",
+   "status": "complete",
+   "source_hash": "0099eb7cf498",
+   "source": "auto:gemini-3.5-flash-lite",
+   "translated": "2026-12-21"
+  }
+ }
 }

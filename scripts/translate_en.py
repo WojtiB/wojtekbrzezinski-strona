@@ -23,11 +23,12 @@ Zmienne:
   TRANSLATE_API_KEY   klucz innego dostawcy zgodnego z OpenAI Chat Completions (ma pierwszeństwo przed GITHUB_TOKEN)
   TRANSLATE_ENDPOINT  adres API (domyślnie GitHub Models), np. Gemini:
                       https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
-  TRANSLATE_MODEL     model, np. openai/gpt-4o-mini (GitHub Models) albo gemini-2.0-flash (Gemini)
+  TRANSLATE_MODEL     model, np. openai/gpt-4o-mini (GitHub Models) albo gemini-flash-latest (Gemini; zapasowe: TRANSLATE_FALLBACK_MODELS)
 """
 import argparse
 import datetime as dt
 import json
+import time
 import os
 import re
 import sys
@@ -67,14 +68,56 @@ class ServiceDown(Exception):
     """Usługa odpowiada, ale nie zwraca odpowiedzi modelu (np. GitHub Models: HTTP 200, text/plain „OK”)."""
 
 
+RETRY_WAITS = (10, 30)   # sekundy między ponowieniami przy 500/502/503/504 (przeciążenie dostawcy)
+
+
+# Modele zapasowe (po przecinku), próbowane, gdy główny model jest trwale przeciążony.
+FALLBACK_MODELS = [m.strip() for m in os.environ.get(
+    "TRANSLATE_FALLBACK_MODELS",
+    "gemini-3.5-flash,gemini-3.1-flash-lite,gemini-3.5-flash-lite" if "googleapis.com" in ENDPOINT else "").split(",") if m.strip()]
+USED_MODEL = {}
+
+
 def call(items, model, token):
+    """Zwraca odpowiedź; model, który faktycznie odpowiedział, zapisuje w USED_MODEL['last']."""
+    last = None
+    for m in [model] + [x for x in FALLBACK_MODELS if x != model]:
+        for wait in RETRY_WAITS + (None,):
+            try:
+                out = _call_once(items, m, token)
+                USED_MODEL["last"] = m
+                return out
+            except ModelUnavailable as ex:
+                last = ex
+                print(f"  model {m} niedostępny, próbuję następnego", flush=True)
+                break
+            except Transient as ex:
+                last = ex
+                if wait is None:
+                    print(f"  model {m} przeciążony po {len(RETRY_WAITS)} ponowieniach", flush=True)
+                    break
+                print(f"  chwilowy błąd dostawcy ({m}), ponawiam za {wait} s", flush=True)
+                time.sleep(wait)
+    raise RuntimeError(f"żaden model nie odpowiedział (modele: {', '.join([model] + FALLBACK_MODELS)}): {last}")
+
+
+class Transient(Exception):
+    pass
+
+
+class ModelUnavailable(Exception):
+    pass
+
+
+def _call_once(items, model, token):
     payload = {"model": model, "temperature": 0.1, "response_format": {"type": "json_object"},
                "messages": [{"role": "system", "content": RULES},
                             {"role": "user", "content": json.dumps({"items": items}, ensure_ascii=False)}]}
     req = urllib.request.Request(ENDPOINT, data=json.dumps(payload).encode(), method="POST", headers={
         "Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "wojtekbrzezinski-strona",
         **({"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"} if "models.github.ai" in ENDPOINT
-           else {"Accept": "application/json"})})
+           else {"Accept": "application/json"}),
+        **({"x-goog-api-key": token} if "googleapis.com" in ENDPOINT else {})})
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             raw = r.read()
@@ -86,6 +129,10 @@ def call(items, model, token):
         text = ex.read().decode(errors="replace")[:300]
         if ex.code == 429:
             raise RateLimited(text)
+        if ex.code in (500, 502, 503, 504):
+            raise Transient(f"HTTP {ex.code}: {text}")
+        if ex.code == 404 and "model" in text.lower():
+            raise ModelUnavailable(f"HTTP 404: {text}")
         if ex.code == 413 or "too large" in text.lower() or "maximum context" in text.lower() or "tokens" in text.lower():
             raise TooLarge(text)
         raise RuntimeError(f"HTTP {ex.code}: {text}")
@@ -184,7 +231,7 @@ def main(argv=None):
     if args.dry_run:
         print(json.dumps([a["url"] for a in todo], ensure_ascii=False, indent=1))
         return 0
-    token = os.environ.get("TRANSLATE_API_KEY") or os.environ.get("GITHUB_TOKEN")
+    token = (os.environ.get("TRANSLATE_API_KEY") or os.environ.get("GITHUB_TOKEN") or "").strip()
     report["endpoint"] = ENDPOINT.split("/")[2]
     if not token:
         report["stopped"] = "brak GITHUB_TOKEN"
@@ -223,7 +270,7 @@ def main(argv=None):
                 entry = {"title_en": t, "lead_en": l if l is not None else prev.get("lead_en", ""),
                          "status": "complete" if l is not None else "incomplete",
                          "source_hash": source_hash(a.get("title"), a.get("lead")),
-                         "source": f"auto:{args.model}", "translated": dt.date.today().isoformat()}
+                         "source": f"auto:{USED_MODEL.get('last', args.model)}", "translated": dt.date.today().isoformat()}
                 done[a["url"]] = entry
                 report["translated"] += 1
                 report["incomplete"] += entry["status"] == "incomplete"
