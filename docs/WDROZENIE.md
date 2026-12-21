@@ -2,6 +2,14 @@
 
 Stan na 21.12.2026. Gałąź `wdrozenie` zawiera wersję produkcyjną zaakceptowanej iteracji 3.1. **Nic nie zostało opublikowane; domena nie jest przełączona.** Etapy oznaczone **[akceptacja]** wymagają zgody Wojtka.
 
+## 0. Stan wdrożenia (21.12.2026)
+
+- **Strona działa pod https://wojtekbrzezinski.pl** (GitHub Pages, workflow „Aktualizacja i publikacja”, zmienne `SITE_ORIGIN=https://wojtekbrzezinski.pl`, `BASE_PATH=/`, `PREVIEW=0`). Domena zweryfikowana na koncie WojtiB (TXT `_github-pages-challenge-WojtiB` — nie usuwać), Enforce HTTPS włączone.
+- DNS w nazwa.pl (ręczna konfiguracja): A 185.199.108–111.153, AAAA 2606:50c0:8000–8003::153, CNAME `www` → `wojtib.github.io`, MX `10 mx1.improvmx.com` i `20 mx2.improvmx.com`, TXT `_atproto` (Bluesky — nie usuwać), CAA certum.pl i letsencrypt.org, SPF `v=spf1 mx a ~all`. Usunięto: A 139.59.202.84 i CNAME `www.journoportfolio.com` (Journo Portfolio) oraz MX `server967317.nazwa.pl` (pozostałość po dawnej usłudze — w nazwa.pl nie ma pakietu pocztowego).
+- Poczta: **ImprovMX, darmowy plan** — `wojtek@wojtekbrzezinski.pl` przekazywany na prywatny Gmail (adres docelowy tylko w panelu ImprovMX). Wysyłka z adresu na domenie niedostępna w darmowym planie — odpowiedzi idą z Gmaila.
+- Automatyczne aktualizacje włączone: codziennie 5:17 UTC, po zmianie `content/`, `static/`, `scripts/`, `tests/` na `main` i po workflow „Dodaj tekst”.
+- Do zrobienia: Google Search Console (weryfikacja TXT, zgłoszenie sitemap.xml), test doręczenia poczty.
+
 ## 1. Co jest w gałęzi
 
 | Element | Plik |
