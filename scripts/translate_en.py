@@ -28,6 +28,7 @@ Zmienne:
 import argparse
 import datetime as dt
 import json
+import time
 import os
 import re
 import sys
@@ -67,7 +68,25 @@ class ServiceDown(Exception):
     """Usługa odpowiada, ale nie zwraca odpowiedzi modelu (np. GitHub Models: HTTP 200, text/plain „OK”)."""
 
 
+RETRY_WAITS = (10, 30, 60)   # sekundy między ponowieniami przy 500/502/503/504 (przeciążenie dostawcy)
+
+
 def call(items, model, token):
+    for wait in RETRY_WAITS + (None,):
+        try:
+            return _call_once(items, model, token)
+        except Transient as ex:
+            if wait is None:
+                raise RuntimeError(f"dostawca przeciążony po {len(RETRY_WAITS)} ponowieniach: {ex}")
+            print(f"  chwilowy błąd dostawcy, ponawiam za {wait} s", flush=True)
+            time.sleep(wait)
+
+
+class Transient(Exception):
+    pass
+
+
+def _call_once(items, model, token):
     payload = {"model": model, "temperature": 0.1, "response_format": {"type": "json_object"},
                "messages": [{"role": "system", "content": RULES},
                             {"role": "user", "content": json.dumps({"items": items}, ensure_ascii=False)}]}
@@ -87,6 +106,8 @@ def call(items, model, token):
         text = ex.read().decode(errors="replace")[:300]
         if ex.code == 429:
             raise RateLimited(text)
+        if ex.code in (500, 502, 503, 504):
+            raise Transient(f"HTTP {ex.code}: {text}")
         if ex.code == 413 or "too large" in text.lower() or "maximum context" in text.lower() or "tokens" in text.lower():
             raise TooLarge(text)
         raise RuntimeError(f"HTTP {ex.code}: {text}")
