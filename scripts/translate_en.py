@@ -68,18 +68,33 @@ class ServiceDown(Exception):
     """Usługa odpowiada, ale nie zwraca odpowiedzi modelu (np. GitHub Models: HTTP 200, text/plain „OK”)."""
 
 
-RETRY_WAITS = (10, 30, 60)   # sekundy między ponowieniami przy 500/502/503/504 (przeciążenie dostawcy)
+RETRY_WAITS = (10, 30)   # sekundy między ponowieniami przy 500/502/503/504 (przeciążenie dostawcy)
+
+
+# Modele zapasowe (po przecinku), próbowane, gdy główny model jest trwale przeciążony.
+FALLBACK_MODELS = [m.strip() for m in os.environ.get(
+    "TRANSLATE_FALLBACK_MODELS",
+    "gemini-2.5-flash,gemini-2.5-flash-lite" if "googleapis.com" in ENDPOINT else "").split(",") if m.strip()]
+USED_MODEL = {}
 
 
 def call(items, model, token):
-    for wait in RETRY_WAITS + (None,):
-        try:
-            return _call_once(items, model, token)
-        except Transient as ex:
-            if wait is None:
-                raise RuntimeError(f"dostawca przeciążony po {len(RETRY_WAITS)} ponowieniach: {ex}")
-            print(f"  chwilowy błąd dostawcy, ponawiam za {wait} s", flush=True)
-            time.sleep(wait)
+    """Zwraca odpowiedź; model, który faktycznie odpowiedział, zapisuje w USED_MODEL['last']."""
+    last = None
+    for m in [model] + [x for x in FALLBACK_MODELS if x != model]:
+        for wait in RETRY_WAITS + (None,):
+            try:
+                out = _call_once(items, m, token)
+                USED_MODEL["last"] = m
+                return out
+            except Transient as ex:
+                last = ex
+                if wait is None:
+                    print(f"  model {m} przeciążony po {len(RETRY_WAITS)} ponowieniach", flush=True)
+                    break
+                print(f"  chwilowy błąd dostawcy ({m}), ponawiam za {wait} s", flush=True)
+                time.sleep(wait)
+    raise RuntimeError(f"dostawca przeciążony (modele: {', '.join([model] + FALLBACK_MODELS)}): {last}")
 
 
 class Transient(Exception):
@@ -245,7 +260,7 @@ def main(argv=None):
                 entry = {"title_en": t, "lead_en": l if l is not None else prev.get("lead_en", ""),
                          "status": "complete" if l is not None else "incomplete",
                          "source_hash": source_hash(a.get("title"), a.get("lead")),
-                         "source": f"auto:{args.model}", "translated": dt.date.today().isoformat()}
+                         "source": f"auto:{USED_MODEL.get('last', args.model)}", "translated": dt.date.today().isoformat()}
                 done[a["url"]] = entry
                 report["translated"] += 1
                 report["incomplete"] += entry["status"] == "incomplete"
