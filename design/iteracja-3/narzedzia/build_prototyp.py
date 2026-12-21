@@ -11,6 +11,17 @@ site, books, teaching, research, talks = C('site.yml'), C('books.yml'), C('teach
 for _i in research['interests']:
     if str(_i.get('pl','')).startswith('Regulacja AI i platform'): _i['pl'] = 'Regulacja AI i platform (AI Act, DSA)'
 experience, awards, projects, outlets, overrides = C('experience.yml'), C('awards.yml'), C('projects.yml'), C('outlets.yml'), C('overrides.yml')
+import datetime
+def _fix(o):
+    if isinstance(o, dict): return {k: _fix(v) for k, v in o.items()}
+    if isinstance(o, list): return [_fix(v) for v in o]
+    if isinstance(o, str): return o.replace('WybierAI: algorytm demokracji', 'WybierAI: algorytmy demokracji')
+    return o
+site, awards = _fix(site), _fix(awards)
+for _t in talks:
+    if _t.get('video') == 'DCudkozuQns': _t['date'] = datetime.date(2026, 9, 7)
+books[0]['url'] = 'https://wydawnictwoport.pl/ksiazki/krzemowa-kompania/'
+books[0]['isbn'] = '978-83-68380-56-9'
 articles_raw = json.load(open(os.path.join(REPO, 'data', 'articles.json'), encoding='utf-8'))
 e = html.escape
 
@@ -69,7 +80,7 @@ def art_href(a): return U('piece') if a['piece'] else a['url']
 # ---------- szkielet strony ----------
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' \
         '<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">'
-PAL = "<script>(function(){var p;try{p=new URLSearchParams(location.search).get('p')||localStorage.getItem('wb-palette')}catch(e){}document.documentElement.setAttribute('data-palette',p==='b'?'b':'a')})()</script>"
+PAL = "<script>(function(){var p;try{p=new URLSearchParams(location.search).get('p')||localStorage.getItem('wb-palette')}catch(e){}document.documentElement.setAttribute('data-palette',p==='a'?'a':'b')})()</script>"
 
 def page(key, title, body, desc=''):
     cur = PARENT.get(key, key)
@@ -79,7 +90,7 @@ def page(key, title, body, desc=''):
     foot_links = ''.join(f'<li><a href="{e(l["url"])}">{e(l["label"])}</a></li>' for l in site['links'][:3])
     full_title = (title + ' — ' if key != 'home' else '') + 'Wojciech Brzeziński'
     return f'''<!doctype html>
-<html lang="{LANG}" data-palette="a">
+<html lang="{LANG}" data-palette="b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -95,8 +106,8 @@ def page(key, title, body, desc=''):
 <div class="proto" role="region" aria-label="{t('Pasek prototypu', 'Prototype bar')}"><div class="wrap">
 <b>{t('Prototyp · iteracja 3', 'Prototype · iteration 3')}</b>
 <span>{t('Paleta', 'Palette')}:</span>
-<button type="button" data-set-palette="a" aria-pressed="true">A · {t('oliwka', 'olive')}</button>
-<button type="button" data-set-palette="b" aria-pressed="false">B · {t('butelkowa zieleń i mosiądz', 'bottle green & brass')}</button>
+<button type="button" data-set-palette="a" aria-pressed="false">A · {t('oliwka', 'olive')}</button>
+<button type="button" data-set-palette="b" aria-pressed="true">B · {t('butelkowa zieleń i mosiądz (wybrana)', 'bottle green & brass (chosen)')}</button>
 <a href="../system.html">{t('System projektowy', 'Design system')}</a>
 <a href="../index.html">{t('Spis stron', 'All pages')}</a>
 </div></div>
@@ -131,8 +142,11 @@ def page(key, title, body, desc=''):
 </html>
 '''
 
-def head(key, h1, lede='', crumbs=None, extra=''):
+def head(key, h1, lede='', crumbs=None, extra='', photo=None):
     c = ''
+    if photo:
+        return (f'<section class="page-head wrap with-photo"><div><h1>{h1}</h1>' + (f'<p class="lede">{lede}</p>' if lede else '') + extra +
+                f'</div><figure style="margin:0"><img src="../assets/{photo[0]}" alt="Wojciech Brzeziński" style="aspect-ratio:4/5;object-fit:cover;object-position:{photo[1]};width:100%"></figure></section>')
     if crumbs:
         c = '<p class="crumbs">' + ' › '.join(f'<a href="{U(k)}">{lab}</a>' for k, lab in crumbs) + '</p>'
     return f'<section class="page-head wrap">{c}<h1>{h1}</h1>' + (f'<p class="lede">{lede}</p>' if lede else '') + extra + '</section>'
@@ -153,8 +167,8 @@ def split_title(b):
     return (p[0], p[1]) if len(p) == 2 else (b['title'], '')
 LIT = {'Krzemowa Kompania': 'The Silicon Company', 'Co to będzie?': 'What Will Happen?', 'Strefy cyberwojny': 'Zones of Cyberwar'}
 
-AFFIL = ['„Tygodnik Powszechny”', 'Academia PAN', t('Uniwersytet Civitas', 'Civitas University'), t('Uniwersytet Jagielloński', 'Jagiellonian University'),
-         'Knight Science Journalism Fellow, MIT 2022–23', 'Grand Press 2023']
+AFFIL1 = ['„Tygodnik Powszechny”', 'Academia PAN', 'Zielona Interia']
+AFFIL2 = [('Uniwersytet Civitas', 'Civitas University'), ('Uniwersytet Jagielloński', 'Jagiellonian University'), ('Knight Science Journalism Fellow, MIT 2022–23',) * 2, ('Grand Press 2023',) * 2]
 
 # ---------- strony ----------
 def p_home():
@@ -187,7 +201,7 @@ def p_home():
     body = f'''<section class="hero wrap"><div>
 <h1 class="name">Wojciech Brzeziński</h1>
 <p class="lede">{t('Zajmuję się nauką, technologią i tym, jak zmieniają nasze społeczeństwo.', 'I explore science, technology, and how they shape our society.')}</p>
-<p class="affil">{' '.join(f'<span class="nowrap">{a}</span>' for a in AFFIL)}</p></div>
+<p class="affil">{' '.join(f'<span class="nowrap">{a}</span>' for a in AFFIL1)}<br>{' '.join(f'<span class="nowrap">{t(*a)}</span>' for a in AFFIL2)}</p></div>
 <figure><img src="../assets/portrait.jpg" alt="{t('Wojciech Brzeziński', 'Wojciech Brzeziński')}" width="720" height="900"></figure></section>
 {feat}
 <div class="wrap section"><div class="cols-2">
@@ -212,7 +226,7 @@ def p_about():
     body = f'''<section class="page-head wrap with-photo"><div><h1>{t('O mnie', 'About')}</h1>
 <p class="lede">{t('Zajmuję się nauką, technologią i tym, jak zmieniają nasze społeczeństwo.', 'I explore science, technology, and how they shape our society.')}</p>
 <p class="on-page"><a href="#przebieg">{t('Przebieg pracy', 'Career')}</a><a href="#nagrody">{t('Nagrody', 'Awards')}</a><a href="#wyksztalcenie">{t('Wykształcenie', 'Education')}</a><a href="#biogram">{t('Biogram i zdjęcia', 'Bio and photos')}</a></p></div>
-<figure style="margin:0"><img src="../assets/portrait.jpg" alt="Wojciech Brzeziński" width="720" height="900" style="aspect-ratio:4/5;object-fit:cover;object-position:50% 28%"></figure></section>
+<figure style="margin:0"><img src="../assets/portret-postac.jpg" alt="Wojciech Brzeziński" width="1280" height="1920" style="aspect-ratio:4/5;object-fit:cover;object-position:50% 12%"><figcaption class="meta">{t('fot.', 'Photo:')} Rafał Meszka</figcaption></figure></section>
 <div class="wrap section"><div class="side-layout"><div class="prose">{bio}</div>
 <aside><p class="label">{t('W skrócie', 'At a glance')}</p><dl class="facts" style="grid-template-columns:minmax(0,1fr)">{''.join(f'<div class="rule-top" style="padding-bottom:10px"><dt class="small">{a}</dt><dd>{b}</dd></div>' for a, b in facts)}</dl></aside></div></div>
 {section('przebieg', t('Przebieg pracy', 'Career'), exp)}
@@ -220,9 +234,11 @@ def p_about():
 {section('wyksztalcenie', t('Wykształcenie', 'Education'), edu + f'<p class="meta" style="margin-top:16px">{e(research["languages"][LANG])}</p>')}
 {section('biogram', t('Biogram i zdjęcia prasowe', 'Bio and press photos'), f"""<div class="cols-2"><div class="copybox"><p class="label">{t('Biogram krótki', 'Short bio')}</p><p id="bio-short">{short}</p>
 <button class="btn" type="button" data-copy="bio-short" data-done="{t('Skopiowano', 'Copied')}">{t('Kopiuj biogram', 'Copy bio')}</button></div>
-<div><img src="../assets/portrait.jpg" alt="{t('Zdjęcie prasowe', 'Press photo')}" width="720" height="900" style="width:180px;aspect-ratio:4/5;object-fit:cover">
-<p class="meta">{t('Zdjęcie portretowe, kolor', 'Portrait, colour')} · <a class="link" href="../assets/portrait.jpg" download>{t('pobierz JPG', 'download JPG')}</a></p>
-<p class="meta sample">{t('Drugie zdjęcie (np. z wystąpienia) i informacja o autorze zdjęć', 'Second photo (e.g. on stage) and photo credit')}{SAMPLE()}</p></div></div>""")}'''
+<div class="press">{''.join(f'<figure><a href="../assets/{f}" download><img src="../assets/{f}" alt="{t("Zdjęcie prasowe", "Press photo")}: {a}" loading="lazy" style="object-position:{pos}"></a><figcaption class="meta">{a} · <a class="link" href="../assets/{f}" download>JPG</a><br>{cr}</figcaption></figure>'
+    for f, a, pos, cr in [('portrait.jpg', t('przy biurku', 'at the desk'), '50% 25%', t('fot. Rafał Meszka', 'Photo: Rafał Meszka')),
+                          ('portret-jasne-tlo.jpg', t('jasne tło', 'light background'), '50% 30%', '<span class="sample">' + t('autor zdjęcia do potwierdzenia', 'photo credit to confirm') + '</span>'),
+                          ('portret-postac.jpg', t('postać', 'standing'), '50% 15%', t('fot. Rafał Meszka', 'Photo: Rafał Meszka')),
+                          ('portret-ciemne-tlo.jpg', t('ciemne tło', 'dark background'), '50% 30%', '<span class="sample">' + t('autor zdjęcia do potwierdzenia', 'photo credit to confirm') + '</span>')])}</div></div>""")}'''
     return page('about', t('O mnie', 'About'), body)
 
 def p_writing():
@@ -257,8 +273,8 @@ def p_piece():
     related = [x for x in ARTS if 'disinfo' in x['topics'] and not x['piece'] and x not in cycle][:3]
     rel = lambda xs: ''.join(entry(e(x['outlet']) + (' · ' + fdate(x['date']) if x['date'] else ''), art_title(x), art_href(x)) for x in xs)
     title = e(a['title_en']) if LANG == 'en' else e(a['title'])
-    body = f'''<article class="wrap page-head"><p class="crumbs"><a href="{U('writing')}">{t('Teksty', 'Writing')}</a> › {t('Cykl „WybierAI: algorytm demokracji”', 'Series “WybierAI: algorytm demokracji”')}</p>
-<p class="label special">{t('Cykl „WybierAI: algorytm demokracji” · Grand Press 2023', 'Series “WybierAI: algorytm demokracji” · Grand Press 2023')}</p>
+    body = f'''<article class="wrap page-head"><p class="crumbs"><a href="{U('writing')}">{t('Teksty', 'Writing')}</a> › {t('Cykl „WybierAI: algorytmy demokracji”', 'Series “WybierAI: algorytmy demokracji”')}</p>
+<p class="label special">{t('Cykl „WybierAI: algorytmy demokracji” · Grand Press 2023', 'Series “WybierAI: algorytmy demokracji” · Grand Press 2023')}</p>
 <h1 style="max-width:18em;margin-top:12px">{title}</h1>
 {'' if LANG == 'pl' else f'<p class="meta" lang="pl">{e(a["title"])} <span class="lang">PL only</span></p>'}
 <p class="meta" style="margin-top:16px">{e(a['outlet'])} · {fdate(a['date'])} · {t('Tematy', 'Topics')}: {', '.join(TOPICS[k][0 if LANG == 'pl' else 1] for k in a['topics'])}</p>
@@ -297,9 +313,8 @@ def p_book():
 {'' if LANG == 'pl' else f'<p class="meta">Literal translation: <i>{LIT[tt]}. How Big Tech Colonises Us</i> · published in Polish</p>'}
 <p style="margin:20px 0 0;max-width:40em;font-size:18px">{e(tr(KK['desc']))}</p>
 <dl class="facts"><dt>{t('Autorzy', 'Authors')}</dt><dd>Agata Kaźmierska, Wojciech Brzeziński</dd><dt>{t('Wydawca', 'Publisher')}</dt><dd>{e(KK['publisher'])}</dd><dt>{t('Rok', 'Year')}</dt><dd>{KK['year']}</dd>
-<dt>{t('Język', 'Language')}</dt><dd>{t('polski', 'Polish')}</dd><dt>ISBN</dt><dd class="sample">{t('do uzupełnienia', 'to be added')}{SAMPLE()}</dd></dl>
-<p style="margin:24px 0 0;display:flex;gap:12px;flex-wrap:wrap"><a class="btn solid" href="#">{t('U wydawcy', 'Publisher’s page')}</a><a class="btn" href="#fragment">{t('Przeczytaj fragment', 'Read an excerpt')}</a></p>
-<p class="meta">{t('Adres strony wydawcy do uzupełnienia.', 'Publisher link to be added.')}</p></div></div></section>
+<dt>{t('Język', 'Language')}</dt><dd>{t('polski', 'Polish')}</dd><dt>ISBN</dt><dd>{KK['isbn']}</dd></dl>
+<p style="margin:24px 0 0;display:flex;gap:12px;flex-wrap:wrap"><a class="btn solid" href="{KK['url']}">{t('U wydawcy', 'Publisher’s page')}</a><a class="btn" href="#fragment">{t('Przeczytaj fragment', 'Read an excerpt')}</a></p></div></div></section>
 {section('o-ksiazce', t('O książce', 'About the book'), f'<div class="prose"><p class="sample">{t("Dłuższy opis książki — 2–3 akapity od autorów lub wydawcy.", "Longer description — two or three paragraphs from the authors or publisher.")}{SAMPLE()}</p></div>')}
 {section('fragment', t('Fragment', 'Excerpt'), f'<div class="panel prose"><p class="serif sample" style="font-size:22px;line-height:1.45;margin:0">{t("Fragment udostępniony przez wydawcę.", "Excerpt provided by the publisher.")}{SAMPLE()}</p></div>')}
 {section('omowienia', t('Omówienia i rozmowy', 'Reviews and interviews'), entry(t('Recenzja · tytuł mediów', 'Review · outlet'), t('Tytuł recenzji lub rozmowy o książce', 'Title of a review or interview'), '', t('data', 'date'), sample=True))}
@@ -355,7 +370,7 @@ def p_speaking():
                 (f'<a class="more" href="{e(x["url"])}">{t("Nagranie", "Recording")} →</a>' if x.get('url') else '') + '</span></div>'
     topics = ''.join(f'<li class="rule-top" style="padding-bottom:12px"><span class="serif" style="font-size:22px">{e(tr(x))}</span></li>' for x in site['speaker_topics'])
     sejm = next(x for x in talks if x.get('video'))
-    body = head('speaking', t('Wystąpienia', 'Speaking'), t('Konferencje, debaty, wykłady publiczne i warsztaty — o AI, Big Techu, dezinformacji i dziennikarstwie naukowym. Po polsku lub po angielsku.',
+    body = head('speaking', t('Wystąpienia', 'Speaking'), photo=('portret-ciemne-tlo.jpg', '58% 30%'), lede= t('Konferencje, debaty, wykłady publiczne i warsztaty — o AI, Big Techu, dezinformacji i dziennikarstwie naukowym. Po polsku lub po angielsku.',
                                                         'Conferences, debates, public lectures and workshops on AI, Big Tech, disinformation and science journalism — in Polish or English.'),
                 extra=f'<p class="on-page"><a href="#kalendarz">{t("Kalendarz", "Calendar")}</a><a href="#tematy">{t("Tematy", "Topics")}</a><a href="#nagrania">{t("Nagrania", "Recordings")}</a><a href="#dla-organizatorow">{t("Dla organizatorów", "For organisers")}</a></p>') + \
         section('kalendarz', t('Kalendarz', 'Calendar'), f'<p class="label" style="margin:16px 0 8px">{t("Najbliższe", "Upcoming")}</p>' +
@@ -407,16 +422,16 @@ def p_podcast():
 def p_contact():
     opts = [t('Redakcja — tekst, komentarz, wywiad', 'Newsroom — article, comment, interview'), t('Wydarzenie — wystąpienie, panel, warsztat', 'Event — talk, panel, workshop'),
             t('Studia — sprawy dotyczące zajęć', 'Studies — course questions'), t('Współpraca badawcza', 'Research collaboration'), t('Inna sprawa', 'Something else')]
-    body = head('contact', t('Kontakt', 'Contact'), t('Najszybciej odpowiadam na maile. Rozmowy — przez Zoom.', 'Email is the fastest way to reach me. Calls on Zoom.')) + f'''
+    body = head('contact', t('Kontakt', 'Contact'), t('Najlepiej mailem. Rozmowy — przez Zoom.', 'Email is best. Calls on Zoom.')) + f'''
 <div class="wrap section" style="margin-top:40px"><div class="side-layout"><div>
 <p class="serif" style="font-size:clamp(26px,3vw,36px);margin:0"><a href="mailto:{site['email']}" style="text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px">{site['email']}</a></p>
-<form class="section" style="margin-top:48px;display:grid;gap:20px;max-width:640px" data-demo="{t('To prototyp — formularz niczego nie wysyła.', 'This is a prototype — the form does not send anything.')}">
-<div class="section-head" style="margin:0"><h2>{t('Formularz', 'Form')}</h2></div>
-<div class="cols-2" style="gap:20px"><label class="field">{t('Imię i nazwisko', 'Name')}<input name="n" autocomplete="name" required></label><label class="field">E-mail<input name="m" type="email" autocomplete="email" required></label></div>
-<label class="field">{t('W jakiej sprawie', 'Subject')}<select name="s">{''.join(f'<option>{o}</option>' for o in opts)}</select></label>
-<label class="field">{t('Wiadomość', 'Message')}<textarea name="w" required></textarea></label>
-<p class="meta" style="margin:0">{t('Przy zaproszeniach przydadzą się data, miejsce, publiczność i format.', 'For invitations, please include the date, place, audience and format.')}</p>
-<p style="margin:0"><button class="btn solid" type="submit">{t('Wyślij', 'Send')}</button></p><p role="status" class="meta"></p></form></div>
+<p class="meta" style="margin-top:20px;max-width:36em">{t('Przy zaproszeniach przydadzą się data, miejsce, publiczność i format. Redakcjom chętnie podeślę biogram i zdjęcia.', 'For invitations, please include the date, place, audience and format. Editors can find my bio and photos below.')}</p>
+<div class="cols-2" style="margin-top:48px;gap:24px 48px">
+<div class="rule-top"><p class="label">{t('Redakcje', 'Editors')}</p><p class="small" style="margin:6px 0 0">{t('Teksty, komentarze, wywiady.', 'Articles, comments, interviews.')} <a class="link" href="{U('about', 'biogram')}">{t('Biogram i zdjęcia', 'Bio and photos')}</a></p></div>
+<div class="rule-top"><p class="label">{t('Organizatorzy', 'Event organisers')}</p><p class="small" style="margin:6px 0 0">{t('Wystąpienia, panele, warsztaty.', 'Talks, panels, workshops.')} <a class="link" href="{U('speaking', 'dla-organizatorow')}">{t('Tematy i formaty', 'Topics and formats')}</a></p></div>
+<div class="rule-top"><p class="label">{t('Studenci', 'Students')}</p><p class="small" style="margin:6px 0 0"><a class="link" href="{U('science', 'materialy')}">{t('Zajęcia i materiały', 'Courses and materials')}</a></p></div>
+<div class="rule-top"><p class="label">{t('Partnerzy badawczy', 'Research partners')}</p><p class="small" style="margin:6px 0 0"><a class="link" href="{U('science', 'wspolpraca')}">{t('Współpraca naukowa', 'Research collaboration')}</a></p></div>
+</div></div>
 <aside><p class="label">{t('Gdzie indziej', 'Elsewhere')}</p><ul class="link-list" style="list-style:none;padding:0;margin:8px 0 0;line-height:2.1">{''.join(f'<li><a href="{e(l["url"])}">{e(l["label"])}</a></li>' for l in site['links'])}</ul>
 <p class="label" style="margin-top:28px">{t('Dla redakcji', 'For editors')}</p><p class="small" style="margin:8px 0 0"><a class="link" href="{U('about', 'biogram')}">{t('Biogram i zdjęcia prasowe', 'Bio and press photos')}</a></p></aside></div></div>'''
     return page('contact', t('Kontakt', 'Contact'), body)

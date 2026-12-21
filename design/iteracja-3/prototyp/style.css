@@ -122,7 +122,7 @@ h4 { font: 600 15px/1.4 var(--sans); }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: var(--s7); align-items: end; padding-top: clamp(32px, 5vw, 64px); }
 .hero figure { margin: 0; }
 .hero img { width: 240px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 28%; }
-.affil { margin: var(--s5) 0 0; font-size: 14px; color: var(--muted); max-width: 46em; }
+.affil { margin: var(--s5) 0 0; font-size: 14px; color: var(--muted); max-width: 54em; }
 .affil span:not(:last-child)::after { content: " ·"; }
 
 .feature { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s7); align-items: center; }
@@ -300,3 +300,9 @@ h4 { font: 600 15px/1.4 var(--sans); }
   .menu-btn { padding: 0 12px; }
   .affil .nowrap { white-space: normal; }
 }
+
+.press { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
+.press figure { margin: 0; }
+.press img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.press figcaption { margin-top: var(--s2); }
+.page-head.with-photo figcaption { margin-top: var(--s2); }

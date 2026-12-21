@@ -11,7 +11,7 @@ Responsywny, klikalny prototyp strony w kierunku **Kadr**, z rozwiązaniami funk
 
 12 typów stron × PL/EN = 24 strony: strona główna, O mnie, archiwum tekstów, pojedyncza publikacja, katalog książek, pojedyncza książka, Nauka, strona kursu, Wystąpienia, Audio i wideo, cykl podcastowy, Kontakt. Do tego system projektowy i spis stron. Nawigacja, przełącznik PL/EN (prowadzi do odpowiednika strony), menu mobilne i paleta A/B (zapamiętywana między stronami; także `?p=b` w adresie) działają.
 
-Treści pochodzą z `content/*.yml` i `data/articles.json`. Wszystko niepotwierdzone ma przerywaną ramkę **przykład / sample**.
+Domyślna paleta: B. Treści pochodzą z `content/*.yml` i `data/articles.json`. Wszystko niepotwierdzone ma przerywaną ramkę **przykład / sample**.
 
 ## Decyzje projektowe
 
@@ -42,7 +42,19 @@ Ryzyko B: jeśli mosiądz zacznie pojawiać się poza ciemnymi powierzchniami al
 - Portret kadrowany 4:5 z punktem ostrości na twarzy; na telefonie mniejszy i nad nazwiskiem.
 - Nie testowano: Safari/iOS, czytników ekranu, trybu wysokiego kontrastu.
 
-## Do akceptacji przed wdrożeniem
+## Decyzje autora (21.12.2026) — wprowadzone
+
+- Paleta **B** jest domyślna; A zostaje w pasku prototypu do porównania.
+- Kolejność sekcji strony głównej i „Teraz i wkrótce” — bez zmian.
+- Strona pojedynczej publikacji opisuje i linkuje do oryginału.
+- Afiliacje w dwóch rzędach: „Tygodnik Powszechny” · Academia PAN · Zielona Interia / Uniwersytet Civitas · Uniwersytet Jagielloński · Knight Science Journalism Fellow · Grand Press 2023.
+- Kontakt: sam e-mail, bez formularza (strona Kontakt ma skróty dla redakcji, organizatorów, studentów i partnerów).
+- Fakty: debata w Sejmie 7 września 2026; „Krzemowa Kompania” — https://wydawnictwoport.pl/ksiazki/krzemowa-kompania/, ISBN 978-83-68380-56-9; nazwa cyklu „WybierAI: algorytmy demokracji”; fot. Rafał Meszka.
+- Nowe zdjęcia: `assets/portret-postac.jpg` (nagłówek „O mnie”), `assets/portret-ciemne-tlo.jpg` (nagłówek „Wystąpienia”), `assets/portret-jasne-tlo.jpg`; wszystkie cztery w sekcji zdjęć prasowych do pobrania.
+
+**Do przeniesienia do `content/` przy wdrożeniu** (w prototypie poprawione w generatorze, pliki źródłowe nietknięte): data debaty w `talks.yml`, adres i ISBN w `books.yml`, nazwa cyklu w `site.yml` i `awards.yml`, cudzysłów w `research.yml`, kontakt bez formularza.
+
+## Do akceptacji przed wdrożeniem (stan z pierwszej wersji iteracji 3)
 
 1. Paleta: A czy B (rekomenduję B).
 2. Kolejność sekcji na stronie głównej i pozycje „Teraz i wkrótce” (dziś: UJ, Civitas, Forcepoint, przekład KSJ + jedno miejsce przykładowe).

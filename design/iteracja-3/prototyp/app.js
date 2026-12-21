@@ -13,7 +13,7 @@
   document.querySelectorAll('[data-set-palette]').forEach(function (b) {
     b.addEventListener('click', function () { setPalette(b.getAttribute('data-set-palette')); });
   });
-  setPalette(root.getAttribute('data-palette') || 'a');
+  setPalette(root.getAttribute('data-palette') || 'b');
 
   // menu na wąskich ekranach
   var head = document.querySelector('.site-head');
