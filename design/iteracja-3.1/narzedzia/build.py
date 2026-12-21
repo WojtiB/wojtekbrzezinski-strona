@@ -19,7 +19,19 @@ from common import topics_for  # noqa: E402  ten sam słownik tematów co genera
 
 REPO, OUT = sys.argv[1], sys.argv[2]
 ASSETS_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'zasoby')
-TODAY = dt.date(2026, 12, 21) if os.environ.get('PROTO_TODAY') is None else dt.date.fromisoformat(os.environ['PROTO_TODAY'])
+# Data budowy strony (codzienna przebudowa przesuwa „Teraz i wkrótce” i podział wystąpień). PROTO_TODAY — do testów.
+TODAY = dt.date.today() if os.environ.get('PROTO_TODAY') is None else dt.date.fromisoformat(os.environ['PROTO_TODAY'])
+NOW_PAST_DAYS = 45      # jak długo minione wystąpienie zostaje w „Teraz i wkrótce”
+NOW_PAST_MAX = 2        # najwyżej tyle minionych wystąpień
+NOW_AHEAD_DAYS = 365    # zapowiedzi najwyżej na rok naprzód
+
+
+def academic_year(d):
+    y = d.year if d.month >= 10 else d.year - 1
+    return f'{y}/{str(y + 1)[2:]}'
+
+
+CURRENT_AY = academic_year(TODAY)
 
 
 def C(name, default=None):
@@ -166,7 +178,7 @@ for a in raw:
         'title_en': ov.get('title_en') or EN.get(a['url'], {}).get('title_en', ''), 'summary_en': ov.get('lead_en') or EN.get(a['url'], {}).get('lead_en', ''), 'lead': a.get('lead') or '',
         'outlet': a.get('outlet', ''), 'date': (a.get('date') or '')[:10], 'kind': kind, 'topics': ov.get('topics', a.get('topics') or topics_for(title + ' ' + (a.get('lead') or ''))),
         'coauthors': coauthors, 'guests': guests, 'interviewees': interviewees,
-        'series': series, 'episode': a.get('episode') or (int(m.group(2)) if m else None), 'lang': a.get('lang') or 'pl',
+        'genre': ov.get('genre', a.get('genre', '')), 'series': series, 'episode': a.get('episode') or (int(m.group(2)) if m else None), 'lang': a.get('lang') or 'pl',
         'alt_lang_url': ov.get('alt_lang_url', ''), 'featured': bool(ov.get('featured')),
     })
 # chronologia: z datą — od najnowszych; bez daty — na końcu, w kolejności źródła
@@ -203,7 +215,15 @@ def art_meta(a, date=True, outlet=True):
     return ' · '.join(bits)
 
 
+GENRES = {'article': ('artykuł', 'article'), 'interview': ('wywiad', 'interview'), 'reportage': ('reportaż', 'reportage'),
+          'analysis': ('analiza', 'analysis'), 'opinion': ('komentarz', 'opinion'), 'column': ('felieton', 'column'),
+          'review': ('recenzja', 'review'), 'guide': ('poradnik', 'guide')}
+
+
 def kind_label(a):
+    if a.get('genre') in GENRES:
+        g = GENRES[a['genre']]
+        return t(g[0].capitalize(), g[1].capitalize())
     return {'podcast': t('Podcast', 'Podcast'), 'newsletter': t('Newsletter', 'Newsletter')}.get(a['kind'], t('Tekst', 'Article'))
 
 
@@ -383,19 +403,31 @@ def talk_date(x):
     return d, fdate(d)
 
 
+def course_status(c):
+    # current: kurs prowadzony w bieżącym roku akademickim (pole years); past/planned: z pola status lub z lat.
+    ys = [str(y) for y in c.get('years') or []]
+    if CURRENT_AY in ys:
+        return 'current'
+    if ys and all(y < CURRENT_AY for y in ys):
+        return 'past'
+    if ys and all(y > CURRENT_AY for y in ys):
+        return 'planned'
+    return c.get('status') or ''
+
+
 def now_section():
     items = []
     for x in talks:
         d, ds = talk_date(x)
-        if d >= TODAY:
+        if TODAY <= d <= TODAY + dt.timedelta(days=NOW_AHEAD_DAYS):
             items.append((0, d, entry(t('Wkrótce · ', 'Coming up · ') + ds, f'<span class="t">{e(tr(x["title"]))}</span>', e(tr(x['event'])) + ' · ' + e(tr(x['place'])))))
     for c in teaching.get('courses', []):
-        if c.get('current'):
+        if course_status(c) == 'current':
             title = f'<a href="{U("course", slug=c["slug"])}">{e(tr(c["title"]))}</a>' if c.get('page') else e(tr(c['title']))
-            items.append((1, TODAY, entry(t('Dydaktyka', 'Teaching') + (f' · {c["period"]}' if c.get('period') else ''), f'<span class="t">{title}</span>', e(tr(c['institution'])))))
+            items.append((1, TODAY, entry(t('Dydaktyka', 'Teaching') + f' · {CURRENT_AY}', f'<span class="t">{title}</span>', e(tr(c['institution'])))))
     for x in sorted(talks, key=lambda x: talk_date(x)[0], reverse=True):
         d, ds = talk_date(x)
-        if TODAY - dt.timedelta(days=120) <= d < TODAY and len([i for i in items if i[0] == 2]) < 2:
+        if TODAY - dt.timedelta(days=NOW_PAST_DAYS) <= d < TODAY and len([i for i in items if i[0] == 2]) < NOW_PAST_MAX:
             items.append((2, d, entry(t('Wystąpienie · ', 'Talk · ') + ds, f'<span class="t"><a href="{U("speaking")}">{e(tr(x["title"]))}</a></span>', e(tr(x['event'])))))
     if not items:
         return ''
@@ -425,6 +457,9 @@ def p_writing():
     years = sorted({a['date'][:4] for a in ARTS if a['date']}, reverse=True)
     outl = sorted({a['outlet'] for a in ARTS})
     kinds = sorted({a['kind'] for a in ARTS})
+    genres = [g for g in GENRES if any(a['genre'] == g for a in ARTS)]
+    langs = sorted({a['lang'] for a in ARTS})
+    lang_names = {'pl': t('polski', 'Polish'), 'en': t('angielski', 'English')}
     cos = sorted({c for a in ARTS for c in a['coauthors']})
     used_topics = [k for k in TOPICS if any(k in a['topics'] for a in ARTS)]
     kind_names = {'article': t('tekst', 'article'), 'podcast': 'podcast', 'newsletter': 'newsletter'}
@@ -432,7 +467,9 @@ def p_writing():
         f'<li><button type="button" data-topic="{k}" aria-pressed="false">{topic(k)}</button></li>' for k in used_topics)
     sec = [o for o in outlets if o.get('listing') == 'secondary' and o.get('verified', True)]
     opt = lambda vals, names=None: ''.join(f'<option value="{e(v)}">{e(names.get(v, v) if names else v)}</option>' for v in vals)
-    lang_opts = ''
+    # Filtr języka: według języka publikacji (pole lang), pokazywany tylko gdy w danych są co najmniej dwa języki.
+    lang_opts = (f'<label class="field">{t("Język publikacji", "Language of publication")}<select id="f-lang"><option value="">{t("wszystkie", "all")}</option>{opt(langs, lang_names)}</select></label>' if len(langs) > 1 else '')
+    genre_opts = (f'<label class="field">{t("Forma", "Form")}<select id="f-genre"><option value="">{t("wszystkie", "all")}</option>{opt(genres, {g: t(GENRES[g][0], GENRES[g][1]) for g in genres})}</select></label>' if genres else '')
     body = head(t('Teksty', 'Writing'), tr(pages['writing_intro'])) + f'''
 <section class="wrap section" id="archive" data-lang="{LANG}" style="margin-top:40px">
 <form class="filters" role="search" onsubmit="return false">
@@ -443,7 +480,7 @@ def p_writing():
 <label class="field">{t('Redakcja', 'Publication')}<select id="f-outlet"><option value="">{t('wszystkie', 'all')}</option>{opt(outl)}</select></label>
 <label class="field">{t('Rodzaj', 'Type')}<select id="f-kind"><option value="">{t('wszystkie', 'all')}</option>{opt(kinds, kind_names)}</select></label>
 <label class="field">{t('Współautorstwo', 'Co-author')}<select id="f-co"><option value="">{t('wszystkie', 'all')}</option>{opt(cos)}</select></label>
-{lang_opts}
+{genre_opts}{lang_opts}
 <ul class="topics" aria-label="{t('Tematy', 'Topics')}">{topics_btn}</ul>
 </div>
 </form>
@@ -548,19 +585,32 @@ def p_book(b):
 
 def p_science():
     sci = pages['science']
-    courses = ''
+    groups = {'current': '', 'past': '', 'planned': '', '': ''}
     for c in teaching.get('courses', []):
         title = f'<a class="t" href="{U("course", slug=c["slug"])}">{e(tr(c["title"]))}</a>' if c.get('page') else f'<span class="t">{e(tr(c["title"]))}</span>'
         if tr(c.get('desc')):
             title += f'<p class="small" style="margin:4px 0 0">{e(tr(c["desc"]))}</p>'
         right = f'<a class="more" href="{U("course", slug=c["slug"])}">{t("Strona kursu", "Course page")} →</a>' if c.get('page') else ''
-        courses += dated_row(e(c.get('period') or ''), title, e(tr(c['institution'])) + (f' · {e(tr(c["unit"]))}' if c.get('unit') else ''), right)
-    training = ''.join(dated_row(e(x['period']), f'<span class="t">{e(tr(x["title"]))}</span>', e(tr(x['note']))) for x in teaching.get('training', []))
+        yrs = ', '.join(str(y) for y in c.get('years') or [])
+        st_ = course_status(c)
+        if st_ == 'current' and c.get('semester'):
+            yrs = tr(c['semester'])
+        groups[st_] += dated_row(e(yrs), title, e(tr(c['institution'])) + (f' · {e(tr(c["unit"]))}' if c.get('unit') else ''), right)
+    sub = lambda h, html: f'<h3 class="label" style="margin:32px 0 8px">{h}</h3>{html}' if html else ''
+    courses = (sub(t(f'Rok akademicki {CURRENT_AY}', f'Academic year {CURRENT_AY}'), groups['current'])
+               + sub(t('Planowane kursy', 'Upcoming courses'), groups['planned'])
+               + sub(t('Wcześniejsze kursy', 'Previous courses'), groups['past'])
+               + sub(t('Inne kursy', 'Other courses'), groups['']))
+    workshops = ''.join(dated_row(talk_date(x)[1], f'<span class="t">{e(tr(x["title"]))}</span>', ' · '.join(v for v in [e(tr(x['event'])), e(tr(x['place'])), e(tr(x.get('role', '')))] if v))
+                        for x in sorted(talks, key=lambda x: talk_date(x)[0], reverse=True) if x.get('type') == 'workshop')
+    training = ''.join(dated_row(e(x['period']), f'<span class="t">{e(tr(x["title"]))}</span>', e(tr(x['note']))) for x in teaching.get('training', []) if x.get('kind') == 'workshop') + workshops
+    boards = ''.join(dated_row(e(x['period']), f'<span class="t">{e(tr(x["title"]))}</span>', e(tr(x['note']))) for x in teaching.get('training', []) if x.get('kind') != 'workshop')
     projects = ''.join(entry(e(tr(x.get('label', ''))), f'<span class="t">{e(tr(x.get("title", "")))}</span>', e(tr(x.get('note', '')))) for x in research.get('projects', []))
     pubs = ''.join(entry(e(str(x.get('year', ''))), f'<span class="t">{e(x.get("title", ""))}</span>', e(x.get('venue', ''))) for x in research.get('publications', []))
     body = head(t('Nauka', 'Research & Teaching'), tr(sci['intro']), extra=on_page([('dydaktyka', t('Dydaktyka', 'Teaching')), ('badania', t('Zainteresowania badawcze', 'Research interests')), ('wspolpraca', t('Współpraca naukowa', 'Research collaboration'))]))
     body += section('dydaktyka', t('Dydaktyka', 'Teaching'), f'<div class="prose">{paras(tr(sci["teaching"]))}</div><div style="margin-top:24px">{courses}</div>')
-    body += section('szkolenia', t('Szkolenia, rady i jury', 'Training, boards and juries'), training)
+    body += section('szkolenia', t('Szkolenia i warsztaty', 'Training and workshops'), training)
+    body += section('rady', t('Rady i jury', 'Boards and juries'), boards)
     body += section('badania', t('Zainteresowania badawcze', 'Research interests'), f'<div class="side-layout"><div class="prose">{paras(tr(sci["research"]))}</div><aside><p class="label">ORCID</p><p style="margin:8px 0 0"><a class="link" href="https://orcid.org/{site["links"][2]["url"].rsplit("/", 1)[-1]}">{site["links"][2]["url"].rsplit("/", 1)[-1]}</a></p></aside></div>')
     body += section('projekty', t('Projekty badawcze', 'Research projects'), projects)
     body += section('publikacje', t('Publikacje naukowe', 'Academic publications'), pubs)
@@ -648,7 +698,7 @@ def p_av():
         cards += f'''<article class="rule-top"><p class="label">{t('Podcast', 'Podcast') if s['type'] == 'podcast' else t('Telewizja', 'Television')}</p>
 <h3 class="series-title" lang="pl"><a href="{U('series', slug=s['slug'])}">{e(s['title'])}</a></h3><p class="small">{e(first)}</p><p class="meta">{' · '.join(meta)}</p>
 <p><a class="more" href="{U('series', slug=s['slug'])}">{t('Więcej o cyklu', 'About the series')} →</a></p></article>'''
-    guests = ''.join(dated_row(fdate(str(g['date'])), f'<span class="t"><a href="{e(g["url"])}"{"" if LANG == "pl" else " lang=\"pl\""}>{e(tr(g["title"]))}</a></span>',
+    guests = ''.join(dated_row(fdate(str(g['date'])), f'<span class="t"><a href="{e(g["url"])}"{"" if LANG == "pl" else " lang=\"pl\""}>{e(tr(g["title"]))}</a></span>' + (f'<span class="title-tr">{e(g["about_en"])}</span>' if LANG == 'en' and g.get('about_en') else ''),
                                ' · '.join(x for x in [e(g['station']), e(tr(g.get('note', ''))), '' if LANG == 'pl' else '<span class="lang">In Polish</span>'] if x))
                      for g in sorted(media.get('guest') or [], key=lambda g: str(g['date']), reverse=True))
     tv = ''.join(dated_row(e(x['period']), f'<span class="t">{e(x["org"])}</span>', e(tr(x['role']))) for x in experience if x['org'] in ('Polsat News', 'TVP1', 'TVP Kraków', 'TVN'))
@@ -738,7 +788,7 @@ def main():
             write(f'{L}/{SUBDIR["series"][i]}/{s["slug"]}.html', p_series(s))
         # dane archiwum dla JS
         js = [{'slug': a['slug'], 'title': a['display_title'], 'title_en': a['title_en'], 'outlet': a['outlet'], 'date': a['date'], 'kind': a['kind'],
-               'topics': a['topics'], 'co': a['coauthors'], 'iv': a['interviewees'], 'guests': a['guests'], 'lang': a['lang'], 'series': a['series']} for a in ARTS]
+               'topics': a['topics'], 'co': a['coauthors'], 'iv': a['interviewees'], 'genre': a['genre'], 'guests': a['guests'], 'lang': a['lang'], 'series': a['series']} for a in ARTS]
         write(f'teksty-{L}.js', f'window.ARTICLES={json.dumps(js, ensure_ascii=False)};window.PIECE_DIR="{SUBDIR["piece"][i]}/";')
     # biogramy do pobrania
     for kind in ('short', 'long'):

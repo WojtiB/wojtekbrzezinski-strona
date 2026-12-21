@@ -116,3 +116,88 @@ Pełny import uruchomiony w GitHub Actions (workflow `dane-projekt.yml`, tylko g
 - Tytuły tekstów w wersji EN: zawsze oryginalny (polski) tytuł; jeśli w `overrides.yml` jest `title_en`, pokazuje się pod nim kursywą jako tłumaczenie (wcześniej 6 tekstów miało tytuł zastąpiony tłumaczeniem, a reszta nie). Filtr języka w EN: „with English summary”.
 - Angielskie tytuły i streszczenia dla wszystkich 528 tekstów (504 z leadem) w `data/articles_en.json`: tłumaczenia maszynowe (Claude) z polskich tytułów i leadów, British English, do przejrzenia. W wersji EN: oryginalny tytuł + tłumaczenie kursywą, na stronie tekstu angielskie streszczenie. `overrides.yml` (`title_en`, `lead_en`) ma pierwszeństwo. Nowe teksty z importu nie mają jeszcze tłumaczenia — przed wdrożeniem trzeba dodać krok tłumaczenia do importera (np. przez API z kluczem w sekretach repozytorium). Filtr „Language” w EN usunięty (wszystkie teksty mają angielski opis).
 - Archiwum: przy każdym tekście „współautorstwo” (tylko Agata Kaźmierska) i osobno „rozmówca/rozmówcy”.
+
+---
+
+# Przegląd przed wdrożeniem (21.12.2026, po akceptacji kierunku)
+
+Ta sekcja zastępuje wcześniejsze listy „Brakujące materiały” i „Fakty do potwierdzenia”. Plan wdrożenia: `PLAN-WDROZENIA.md`.
+
+## Zmiany
+
+1. **„Teraz i wkrótce”** liczy się od daty budowy strony (wcześniej stała data 21.12.2026): zapowiedzi do roku naprzód, minione wystąpienia najwyżej 45 dni i najwyżej dwa (`NOW_PAST_DAYS`, `NOW_PAST_MAX` w generatorze). Debata w Sejmie (7.09.2026) już z tej sekcji wypadła; zostaje w „Wystąpieniach” i w „Nagraniach”. Kursy w tej sekcji — tylko z bieżącego roku akademickiego.
+2. **Stopnie akademickie w EN:** „Master's degree in International Relations”, „Bachelor's degree in Cybersecurity”, „Master's degree in Journalism and Social Communication” (zamiast MSc/BSc/MA); „second-cycle (Master's) programme” w opisie kursu UJ.
+3. **Dydaktyka:** pole `years` (lata akademickie) — generator sam dzieli kursy na bieżący rok (od 1 października), planowane i wcześniejsze. Bieżący rok 2026/27, semestr zimowy: „Digital Disinformation” (Uniwersytet Civitas) i „Media a nauka” (UJ — nazwa z programu studiów). Trzy pozostałe kursy Civitas są w „Inne kursy”, dopóki nie wiadomo, które były, a które będą. Osobne sekcje: „Szkolenia i warsztaty” (z `talks.yml`, `type: workshop`, oraz `training` z `kind: workshop`) i „Rady i jury” (Frontiers, FameLab).
+4. **Klasyfikacja tekstów:** pole `genre` (artykuł, wywiad, reportaż, analiza, komentarz, felieton, recenzja, poradnik) — wpisywane w `overrides.yml` albo przez importer tylko wtedy, gdy źródło podaje formę wprost. Etykieta w nagłówku tekstu i filtr „Forma” pojawiają się dopiero, gdy choć jeden tekst ma formę. Żaden istniejący tekst nie został sklasyfikowany.
+5. **Filtr języka (app.js):** filtruje po języku publikacji (`lang`), a nie po obecności angielskiego tytułu; pole wyboru pokazuje się tylko, gdy w archiwum są publikacje w co najmniej dwóch językach (dziś wszystkie są po polsku, więc filtra nie ma).
+6. **TOK FM, 14.06.2026:** tytuł „Najpotężniejszy indywiduum na świecie. Źródła władzy i fenomenu Elona Muska” jest dosłownie taki w źródle (nagłówek, tytuł strony, metadane) — błąd gramatyczny jest po stronie TOK FM; tytuł zostawiony bez zmian.
+7. **Gościnne wystąpienia w EN:** oryginalne tytuły + krótkie angielskie objaśnienie tematu (`about_en` w `media.yml`); dwa objaśnienia oparte na opisach odcinków w TOK FM (tytuł o Trybunale dotyczy w rzeczywistości wycieków danych medycznych, big techów i algorytmów; „Z piekarnika do zamrażarki” — topnienia lodowców w Arktyce).
+
+## Przegląd faktograficzny
+
+Sprawdzone w danych (`content/`, `data/`) i w wygenerowanych stronach obu wersji językowych:
+
+| Sprostowanie | Stan |
+|---|---|
+| Trzy książki (Strefy cyberwojny 2018, Co to będzie? 2025, Krzemowa kompania 2026), wszystkie z Agatą Kaźmierską | zgodne |
+| Brak „Stref cyberwojny 2.0”, „O co chodzi z tą nauką?” | zgodne (0 wystąpień) |
+| „Człowiek 2.0” | występuje tylko jako nazwa audycji TOK FM Jana Stradowskiego w „Gościnnie w mediach” (24.11.2018) — nie jako Twój projekt |
+| Tytuły książek nieprzetłumaczone w EN | zgodne |
+| „Horyzont zdarzeń”: twórca i prowadzący, bez „szefa”/„kierowania zespołem”; zatrudnienie w Polsat News ≠ okres emisji | zgodne |
+| „Halabarda” (nie „Złota”), także w EN | zgodne |
+| Academia PAN bez automatycznego importu, w afiliacjach i biogramach | zgodne (0 tekstów z Academii w archiwum) |
+| Grand Press 2023 Digital and Technology za „WybierAI: algorytmy demokracji”; nominacja 2024; Pióro Nadziei 2023 (długa lista) | zgodne |
+| Przekład KSJ Handbook jako przekład, nie czwarta książka | zgodne |
+| Współautorka tylko Agata Kaźmierska, pozostali — rozmówcy | zgodne (wyjątki przez `overrides.yml`) |
+| Zdjęcia: Rafał Meszka (biurko), Grażyna Makara (postać, jasne tło), bez podpisu (Knight) | zgodne, podpisy na wszystkich stronach |
+| Debata w Sejmie 7.09.2026; „Krzemowa kompania” ISBN 978-83-68380-56-9 | zgodne |
+| Kontakt tylko e-mail, bez telefonu i formularza | zgodne |
+| Jesienna Szkoła usunięta, Wiosenna Szkoła (marzec 2027) w zapowiedziach | zgodne; rola: „jeden z prowadzących” |
+| Brak komunikatów technicznych, ORCID-importu, znaczników przykładu | zgodne (poza spisem stron prototypu, który nie wchodzi do produkcji) |
+
+Rozbieżności, których nie rozstrzygam (bez zmian względem poprzedniej listy):
+1. TVN24: „2021–obecnie” (CV 2023) vs „2021–2024” (CV 2026). Na stronie: 2021–2024.
+2. Academia PAN: start „maj 2025” (CV 2026); na stronie „od 2025”.
+3. Studia magisterskie (stosunki międzynarodowe): uczelnia na dyplomie — Collegium Civitas czy Uniwersytet Civitas; na stronie „Uniwersytet Civitas, 2023–2025”.
+4. Angielskie nazwy: AON — „National Defense University” (CV) vs „National Defence Academy” (biogram EN); Civitas — „Civitas University” czy „Collegium Civitas”.
+5. Zielona Gruszka: SDP (CV 2023) vs SDRP (CV 2026); na stronie SDRP.
+6. Grand Press 2023: potwierdzone w biogramie TP i CV, nieodczytane w archiwum Fundacji Grand Press.
+7. Wydawca „Stref cyberwojny”: Oficyna 4eM vs „Wydawnictwo 4eM”.
+8. „Digital Disinformation” w roku 2025/26 (semestr letni) — przyjęłam, że to poprzednia edycja.
+
+## Brakujące dane i materiały (lista zbiorcza)
+
+**Dydaktyka**
+- Status trzech kursów Civitas (Professional Standards vs. Propaganda Agents, Warsztat audio storytellingu, Warsztat researchu): lata akademickie, w których były prowadzone, albo informacja, że są planowane.
+- Ewentualne wcześniejsze kursy (z sylabusów) — dziś na liście tylko te, które znam z danych.
+
+**Książki i przekład**
+- „Co to będzie?” i „Strefy cyberwojny”: data wydania, ISBN, liczba stron.
+- Recenzje, wywiady, spotkania autorskie, fragmenty do udostępnienia (sekcje są gotowe, ukryte do czasu uzupełnienia).
+- Przekład KSJ Science Editing Handbook: status publikacji, rola, adres.
+
+**Audio i wideo**
+- „Horyzont zdarzeń”: okres emisji, ewentualnie wybrane odcinki.
+- „Miłego antropocenu!”: linki do Spotify / Apple Podcasts / YouTube; zgoda TP na użycie grafiki cyklu.
+- Gościnne wystąpienia: decyzja, czy dodać nagrania z YouTube (dwie rozmowy w Sekielski Brothers Studio, „Lepiej nie mówić” #113, Onet Rano, zapowiedzi „Stref cyberwojny” Oficyny 4eM); inne stacje (np. Polskie Radio poza Czwórką, TVN24, radio regionalne).
+
+**Wystąpienia**
+- Wiosenna Szkoła Dziennikarstwa o Nauce: daty i miejsce.
+- Cyber-Wawer (maj 2024): dokładna data i temat; Konferencja Tygodnika Trzeciego Wieku: temat wystąpienia.
+- Nagrania: dla Hevelianum, Forcepoint, YESI, Kongresu Nauka i Media, techBrainers nie znalazłam nagrań — jeśli istnieją, linki.
+
+**Teksty**
+- Przegląd tłumaczeń maszynowych tytułów i streszczeń (`data/articles_en.json`).
+- Wyjątki od reguły współautorstwa (np. Michał Kuźmiński — dziennikarz TP, dwa wspólne podpisy: współautor czy rozmówca?).
+- Decyzja, czy klasyfikować formy tekstów (wywiad, reportaż itd.) — ręcznie albo wcale.
+- Teksty spoza automatu (Poland Today, Warsaw Business Journal, inne redakcje) — linki, jeśli mają się znaleźć w archiwum.
+
+**Materiały prasowe i kontakt**
+- Zgoda autorów zdjęć na udostępnianie do pobrania i akceptacja brzmienia zasad wykorzystania (`content/bios.yml`).
+- Skrzynka `wojtek@wojtekbrzezinski.pl` (nazwa.pl).
+- CV do pobrania (PDF) — czy ma być na stronie.
+
+**Wdrożenie** (szczegóły w `PLAN-WDROZENIA.md`)
+- Decyzja o strukturze adresów (polska wersja w korzeniu czy pod `/pl/`).
+- Decyzja o automatycznym tłumaczeniu nowych tekstów (API, klucz).
+- Dostęp do Google Search Console dla domeny (inwentarz starych adresów).

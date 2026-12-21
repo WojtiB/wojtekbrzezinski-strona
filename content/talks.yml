@@ -6,6 +6,7 @@
   title: { pl: "Wiosenna Szkoła Dziennikarstwa o Nauce", en: "Wiosenna Szkoła Dziennikarstwa o Nauce (spring school of science journalism)" }
   event: { pl: "szkolenie dla dziennikarzy", en: "training for journalists" }
   place: { pl: "z Uniwersytetem Civitas", en: "with Civitas University" }
+  role: { pl: "jeden z prowadzących", en: "one of the trainers" }
 - date: 2026-12-03
   type: talk
   title: { pl: "„Welcome to the brand-new AI world!” — wystąpienie otwierające", en: "“Welcome to the brand-new AI world!” — opening talk" }

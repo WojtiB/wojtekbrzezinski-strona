@@ -34,11 +34,11 @@
     en: { undated: 'Undated', shown: 'Showing {n} of {m}', none: 'No pieces match these filters.', co: 'with ', iv: 'interviewee: ', ivs: 'interviewees: ', guest: 'guest: ', podcast: 'Podcast' }
   }[L];
   var TOP = window.TOPICS, MONTHS = window.MONTHS, DIR = window.PIECE_DIR;
-  var KEYS = ['q', 'topic', 'year', 'outlet', 'kind', 'co', 'lang'];
+  var KEYS = ['q', 'topic', 'year', 'outlet', 'kind', 'genre', 'co', 'lang'];
   var st = { limit: 30 };
   var form = A.querySelector('.filters'), list = A.querySelector('.results'), bar = A.querySelector('.count');
   var moreBtn = A.querySelector('.load-more'), clearBtn = A.querySelector('.clear'), toggle = A.querySelector('.filters-toggle');
-  var fields = { q: 'f-q', year: 'f-year', outlet: 'f-outlet', kind: 'f-kind', co: 'f-co', lang: 'f-lang' };
+  var fields = { q: 'f-q', year: 'f-year', outlet: 'f-outlet', kind: 'f-kind', genre: 'f-genre', co: 'f-co', lang: 'f-lang' };
 
   function readUrl() {
     var p = new URLSearchParams(location.search);
@@ -64,7 +64,9 @@
     if (st.outlet && a.outlet !== st.outlet) return false;
     if (st.kind && a.kind !== st.kind) return false;
     if (st.co && a.co.indexOf(st.co) < 0) return false;
-    if (st.lang === 'en' && !a.title_en) return false;
+    if (st.genre && a.genre !== st.genre) return false;
+    // język publikacji (a.lang), nie obecność tłumaczenia tytułu
+    if (st.lang && a.lang !== st.lang) return false;
     if (st.q) { var q = norm(st.q); if (norm(a.title).indexOf(q) < 0 && norm(a.title_en).indexOf(q) < 0) return false; }
     return true;
   }

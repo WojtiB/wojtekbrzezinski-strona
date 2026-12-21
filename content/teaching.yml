@@ -1,14 +1,17 @@
 # Dydaktyka. courses = zajęcia (bez osobnych stron kursów; page: false).
+# years = lata akademickie, w których kurs był/jest prowadzony (np. "2026/27"). Generator sam dzieli kursy na:
+#   bieżący rok akademicki (od 1 października) · planowane · wcześniejsze. Bez years: status: past | planned
+#   (bez obu pól kurs trafia do „Inne kursy”).
 # training = szkolenia, rady, jury. Badania są w research.yml (osobna kategoria danych).
 # Nie dopisywać kursów bez potwierdzenia (sylabus / plan zajęć).
 courses:
   - slug: media-a-nauka
     page: false
-    current: true
+    years: ["2026/27"]
+    semester: { pl: "semestr zimowy", en: "autumn semester" }
     title: { pl: "Media a nauka", en: "Media a nauka" }
     institution: { pl: Uniwersytet Jagielloński, en: Jagiellonian University }
-    unit: { pl: "dziennikarstwo, studia II stopnia", en: "journalism, second-cycle (MA) programme" }
-    period: "2026/27"
+    unit: { pl: "dziennikarstwo, studia II stopnia", en: "journalism, second-cycle (Master's) programme" }
     language: { pl: polski, en: Polish }
     format: { pl: "warsztat, 30 godzin, 5 ECTS; moja część: cztery czterogodzinne bloki", en: "workshop, 30 hours, 5 ECTS; my part: four four-hour blocks" }
     co_teachers: [Tomasz Aleksandrowicz]
@@ -21,11 +24,11 @@ courses:
     materials: []
   - slug: digital-disinformation
     page: false
-    current: true
+    years: ["2025/26", "2026/27"]
+    semester: { pl: "semestr zimowy", en: "autumn semester" }
     title: { pl: "Digital Disinformation", en: "Digital Disinformation" }
     institution: { pl: Uniwersytet Civitas, en: Civitas University }
     unit: { pl: "Szkoła Dziennikarstwa, studia stacjonarne w języku angielskim", en: "School of Journalism, full-time English-language programme" }
-    period: ""
     language: { pl: angielski, en: English }
     format: { pl: "ocena: prezentacja i zadania w trakcie semestru oraz projekt końcowy o największej wadze", en: "assessment: presentation and coursework during the semester, plus a final project carrying most of the weight" }
     co_teachers: []
@@ -38,25 +41,26 @@ courses:
     title: { pl: "Professional Standards vs. Propaganda Agents", en: "Professional Standards vs. Propaganda Agents" }
     institution: { pl: Uniwersytet Civitas, en: Civitas University }
     unit: { pl: "Szkoła Dziennikarstwa", en: "School of Journalism" }
-    period: ""
   - slug: audio-storytelling
     page: false
     title: { pl: "Warsztat audio storytellingu", en: "Warsztat audio storytellingu (audio storytelling workshop)" }
     institution: { pl: Uniwersytet Civitas, en: Civitas University }
     unit: { pl: "Szkoła Dziennikarstwa", en: "School of Journalism" }
-    period: ""
   - slug: warsztat-researchu
     page: false
     title: { pl: "Warsztat researchu", en: "Warsztat researchu (research workshop)" }
     institution: { pl: Uniwersytet Civitas, en: Civitas University }
     unit: { pl: "Szkoła Dziennikarstwa", en: "School of Journalism" }
-    period: ""
 civitas_since: "2023"
 
 training:
+  # kind: workshop (szkolenie/warsztat — sekcja „Szkolenia i warsztaty”) | board | jury („Rady i jury”).
+  # Warsztaty z konkretną datą wpisuj w talks.yml z type: workshop.
   - period: "2023–"
+    kind: board
     title: { pl: "Frontiers — członek rady doradczej", en: "Frontiers — Board of Advisors" }
     note: { pl: "program rezydencji dla dziennikarzy naukowych finansowany przez ERC", en: "ERC-funded residency programme for science journalists" }
   - period: "2016–2020"
+    kind: jury
     title: { pl: "FameLab — jury półfinałów", en: "FameLab — semi-final jury" }
     note: { pl: "międzynarodowy konkurs komunikacji naukowej", en: "international science communication competition" }
