@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pl" data-palette="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teksty — Wojciech Brzeziński</title>
+<meta name="description" content="Zajmuję się nauką, technologią i tym, jak zmieniają nasze społeczeństwo.">
+<link rel="alternate" hreflang="en" href="../en/writing.html">
+<script>(function(){var p;try{p=new URLSearchParams(location.search).get('p')||localStorage.getItem('wb-palette')}catch(e){}document.documentElement.setAttribute('data-palette',p==='b'?'b':'a')})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<div class="proto" role="region" aria-label="Pasek prototypu"><div class="wrap">
+<b>Prototyp · iteracja 3</b>
+<span>Paleta:</span>
+<button type="button" data-set-palette="a" aria-pressed="true">A · oliwka</button>
+<button type="button" data-set-palette="b" aria-pressed="false">B · butelkowa zieleń i mosiądz</button>
+<a href="../system.html">System projektowy</a>
+<a href="../index.html">Spis stron</a>
+</div></div>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html">Wojciech Brzeziński</a>
+<nav class="nav" aria-label="Główna nawigacja">
+<div class="menu"><ul><li><a href="o-mnie.html">O mnie</a></li><li><a href="teksty.html" aria-current="page">Teksty</a></li><li><a href="ksiazki.html">Książki</a></li><li><a href="nauka.html">Nauka</a></li><li><a href="wystapienia.html">Wystąpienia</a></li><li><a href="audio-i-wideo.html">Audio i wideo</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
+<span class="lang-switch"><span aria-current="true">PL</span> / <a href="../en/writing.html" lang="en" hreflang="en">EN</a></span>
+<button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+</nav>
+</div></header>
+<main id="tresc">
+<section class="page-head wrap"><h1>Teksty</h1><p class="lede">Analizy, reportaże i wywiady. Archiwum uzupełnia się automatycznie, kiedy w redakcji ukazuje się nowy tekst.</p></section>
+<section class="wrap section" id="archive" data-lang="pl" style="margin-top:40px">
+<div class="filters">
+<label class="field search">Szukaj w tytułach<input id="f-q" type="search" placeholder="np. dezinformacja, Księżyc, wybory" autocomplete="off"></label>
+<label class="field">Rok<select id="f-year"><option value="">wszystkie</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2019</option><option>2016</option></select></label>
+<label class="field">Redakcja<select id="f-outlet"><option value="">wszystkie</option><option>Logo</option><option>TVN24 Premium</option><option>Tygodnik Interii</option><option>Tygodnik Powszechny</option></select></label>
+<label class="field">Rodzaj<select id="f-kind"><option value="">wszystkie</option><option value="article">tekst</option><option value="podcast">podcast</option></select></label>
+<label class="field">Język<select id="f-lang"><option value="">wszystkie</option><option value="en">z angielskim tytułem</option></select></label>
+</div>
+<ul class="topics" aria-label="Tematy"><li><button type="button" data-topic="" aria-pressed="true">Wszystkie tematy</button></li><li><button type="button" data-topic="ai" aria-pressed="false">Sztuczna inteligencja</button></li><li><button type="button" data-topic="bigtech" aria-pressed="false">Big Tech</button></li><li><button type="button" data-topic="disinfo" aria-pressed="false">Dezinformacja</button></li><li><button type="button" data-topic="cyber" aria-pressed="false">Cyberbezpieczeństwo</button></li><li><button type="button" data-topic="space" aria-pressed="false">Kosmos</button></li><li><button type="button" data-topic="climate" aria-pressed="false">Klimat i przyroda</button></li><li><button type="button" data-topic="science" aria-pressed="false">Nauka</button></li><li><button type="button" data-topic="world" aria-pressed="false">Polityka i świat</button></li></ul>
+<div class="result-bar"><label class="check"><input id="f-co" type="checkbox"> z Agatą Kaźmierską</label><span class="count" role="status" style="align-self:center"></span></div>
+<div class="results"></div>
+<p style="margin:32px 0 0"><button class="btn load-more" type="button">Pokaż starsze</button></p>
+<p class="meta" style="margin-top:32px">Krótsze formy: <a class="link" href="https://zielona.interia.pl/autor/wojciech-brzezinski">Zielona Interia</a>, <a class="link" href="https://geekweek.interia.pl">GeekWeek (Interia)</a> — na stronach autora w tych redakcjach.</p>
+</section>
+<script>window.TOPICS={"ai": "Sztuczna inteligencja", "bigtech": "Big Tech", "disinfo": "Dezinformacja", "cyber": "Cyberbezpieczeństwo", "space": "Kosmos", "climate": "Klimat i przyroda", "science": "Nauka", "world": "Polityka i świat"};window.MONTHS=["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];</script>
+<script src="../teksty.js"></script>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="grid">
+<div><p class="serif" style="margin:0">Wojciech Brzeziński</p>
+<p class="muted" style="margin:10px 0 0">Zajmuję się nauką, technologią i tym, jak zmieniają nasze społeczeństwo.</p>
+<p style="margin:16px 0 0"><a class="mail" href="mailto:wojtek@wojtekbrzezinski.pl">wojtek@wojtekbrzezinski.pl</a></p></div>
+<div><h2>Na skróty</h2><ul>
+<li><a href="o-mnie.html#biogram">Dla redakcji</a></li>
+<li><a href="wystapienia.html#dla-organizatorow">Dla organizatorów</a></li>
+<li><a href="nauka.html#dydaktyka">Dla studentów</a></li>
+<li><a href="nauka.html#badania">Dla partnerów badawczych</a></li></ul></div>
+<div><h2>Strona</h2><ul><li><a href="o-mnie.html">O mnie</a></li><li><a href="teksty.html">Teksty</a></li><li><a href="ksiazki.html">Książki</a></li><li><a href="nauka.html">Nauka</a></li></ul></div>
+<div><h2>Gdzie indziej</h2><ul><li><a href="https://www.linkedin.com/in/wojtekbrzezinski/">LinkedIn</a></li><li><a href="https://wojtekb.substack.com">Substack</a></li><li><a href="https://orcid.org/0009-0007-5343-5955">ORCID</a></li><li><a href="#">RSS</a></li></ul></div>
+</div>
+<p class="bottom">© 2026 Wojciech Brzeziński · Prototyp — nie jest to wersja produkcyjna</p>
+</div></footer>
+<script src="../app.js" defer></script>
+</body>
+</html>
