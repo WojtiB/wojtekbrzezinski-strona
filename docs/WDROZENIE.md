@@ -96,9 +96,45 @@ Po wyborze, w strefie DNS nazwa.pl:
 
 Test: wysłać wiadomość z innego konta, sprawdzić nagłówki (SPF/DKIM `pass`). **Dopóki skrzynka nie działa, adres na stronie nie powinien trafić do produkcji.**
 
-## 8. Wyniki testów (21.12.2026, lokalnie)
+## 8. Wyniki testów (21.12.2026)
 
-- `tests/test_translate.py` — 24/24 (atrapa API: błąd 500, zły JSON, limit 429, częściowa odpowiedź z błędnymi typami i obcym id, zbyt duże zapytanie 413 z dzieleniem paczek, zmiana oryginału, niekompletne tłumaczenie, ręczne puste `lead_en`, ukryte poradniki Logo, materiały sponsorowane, brak tokenu).
-- `tests/test_site.py` — 27/27 (linki, canonical, hreflang, JSON-LD, mapa strony, RSS, determinizm, lastmod, podgląd pod ścieżką repozytorium, trwałość id/slugów przy zmianie tytułu, adresu źródła, kolizjach, aliasach; ochrona przed utratą danych; daty RRRR i RRRR-MM).
-- `tests/test_browser.py` — 24/24 na podglądzie pod `/wojtekbrzezinski-strona/`.
-- Rzeczywisty test API GitHub Models: workflow `test-tlumacza.yml` (wynik w `reports/` na gałęzi `wdrozenie`).
+Lokalnie, na gałęzi `wdrozenie`:
+- `tests/test_translate.py` — **25/25**: atrapa API z błędem 500, niepoprawnym JSON, odpowiedzią „OK” zamiast JSON, limitem 429, częściową odpowiedzią (błędne typy, obcy identyfikator), zbyt dużym zapytaniem 413 (dzielenie paczek), zmianą oryginału (`source_hash`), niekompletnym tłumaczeniem, ręcznym pustym `lead_en`, ukrytymi poradnikami Logo, materiałem sponsorowanym, brakiem tokenu. W każdym scenariuszu awarii poprzednie tłumaczenia zostają nienaruszone.
+- `tests/test_site.py` — **27/27**: linki i zasoby, PL w korzeniu / EN pod `/en/`, canonical, wzajemne hreflang, JSON-LD (Person, Book, WebPage, CreativeWork), mapa strony, RSS (unikalne i stałe guid), determinizm budowy, stabilny lastmod (przebudowa po miesiącu nie zmienia lastmod tekstów), podgląd pod `/wojtekbrzezinski-strona/` z noindex, trwałość id i slugów (zmiana tytułu, zmiana adresu źródła, kolizje, dawne slugi → przekierowania PL i EN), odmowa zapisu przy utracie danych, zatrzymanie budowy bez trwałego sluga, daty wydarzeń RRRR i RRRR-MM.
+- `tests/test_browser.py` — **24/24** na podglądzie (`/wojtekbrzezinski-strona/`) i **24/24** na wersji produkcyjnej (`/`): 15 stron × 5 szerokości bez poziomego przewijania, bez błędów JS, kroje z własnej domeny, archiwum z filtrem z adresu, przejście do tekstu, przełącznik języka, menu mobilne, 404.
+- `scripts/validate.py` — 541 pozycji, 528 widocznych, 0 błędów.
+
+**Rzeczywisty test API w GitHub Actions** (workflow `test-tlumacza.yml`, wynik w `reports/`): **GitHub Models nie działa dla tego konta** — endpoint `models.github.ai/inference/chat/completions` odpowiada `HTTP 200, text/plain, „OK”` zamiast odpowiedzi modelu. Tak samo odpowiada przy zapytaniu curl, oficjalnej akcji `actions/ai-inference@v2.1.1` i bibliotece `openai`, więc to nie błąd skryptu; ten sam objaw opisywały w grudniu 2026 inne repozytoria. Translator rozpoznaje ten przypadek, kończy po jednym zapytaniu, nie zmienia danych i zapisuje przyczynę w raporcie. Nowe teksty pokażą się wtedy w EN z polskim tytułem.
+
+Możliwości (bez płatnego rozliczania GitHub Models):
+1. poczekać, aż GitHub Models zacznie odpowiadać — skrypt zadziała bez zmian (test: Actions → „Test tłumacza” → Run workflow);
+2. darmowy klucz innego dostawcy zgodnego z OpenAI Chat Completions, np. Google Gemini (Google AI Studio): sekret repozytorium `TRANSLATE_API_KEY`, zmienne `TRANSLATE_ENDPOINT=https://generativelanguage.googleapis.com/v1beta/openai/chat/completions` i `TRANSLATE_MODEL` (np. `gemini-2.0-flash`) — bez zmian w kodzie; warunki darmowego planu do sprawdzenia przy zakładaniu klucza;
+3. tłumaczenie ręczne w paczkach (lista nieprzetłumaczonych w raporcie przebiegu).
+
+## 9. Nierozstrzygnięte fakty
+
+1. TVN24: „2021–obecnie” (CV 2023) vs „2021–2024” (CV 2026); na stronie 2021–2024.
+2. Academia PAN: start „maj 2025” (CV 2026); na stronie „od 2025”.
+3. Studia magisterskie (stosunki międzynarodowe): Collegium Civitas czy Uniwersytet Civitas na dyplomie; rok ukończenia (na stronie 2023–2025).
+4. Angielskie nazwy: AON („National Defense University” w CV vs „National Defence Academy” w biogramie EN); Civitas („Civitas University” vs „Collegium Civitas”).
+5. Zielona Gruszka: SDP (CV 2023) vs SDRP (CV 2026); na stronie SDRP.
+6. Grand Press 2023: potwierdzone w biogramie TP i CV, nieodczytane w archiwum Fundacji Grand Press.
+7. Wydawca „Stref cyberwojny”: Oficyna 4eM vs „Wydawnictwo 4eM”.
+8. **Okresy kursów:**
+   - `teaching.yml` podaje `civitas_since: 2023`, a wszystkie znane kursy Civitas są z lat 2025/26–2026/27 — czy przed 2025/26 były inne zajęcia na Civitas?
+   - „Digital Disinformation”: 2025/26 (semestr letni, wcześniejsza edycja) i 2026/27 (semestr zimowy) — zgodne z Twoimi informacjami, do potwierdzenia, że edycja letnia 2025/26 to pierwsza.
+   - Kurs UJ: nazwa w programie „Media a nauka”, w kalendarzu „Nauka a Media”, w Twoich materiałach „Nauka i media”; na stronie nazwa z programu.
+9. Cykl „WybierAI: algorytmy demokracji”: odcinki 2–6 rozpoznane po oznaczeniu redakcji („WybierAI odc. N”); tekst „Algorytmy demokracji 2023. Kto zdecyduje za niezdecydowanych” jest w cyklu, ale bez numeru odcinka w źródle — nie dopisuję numeru 1.
+
+## 10. Brakujące dane i materiały
+
+- Książki: data, ISBN i liczba stron „Co to będzie?” i „Stref cyberwojny”; recenzje, wywiady, spotkania autorskie, fragmenty.
+- Przekład KSJ Science Editing Handbook: status publikacji, rola, adres.
+- „Horyzont zdarzeń”: okres emisji. „Miłego antropocenu!”: linki do platform; zgoda TP na grafikę cyklu.
+- Gościnne wystąpienia: decyzja o nagraniach z YouTube (Sekielski Brothers Studio ×2, „Lepiej nie mówić” #113, Onet Rano, zapowiedzi Oficyny 4eM).
+- Wystąpienia: daty Wiosennej Szkoły; data i temat Cyber-Wawer; temat wystąpienia na konferencji Tygodnika Trzeciego Wieku; ewentualne nagrania.
+- Teksty: przegląd tłumaczeń maszynowych; wyjątki od reguły współautorstwa (np. Michał Kuźmiński); decyzja o klasyfikacji form; teksty spoza automatu (Poland Today, Warsaw Business Journal).
+- Zdjęcia: zgoda autorów na pobieranie i brzmienie zasad wykorzystania.
+- Poczta `wojtek@wojtekbrzezinski.pl` (punkt 7) — przed publikacją adresu.
+- Tłumaczenie nowych tekstów: wybór wariantu z punktu 8.
+- Dostęp do Google Search Console (inwentarz starych adresów).

@@ -1,5 +1,7 @@
 # Plan przeniesienia iteracji 3.1 do wersji produkcyjnej
 
+> **Aktualizacja 21.12.2026:** plan wykonany w gałęzi `wdrozenie` — stan, testy, DNS, poczta i procedura wycofania: `docs/WDROZENIE.md`. Poniżej pierwotny plan.
+
 Stan na 21.12.2026. Nic z tego planu nie zostało jeszcze wykonane na `main` ani na domenie. Każdy etap oznaczony **[akceptacja]** wymaga zgody Wojtka przed przejściem dalej.
 
 ## 0. Punkt wyjścia
