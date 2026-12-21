@@ -1,0 +1,23 @@
+- institution: { pl: Uniwersytet Civitas, en: Civitas University }
+  course: { pl: "Szkoła Dziennikarstwa — wykładowca", en: "School of Journalism — lecturer" }
+  level: { pl: "Digital Disinformation (po angielsku) · Professional Standards vs. Propaganda Agents · Warsztat audio storytellingu · Warsztat researchu", en: "Digital Disinformation · Professional Standards vs. Propaganda Agents · Audio Storytelling Workshop · Research Workshop" }
+  period: "2023–"
+- institution: { pl: Uniwersytet Jagielloński, en: Jagiellonian University }
+  course: { pl: "Media a nauka", en: "Science and the Media" }
+  level: { pl: dziennikarstwo, studia II stopnia (warsztat), en: "journalism, MA level (workshop)" }
+  period: "2026/27"
+  desc:
+    pl: Warsztaty o tym, jak pisać o nauce — z gośćmi-naukowcami, oparte m.in. na „KSJ Science Editing Handbook”.
+    en: Workshops on reporting science, with guest scientists, based in part on the KSJ Science Editing Handbook.
+- institution: { pl: "Jesienna Szkoła Dziennikarstwa o Nauce", en: "Autumn School of Science Journalism" }
+  course: { pl: "główny trener", en: "lead trainer" }
+  level: { pl: szkolenie wyjazdowe dla dziennikarzy, z Uniwersytetem Civitas, en: residential training for journalists, with Civitas University }
+  period: "22–25.11.2026"
+- institution: Frontiers
+  course: { pl: "członek rady doradczej", en: "Board of Advisors" }
+  level: { pl: "program rezydencji dla dziennikarzy naukowych finansowany przez ERC", en: "ERC-funded residency programme for science journalists" }
+  period: "2023–"
+- institution: FameLab
+  course: { pl: "jury półfinałów", en: "semi-final jury" }
+  level: { pl: "międzynarodowy konkurs komunikacji naukowej", en: "international science communication competition" }
+  period: "2016–2020"

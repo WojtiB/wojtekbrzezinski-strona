@@ -1,0 +1,33 @@
+- name: Academia PAN
+  role: { pl: "redaktor, od 2025", en: "editor, since 2025" }
+  url: https://academia.pan.pl
+  desc:
+    pl: Odnowiony portal popularnonaukowy Polskiej Akademii Nauk. Cykle wywiadów z naukowcami („Ludzie PAN”), rozmowy z laureatami Nagrody Nobla, materiały multimedialne.
+    en: The Polish Academy of Sciences' relaunched popular-science portal. Interview series with scientists ("Ludzie PAN"), conversations with Nobel laureates, multimedia features.
+- name: "Miłego antropocenu!"
+  role: { pl: "podcast, twórca i prowadzący (do 2025)", en: "podcast, creator and host (until 2025)" }
+  url: https://www.tygodnikpowszechny.pl/autor/wojciech-brzezinski-139
+  desc:
+    pl: Podcast „Tygodnika Powszechnego” — rozmowy z naukowcami o technologii, przyrodzie i przyszłości.
+    en: A Tygodnik Powszechny podcast — conversations with scientists about technology, nature and the future.
+- name: "Horyzont zdarzeń"
+  role: { pl: "twórca, szef i prowadzący, 2008–2021", en: "creator, showrunner and host, 2008–2021" }
+  desc:
+    pl: Pierwszy w Polsce tygodniowy telewizyjny magazyn naukowo-technologiczny (Polsat News). Ponad 340 odcinków, sześć lat kierowania zespołem.
+    en: Poland's first weekly TV science and technology magazine (Polsat News). More than 340 episodes, six years leading the team.
+- name: "KSJ Science Editing Handbook — przekład"
+  role: { pl: "tłumacz, 2026", en: "translator, 2026" }
+  desc:
+    pl: Pełny polski przekład podręcznika redagowania tekstów naukowych Knight Science Journalism Program (MIT), przygotowany za zgodą KSJ dla redakcji i studentów dziennikarstwa.
+    en: Polish translation of the Knight Science Journalism Program's (MIT) Science Editing Handbook, prepared with KSJ's permission.
+- name: Newsletter
+  role: { pl: Substack, en: Substack }
+  url: https://wojtekb.substack.com
+  desc:
+    pl: Komentarze i notatki o technologii, AI i polityce cyfrowej.
+    en: Notes and commentary on technology, AI and digital policy.
+- name: { pl: "Nagroda Bonus — kapituła", en: "Bonus Award — jury" }
+  role: { pl: "członek kapituły, kategoria Technologia (2025, 2026)", en: "jury member, Technology category (2025, 2026)" }
+  desc:
+    pl: Wybór osób, organizacji i firm, które w ostatnim roku zrobiły coś wyjątkowego w technologii.
+    en: Selecting people, organisations and companies that did something exceptional in technology over the past year.

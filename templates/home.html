@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% from "macros.html" import item %}
+{% block title %}{{ site.name }} — {{ site.role|tr(lang) }}{% endblock %}
+{% block main %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="role">{{ site.role|tr(lang) }}</p>
+      <h1>{{ site.name }}</h1>
+      <p class="tagline">{{ site.tagline|tr(lang) }}</p>
+      <ul class="facts">
+        <li><b>27</b> {{ 'lat w dziennikarstwie' if lang == 'pl' else 'years in journalism' }}</li>
+        <li><b>3</b> {{ 'książki' if lang == 'pl' else 'books' }}</li>
+        <li><b>Grand Press</b> 2023</li>
+        <li><b>MIT</b> Knight Fellow</li>
+      </ul>
+      <p class="cta">
+        <a class="btn" href="{{ url('writing') }}">{{ ui.all_texts }}</a>
+        <a class="btn ghost-light" href="{{ url('speaking') }}">{{ ui.invite }}</a>
+      </p>
+    </div>
+    <figure class="portrait">
+      {% if portrait_ok %}
+      <img src="{{ root }}assets/{{ site.portrait.split('/')[-1] }}" alt="{{ site.name }}" width="600" height="750">
+      {% else %}
+      <div class="portrait-ph" aria-hidden="true">
+        <span class="mono-w">WB</span>
+        <span class="ph-note">{{ 'miejsce na portret — static/portrait.jpg' if lang == 'pl' else 'portrait goes here — static/portrait.jpg' }}</span>
+      </div>
+      {% endif %}
+      <figcaption>
+        {% for a in latest[:1] %}
+        <span class="fc-label">{{ 'Najnowszy tekst' if lang == 'pl' else 'Latest piece' }}</span>
+        <a href="{{ a.url }}">{{ a.title_en if lang == 'en' and a.title_en else a.title }}</a>
+        {% endfor %}
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <div class="sec-head"><h2>{{ ui.latest }}</h2><a href="{{ url('writing') }}">{{ ui.all_texts }} →</a></div>
+      <ol class="list">{% for a in latest %}{{ item(a, lang, ui, topics, show_lead=False) }}{% endfor %}</ol>
+      <p class="auto-note">{{ ui.updated }}{% if status.updated %} · {{ status.updated[:10]|fdate(lang) }}{% endif %}</p>
+    </div>
+    <aside class="side">
+      <h2>{{ ui.featured }}</h2>
+      <ol class="list compact">{% for a in featured[:5] %}{{ item(a, lang, ui, topics, show_lead=False) }}{% endfor %}</ol>
+    </aside>
+  </div>
+</section>
+
+<section class="band paper-2">
+  <div class="wrap">
+    <div class="sec-head"><h2>{{ ui.books }}</h2><a href="{{ url('books') }}">{{ ui.books }} →</a></div>
+    <div class="shelf">
+      {% for b in books %}
+      <a class="book" href="{{ url('books') }}#b{{ loop.index }}">
+        <span class="cover c{{ loop.index }}"><span class="cv-t">{{ b.title.split('.')[0].split('?')[0] ~ ('?' if '?' in b.title else '') }}</span><span class="cv-a">Kaźmierska · Brzeziński</span></span>
+        <span class="bk-meta">{{ b.publisher }}{% if b.year %}, {{ b.year }}{% endif %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap three">
+    <div class="card-plain">
+      <h2>{{ ui.speaking }}</h2>
+      {% set feat = talks|selectattr('featured')|list %}
+      {% set ev = upcoming[0] if upcoming else (feat[0] if feat else past[0]) %}
+      {% if ev %}
+      <p class="meta"><span class="outlet">{{ ui.upcoming if upcoming else ui.past }}</span> <time>{{ ev.date|fdate(lang) }}</time></p>
+      <p class="big">{% if ev.url %}<a href="{{ ev.url }}">{{ ev.title|tr(lang) }}</a>{% else %}{{ ev.title|tr(lang) }}{% endif %}</p>
+      <p>{{ ev.event|tr(lang) }}{% if ev.place %}, {{ ev.place|tr(lang) }}{% endif %}</p>
+      {% endif %}
+      <a class="more" href="{{ url('speaking') }}">{{ ui.invite }} →</a>
+    </div>
+    <div class="card-plain">
+      <h2>{{ ui.academic }}</h2>
+      <ul class="plain">
+        {% for c in teaching[:2] %}<li><b>{{ c.course|tr(lang) }}</b> — {{ c.institution|tr(lang) }}</li>{% endfor %}
+      </ul>
+      <a class="more" href="{{ url('academic') }}">{{ ui.academic }} →</a>
+    </div>
+    <div class="card-plain">
+      <h2>{{ ui.projects }}</h2>
+      <ul class="plain">
+        {% for p in projects[:4] %}<li><b>{{ p.name|tr(lang) }}</b> — {{ p.role|tr(lang) }}</li>{% endfor %}
+      </ul>
+      <a class="more" href="{{ url('projects') }}">{{ ui.projects }} →</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="page-head"><div class="wrap"><h1>{{ ui.about }}</h1><p class="intro">{{ site.tagline|tr(lang) }}</p></div></section>
+<section class="band"><div class="wrap two">
+  <div class="prose">{% for para in (site.bio_long|tr(lang)).strip().split('\n\n') %}<p>{{ para }}</p>{% endfor %}</div>
+  <aside class="side">
+    <h2 id="kontakt">{{ ui.contact }}</h2>
+    <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    {% if site.phone %}<p>{{ site.phone }}</p>{% endif %}
+    <ul class="plain">{% for l in site.links %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}</ul>
+  </aside>
+</div></section>
+<section class="band paper-2"><div class="wrap">
+  <h2>{{ 'Przebieg pracy' if lang == 'pl' else 'Career' }}</h2>
+  <ul class="talks">{% for e in experience %}
+    <li class="talk"><time>{{ e.period }}</time><div>
+      <h3>{{ e.org }}</h3><p class="sub">{{ e.role|tr(lang) }}</p>
+      {% if e.desc %}<p>{{ e.desc|tr(lang) }}</p>{% endif %}
+    </div></li>{% endfor %}
+  </ul>
+  {% if research.languages %}<h2>{{ 'Języki' if lang == 'pl' else 'Languages' }}</h2><p>{{ research.languages|tr(lang) }}</p>{% endif %}
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="sec-head"><h2>{{ ui.bio_for_press }}</h2><button type="button" class="btn small" data-copy="#bio-short" data-done="{{ ui.copied }}">{{ ui.copy_btn }}</button></div>
+  <p class="press" id="bio-short">{{ site.bio_short|tr(lang) }}</p>
+</div></section>
+{% endblock %}

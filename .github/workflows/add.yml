@@ -1,0 +1,27 @@
+# Dopisanie pojedynczego tekstu z poziomu GitHuba: Actions → „Dodaj tekst” → Run workflow → wklej link.
+name: Dodaj tekst
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: "Link do tekstu", required: true }
+      outlet: { description: "Redakcja (puste = z metadanych strony)", required: false, default: "" }
+      secondary: { description: "Poza głównym feedem (np. krótkie formy)", type: boolean, default: false }
+permissions: { contents: write }
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Dopisz do kolejki i pobierz metadane
+        env: { URL: "${{ inputs.url }}", OUTLET: "${{ inputs.outlet }}" }
+        run: |
+          python scripts/update.py --add "$URL" --outlet "$OUTLET" ${{ inputs.secondary && '--secondary' || '' }}
+      - name: Zapis (commit uruchomi publikację strony)
+        run: |
+          git config user.name "portfolio-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add content/to_import.txt data/
+          git diff --cached --quiet || git commit -m "Nowy tekst: ${{ inputs.url }}" && git push

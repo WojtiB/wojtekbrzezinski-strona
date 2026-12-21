@@ -1,0 +1,38 @@
+# Redakcje i współprace — sekcja na dole strony „Teksty” i w „O mnie”.
+# listing: main = teksty są w głównym feedzie; secondary = tylko wzmianka i link do strony autora.
+- name: Tygodnik Powszechny
+  url: https://www.tygodnikpowszechny.pl/autor/wojciech-brzezinski-139
+  listing: main
+  desc: { pl: "Stała współpraca — analizy, reportaże i wywiady.", en: "Regular contributor — analysis, features and interviews." }
+- name: TVN24 Premium
+  url: https://tvn24.pl/autorzy/wojciech-brzezinski-ap5492869
+  period: "2021–2024"
+  listing: main
+  desc: { pl: "Teksty o kosmosie, energetyce i Big Techu.", en: "Long reads on space, energy and Big Tech." }
+- name: Tygodnik Interii
+  url: https://tygodnik.interia.pl/autor/wojciech-brzezinski
+  period: "2020–"
+  listing: main
+  desc: { pl: "Teksty o nauce, kosmosie i sztucznej inteligencji.", en: "Features on science, space and AI." }
+- name: Zielona Interia
+  url: https://zielona.interia.pl/autor/wojciech-brzezinski   # TODO: sprawdź adres strony autora
+  listing: secondary
+  desc: { pl: "Stała współpraca — bieżące informacje o klimacie, energetyce i przyrodzie.", en: "Ongoing collaboration — news on climate, energy and nature." }
+- name: GeekWeek (Interia)
+  url: https://geekweek.interia.pl   # TODO: adres strony autora
+  period: "2020–"
+  listing: secondary
+  desc: { pl: "Teksty o nauce i technologii.", en: "Science and technology pieces." }
+- name: Logo
+  period: "2012–2020"
+  listing: main
+  url: https://web.archive.org/web/2019/https://www.logo24.pl/   # magazyn zamknięty — link do archiwum
+  desc: { pl: "Reportaże o przygodzie, nauce i technologii — m.in. komercyjne loty kosmiczne i darknet. Magazyn już nie istnieje; linki prowadzą do Internet Archive.", en: "Features on adventure, science and technology, including commercial spaceflight and the darknet. The magazine has closed; links go to the Internet Archive." }
+- name: Academia PAN
+  url: https://academia.pan.pl
+  listing: main
+  desc: { pl: "Wywiady z naukowcami i materiały multimedialne.", en: "Interviews with scientists and multimedia features." }
+- name: Substack
+  url: https://wojtekb.substack.com
+  listing: main
+  desc: { pl: "Newsletter.", en: "Newsletter." }

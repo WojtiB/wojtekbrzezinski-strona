@@ -1,0 +1,28 @@
+- title: "Krzemowa Kompania. Jak skolonizował nas Big Tech"
+  authors: Agata Kaźmierska, Wojciech Brzeziński
+  publisher: Wydawnictwo Port
+  year: 2026
+  cover: ""     # np. assets/krzemowa-kompania.jpg
+  url: ""       # link do wydawcy / księgarni
+  desc:
+    pl: O władzy wielkich firm technologicznych — od analogii z Kompanią Wschodnioindyjską po centra danych, sztuczną inteligencję i państwa, które oddają swoje funkcje platformom („suwerenność na abonament”).
+    en: On the power of Big Tech — from parallels with the East India Company to data centres, AI and states that hand their functions over to platforms ("sovereignty by subscription").
+- title: "Co to będzie? Krótki przewodnik po końcach świata"
+  authors: Agata Kaźmierska, Wojciech Brzeziński
+  publisher: Wydawnictwo Port
+  year: 2025
+  url: https://wydawnictwoport.pl/ksiazki/co-to-bedzie/
+  note:
+    pl: Nominacja do nagrody Mądra Książka Roku
+    en: Nominated for the Mądra Książka Roku (Wise Book of the Year) award
+  desc:
+    pl: Jak mógłby skończyć się świat i jak niewiele brakowało, by już się skończył — od zagrożeń z kosmosu i zmiany klimatu po pandemie, bunt robotów i wyłączenie internetu. Z przymrużeniem oka o tym, jak się przygotować.
+    en: How the world might end, and how close it has already come — from threats from space and climate change to pandemics, a robot uprising and an internet shutdown. With tongue-in-cheek advice on how to prepare.
+- title: "Strefy cyberwojny"
+  authors: Agata Kaźmierska, Wojciech Brzeziński
+  publisher: Wydawnictwo 4eM
+  year: 2018
+  url: https://www.4em.pl/cyberwojny/
+  desc:
+    pl: Jak działają manipulacja w sieci i zagrożenia napędzane przez algorytmy — i jak się przed nimi chronić.
+    en: How online manipulation and algorithm-driven threats work — and how to protect yourself.

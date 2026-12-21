@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.name }}</title>
+<meta name="claude:search" content="Language chooser for a journalist's personal website, Polish or English.">
+<link rel="alternate" hreflang="pl" href="{{ site.domain }}/pl/"><link rel="alternate" hreflang="en" href="{{ site.domain }}/en/">
+<link rel="alternate" hreflang="x-default" href="{{ site.domain }}/">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  // Przekierowanie wg języka przeglądarki (tylko na produkcji)
+  {% if not preview %}try{var l=(navigator.languages||[navigator.language||'pl'])[0].toLowerCase();location.replace(l.startsWith('pl')?'pl/':'en/');}catch(e){}{% endif %}
+</script>
+</head>
+<body class="chooser">
+  <main class="wrap choose">
+    <h1>{{ site.name }}</h1>
+    <p><a class="btn" href="pl/{{ 'index.html' if preview }}" lang="pl">Polski</a> <a class="btn ghost-light" href="en/{{ 'index.html' if preview }}" lang="en">English</a></p>
+  </main>
+</body>
+</html>

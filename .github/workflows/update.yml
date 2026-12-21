@@ -1,0 +1,56 @@
+# Codziennie rano: pobiera nowe teksty (TP, RSS, ORCID), zapisuje dane w repozytorium,
+# buduje stronę i publikuje ją na GitHub Pages. Można też uruchomić ręcznie (Actions → Run workflow).
+name: Aktualizacja i publikacja
+on:
+  schedule:
+    - cron: "17 5 * * *"     # 6:17 / 7:17 czasu polskiego
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Pełne przejście po archiwum TP (--full)"
+        type: boolean
+        default: false
+  workflow_run:
+    workflows: ["Dodaj tekst"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["content/**", "templates/**", "static/**", "scripts/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency: { group: site, cancel-in-progress: false }
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Przeglądarka dla stron autorskich renderowanych JS (TVN24, Interia)
+        if: github.event_name != 'push'
+        run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Import tekstów
+        if: github.event_name != 'push'
+        run: python scripts/update.py ${{ inputs.full && '--full' || '' }}
+      - name: Zapis danych
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "portfolio-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Aktualizacja dorobku $(date -u +%F)" && git push
+      - run: python scripts/build.py
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/deploy-pages@v4

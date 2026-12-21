@@ -1,0 +1,8 @@
+# Teksty spoza automatycznych źródeł (inne redakcje, publikacje anglojęzyczne).
+# Pola: url, title, outlet, date (RRRR-MM-DD), lead, lang (pl/en), people, featured
+# - url: https://...
+#   title: "..."
+#   outlet: Poland Today
+#   date: 2019-05-01
+#   lang: en
+[]

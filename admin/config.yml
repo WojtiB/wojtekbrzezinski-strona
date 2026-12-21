@@ -1,0 +1,44 @@
+# Decap CMS — edycja treści przez przeglądarkę (/admin). Wymaga Netlify Identity + Git Gateway
+# albo backendu github (wtedy zmień sekcję backend).
+backend: { name: git-gateway, branch: main }
+locale: pl
+media_folder: static
+public_folder: /assets
+
+_bi: &bi
+  - { label: "PL", name: pl, widget: text, required: false }
+  - { label: "EN", name: en, widget: text, required: false }
+
+collections:
+  - name: content
+    label: Treści strony
+    files:
+      - name: talks
+        label: Wystąpienia
+        file: content/talks.yml
+        fields:
+          - label: Wystąpienia
+            name: items
+            widget: list
+            fields:
+              - { label: Data (RRRR-MM-DD), name: date, widget: string }
+              - { label: Rodzaj, name: type, widget: select, options: [talk, panel, workshop, hearing, media, jury] }
+              - { label: Tytuł, name: title, widget: object, fields: *bi }
+              - { label: Wydarzenie, name: event, widget: object, fields: *bi }
+              - { label: Miejsce, name: place, widget: object, fields: *bi, required: false }
+              - { label: Link, name: url, widget: string, required: false }
+      - name: publications_manual
+        label: Teksty spoza automatu
+        file: content/publications_manual.yml
+        fields:
+          - label: Teksty
+            name: items
+            widget: list
+            fields:
+              - { label: URL, name: url, widget: string }
+              - { label: Tytuł, name: title, widget: string }
+              - { label: Redakcja, name: outlet, widget: string }
+              - { label: Data, name: date, widget: datetime, format: "YYYY-MM-DD", time_format: false }
+              - { label: Lead, name: lead, widget: text, required: false }
+              - { label: Język, name: lang, widget: select, options: [pl, en] }
+              - { label: Wyróżniony, name: featured, widget: boolean, required: false }

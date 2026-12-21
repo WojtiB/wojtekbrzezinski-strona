@@ -1,0 +1,39 @@
+# Przebieg pracy — oś czasu na stronie „O mnie”
+- period: "2011–"
+  org: Tygodnik Powszechny
+  role: { pl: "stały współpracownik", en: "contributing writer" }
+  desc: { pl: "Ponad 400 tekstów o nauce i technologii. Twórca i prowadzący podcastu „Miłego antropocenu!” (do 2025).", en: "More than 400 science and technology features. Creator and host of the podcast Miłego Antropocenu! (Have a Nice Anthropocene!) until 2025." }
+- period: "2025–"
+  org: Academia PAN
+  role: { pl: "redaktor (umowa)", en: "editor (contract)" }
+  desc: { pl: "Redakcja odnowionego portalu popularnonaukowego Polskiej Akademii Nauk.", en: "Editor of the Polish Academy of Sciences' relaunched popular-science news portal." }
+- period: "2020–"
+  org: Interia
+  role: { pl: "współpracownik", en: "contributor" }
+  desc: { pl: "Teksty dla Tygodnika Interii, GeekWeeka i Zielonej Interii.", en: "Features for Tygodnik Interia, GeekWeek and Zielona Interia." }
+- period: "2021–2024"
+  org: TVN24.pl
+  role: { pl: "współpracownik", en: "contributor" }
+  desc: { pl: "Big Tech, środowisko i kosmos.", en: "Big Tech, the environment and space." }
+- period: "2008–2021"
+  org: Polsat News
+  role: { pl: "reporter; twórca, szef i prowadzący „Horyzontu zdarzeń”", en: "reporter; creator, showrunner and host of Horyzont Zdarzeń" }
+  desc: { pl: "Pierwszy w Polsce tygodniowy telewizyjny magazyn naukowo-technologiczny: ponad 340 odcinków, sześć lat kierowania zespołem. Główny komentator stacji przy ważnych wydarzeniach naukowych. Relacje z Europy, USA i Chin, m.in. z CERN i DESY.", en: "Poland's first weekly TV science and technology magazine: more than 340 episodes, six years leading the team. The station's principal on-air commentator on major scientific developments. Reported from Europe, the US and China, including CERN and DESY." }
+- period: "2012–2020"
+  org: Logo
+  role: { pl: "współpracownik", en: "contributor" }
+  desc: { pl: "Reportaże o przygodzie, nauce i technologii — m.in. o komercyjnych lotach kosmicznych i darknecie.", en: "Features on adventure, science and technology, including commercial spaceflight and the darknet." }
+- period: "2007–2008"
+  org: Polska The Times
+  role: { pl: "dziennikarz działu zagranicznego i naukowego", en: "journalist, world and science desk" }
+- period: "2007"
+  org: TVP1
+  role: { pl: "reporter „Wiadomości”", en: "reporter, Wiadomości" }
+- period: "2005–2007"
+  org: TVP Kraków
+  role: { pl: "reporter „Kroniki”", en: "reporter, Kronika" }
+  desc: { pl: "Nagroda Prix CIRCOM Regional w pierwszym roku pracy.", en: "Won the Prix CIRCOM Regional within his first year." }
+- period: "2000–2004"
+  org: TVN
+  role: { pl: "researcher, reporter, asystent reżysera („Superwizjer”, „Wielkie ucieczki”)", en: "researcher, reporter, assistant director (Superwizjer, Wielkie Ucieczki)" }
+  desc: { pl: "Praca z zespołem śledczym „Superwizjera”; główny researcher serii dokumentalnej o ucieczkach z PRL.", en: "Worked with Superwizjer's investigative team; head researcher for a documentary series on escapes from communist Poland." }

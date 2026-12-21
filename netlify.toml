@@ -1,0 +1,7 @@
+# Alternatywa dla GitHub Pages: Netlify buduje stronę po każdym commicie
+# (także po commicie robota z nowymi tekstami). Wtedy w workflow wyłącz kroki upload/deploy Pages.
+[build]
+  command = "pip install -r requirements.txt && python scripts/build.py && cp -r admin dist/admin"
+  publish = "dist"
+[build.environment]
+  PYTHON_VERSION = "3.12"

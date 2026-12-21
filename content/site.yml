@@ -1,0 +1,60 @@
+# Dane podstawowe. Każde pole tekstowe ma wersję pl i en.
+name: Wojciech Brzeziński
+short_name: Wojtek Brzeziński
+domain: https://wojtekbrzezinski.pl
+email: wojtek@wojtekbrzezinski.pl
+phone: ""                                  # np. "+48 601 875 546" — puste = nie pokazuj
+portrait: assets/portrait.jpg              # wgraj zdjęcie pod tę ścieżkę (static/portrait.jpg)
+
+role:
+  pl: Dziennikarz naukowy i technologiczny
+  en: Science and technology journalist
+
+tagline:
+  pl: Piszę o sztucznej inteligencji, Big Techu, dezinformacji i cyberbezpieczeństwie — i o tym, co nauka mówi o świecie, w którym żyjemy.
+  en: I write about artificial intelligence, Big Tech, disinformation and cybersecurity — and about what science tells us about the world we live in.
+
+bio_short:
+  pl: Dziennikarz naukowy i technologiczny, od 27 lat w zawodzie. Stały współpracownik „Tygodnika Powszechnego”, stypendysta Knight Science Journalism w MIT (2022–23), laureat Grand Press 2023 w kategorii Digital i Technologia. Wykłada na Uniwersytecie Civitas i Uniwersytecie Jagiellońskim.
+  en: Science and technology journalist with 27 years in the profession. Regular contributor to Tygodnik Powszechny, Knight Science Journalism Fellow at MIT (2022–23), winner of the 2023 Grand Press award in the Digital & Technology category. Lectures at Civitas University and Jagiellonian University.
+
+bio_long:
+  pl: |
+    Od 27 lat pracuję jako dziennikarz — w telewizji, prasie i mediach internetowych, od kilkunastu lat zajmując się głównie nauką, technologią i ich wpływem na społeczeństwo. Stworzyłem „Horyzont zdarzeń”, pierwszy w Polsce telewizyjny magazyn naukowo-technologiczny (Polsat News).
+
+    Przez 13 lat pracowałem w Polsat News, wcześniej w TVN („Superwizjer”), TVP i „Polsce The Times”. Relacjonowałem naukę z Europy, USA i Chin, m.in. z CERN i DESY.
+
+    Od 2011 roku współpracuję z „Tygodnikiem Powszechnym” — to ponad 400 tekstów. Piszę o sztucznej inteligencji, Big Techu, dezinformacji, cyberbezpieczeństwie, kosmosie i klimacie — często razem z Agatą Kaźmierską, z którą napisałem trzy książki. Jestem redaktorem portalu Academia Polskiej Akademii Nauk, piszę też dla Interii.
+
+    W roku akademickim 2022/23 byłem stypendystą Knight Science Journalism Program w MIT. W 2023 roku otrzymałem nagrodę Grand Press w kategorii Digital i Technologia za cykl „WybierAI: algorytm demokracji” w „Tygodniku Powszechnym”.
+
+    Uczę: od 2023 roku na Uniwersytecie Civitas, m.in. anglojęzyczny kurs Digital Disinformation, na Uniwersytecie Jagiellońskim — zajęcia o relacjach nauki i mediów. Ukończyłem dziennikarstwo na UJ oraz cyberbezpieczeństwo (licencjat) i stosunki międzynarodowe (magisterium) w Collegium Civitas.
+  en: |
+    I have worked as a journalist for 27 years — in television, print and online media — and for well over a decade have focused on science, technology and their impact on society. I created "Horyzont zdarzeń" (Event Horizon), Poland's first television science and technology magazine, on Polsat News.
+
+    I spent 13 years at Polsat News, and before that worked at TVN (Superwizjer), public broadcaster TVP and Polska The Times. I have reported on science from Europe, the US and China, including CERN and DESY.
+
+    Since 2011 I have contributed more than 400 features to Tygodnik Powszechny, Poland's oldest weekly news magazine, writing about artificial intelligence, Big Tech, disinformation, cybersecurity, space and climate — often together with Agata Kaźmierska, with whom I have co-written three books. I edit Academia, the Polish Academy of Sciences' popular-science portal, and write for Interia.
+
+    In 2022/23 I was a Knight Science Journalism Fellow at MIT. In 2023 I received the Grand Press award (Digital & Technology) for "WybierAI: algorytm demokracji", a Tygodnik Powszechny series on algorithms in Poland's 2023 election campaign.
+
+    Since 2023 I have taught at Civitas University's School of Journalism, including the English-language course Digital Disinformation, and I teach a course on science and the media at Jagiellonian University. I hold an MA in journalism (Jagiellonian University), a BSc in cybersecurity and an MSc in international relations (Collegium Civitas).
+
+# Tematy wystąpień — dla organizatorów konferencji i redakcji
+speaker_topics:
+  - pl: Sztuczna inteligencja a demokracja — wybory, kampanie, algorytmy
+    en: AI and democracy — elections, campaigns, algorithms
+  - pl: Big Tech jako nowe kompanie handlowe — władza platform i cyfrowa suwerenność
+    en: Big Tech as the new trading companies — platform power and digital sovereignty
+  - pl: Dezinformacja i odporność informacyjna społeczeństwa
+    en: Disinformation and societal information resilience
+  - pl: Cyberbezpieczeństwo bez żargonu
+    en: Cybersecurity without the jargon
+  - pl: Jak mówić o nauce w mediach — warsztaty dla naukowców i dziennikarzy
+    en: Communicating science in the media — workshops for scientists and journalists
+
+links:
+  - { label: LinkedIn, url: "https://www.linkedin.com/in/wojtekbrzezinski/" }
+  - { label: Substack, url: "https://wojtekb.substack.com" }
+  - { label: ORCID, url: "https://orcid.org/0009-0007-5343-5955" }
+  - { label: "Tygodnik Powszechny", url: "https://www.tygodnikpowszechny.pl/autor/wojciech-brzezinski-139" }

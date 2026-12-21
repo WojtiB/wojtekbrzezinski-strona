@@ -1,0 +1,45 @@
+# Ręczne poprawki do automatycznie pobranych tekstów. Klucz = adres URL tekstu.
+# featured: true  -> trafia do „Wybranych tekstów” na stronie głównej
+# hidden: true    -> nie jest pokazywany
+# title_en / lead_en -> angielski opis w wersji EN
+# topics: [...]   -> nadpisuje automatyczne tematy (ai, bigtech, disinfo, cyber, space, climate, science, world)
+# kinds_hidden na dole: rodzaje tekstów ukryte domyślnie
+
+https://www.tygodnikpowszechny.pl/cyfrowa-kolonizacja-jak-big-techy-staly-sie-nowymi-imperiami:
+  featured: true
+  title_en: "Digital colonisation: how Big Tech became the new empires"
+https://www.tygodnikpowszechny.pl/algorytmy-demokracji-2023-jak-rzad-wegier-kierowal-do-polakow-antyimigranckie-reklamy-podczas:
+  featured: true
+  title_en: "Algorithms of democracy 2023: how the Hungarian government targeted Poles with anti-immigrant ads during the election campaign"
+https://www.tygodnikpowszechny.pl/algorytmy-demokracji-2023-deepfake-ktory-moze-wplynac-na-wynik-wyborow-juz-sie-stalo-184959:
+  featured: true
+  title_en: "Algorithms of democracy 2023: a deepfake that could sway an election? It has already happened"
+https://www.tygodnikpowszechny.pl/samotnosc-dzieci-w-sieci-jak-radykalizuje-sie-polska-mlodziez-i-kto-ja-wykorzystuje:
+  featured: true
+  title_en: "Lonely children online: how Polish teenagers are radicalised, and who exploits them"
+https://www.tygodnikpowszechny.pl/autonomiczne-drony-i-ai-na-wojnie-kto-odpowiada-gdy-maszyna-zabija:
+  featured: true
+  title_en: "Autonomous drones and AI at war: who is responsible when a machine kills?"
+https://www.tygodnikpowszechny.pl/twoje-dane-sa-zaszyfrowane-jak-dlugo-pozostana-tajemnica:
+  featured: true
+  title_en: "Your data is encrypted. How long will it stay secret?"
+
+# Logo — poradniki o pracy i karierze: ukryte
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/1,125390,22622193,coaching-jak-odroznic-specjalistow-od-hochsztaplerow.html:
+  hidden: true
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/1,125389,22492884,dziwne-zwyczaje-z-polskich-korporacji.html:
+  hidden: true
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/1,125389,22584839,jak-skutecznie-poprosic-o-podwyzke-to-nie-pracodawca-ma-wyjsc.html:
+  hidden: true
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/56,139563,20595917,Oto_nowe_triki_rekruterow_Jak_sobie_z_nimi_radzic.html:
+  hidden: true
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/1,125389,19386166,korpowspinacz.html:
+  hidden: true
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/56,125389,17170474,5_krokow_do_podwyzki__PORADNIK_.html:
+  hidden: true
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/1,125389,18257113,Jak_zachowywac_sie_po_awansie__Z_kumpla_na_szefa.html:
+  hidden: true
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/56,111693,17522926,Mobbing_w_pracy__jak_nie_dac_soba_pomiatac.html:
+  hidden: true
+
+kinds_hidden: [sponsored]

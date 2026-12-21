@@ -1,0 +1,43 @@
+# Źródła automatycznego importu (scripts/update.py)
+tygodnik_powszechny:
+  enabled: true
+  author_url: https://www.tygodnikpowszechny.pl/autor/wojciech-brzezinski-139
+  max_pages: 30          # ile stron listy autorskiej przejść przy --full
+  refresh_per_run: 150   # ile artykułów maksymalnie uzupełnić metadanymi w jednym przebiegu
+
+feeds:
+  - id: substack
+    enabled: true
+    outlet: Substack
+    url: https://wojtekb.substack.com/feed
+    kind: newsletter
+    lang: pl
+  # Przykład: kanał autora w WordPressie (np. Academia PAN). Uzupełnij adres i włącz.
+  - id: academia
+    enabled: false
+    outlet: Academia PAN
+    url: https://academia.pan.pl/author/TWOJ-SLUG/feed/
+    lang: pl
+    author_contains: ["brzeziński"]
+
+orcid: 0009-0007-5343-5955
+
+# Strony autorskie innych redakcji. TVN24 i Interia budują listę w JavaScripcie,
+# dlatego render: js (w GitHub Actions instalowany jest Playwright z Chromium).
+# link_pattern — wyrażenie regularne: które linki ze strony to Twoje teksty.
+# listing: main = główny feed; secondary = tylko w sekcji „Współprace” (bez listy tekstów)
+author_pages:
+  - id: tvn24
+    enabled: true
+    outlet: TVN24 Premium
+    url: https://tvn24.pl/autorzy/wojciech-brzezinski-ap5492869
+    render: js
+    link_pattern: "tvn24\\.pl/premium/"
+    listing: main
+  - id: tygodnik-interia
+    enabled: true
+    outlet: Tygodnik Interii
+    url: https://tygodnik.interia.pl/autor/wojciech-brzezinski
+    render: js
+    link_pattern: "tygodnik\\.interia\\.pl/tygodnik/news-"
+    listing: main

@@ -1,0 +1,27 @@
+# Kolejka pojedynczych tekstów do dopisania. Jeden w wierszu:
+#   adres | Redakcja | main albo secondary
+# Skrypt sam pobierze tytuł, lead, datę i zdjęcie. Wiersze już zaimportowane są pomijane.
+# Możesz też dopisać tekst z GitHuba: Actions → „Dodaj tekst” → wklej link.
+
+https://tvn24.pl/premium/awaria-facebooka-hegemon-wywrocil-sie-na-skorce-od-banana-5446372 | TVN24 Premium | main
+https://tvn24.pl/premium/teleskop-kosmiczny-jamesa-webba-zlote-origami-moze-odnalezc-zycie-we-wszechswiecie-st5534903 | TVN24 Premium | main
+https://tvn24.pl/premium/maly-atom-czym-jest-technologia-smr-globalna-energetyka-musi-sie-zmienic-i-to-szybko-czy-pomoga-w-tym-male-reaktory-jadrowe-st5608354 | TVN24 Premium | main
+https://tvn24.pl/premium/nasa-wyslala-w-kosmos-sonde-dart-ktora-staranowala-asteroide-misja-dart-na-czym-polega-st5492597 | TVN24 Premium | main
+https://tygodnik.interia.pl/tygodnik/news-ufo-i-najwieksze-obawy-amerykanow,nId,5290428 | Tygodnik Interii | main
+https://tygodnik.interia.pl/tygodnik/news-utopia-czy-dystopia-o-przyszlosci-rolnictwa,nId,5445969 | Tygodnik Interii | main
+https://tygodnik.interia.pl/tygodnik/news-skad-bierze-sie-geniusz,nId,5555211 | Tygodnik Interii | main
+https://tygodnik.interia.pl/tygodnik/news-webb-to-tylko-poczatek-ludzkosc-otwiera-oczy-na-wszechswiat,nId,5797911 | Tygodnik Interii | main
+https://tygodnik.interia.pl/tygodnik/news-24-maja-dostalismy-wiadomosc-z-kosmosu-nie-ma-watpliwosc-zro,nId,6845491 | Tygodnik Interii | main
+https://tygodnik.interia.pl/tygodnik/news-zolwia-myli-z-karabinem-wojna-jeszcze-bardziej-nieludzka,nId,6869194 | Tygodnik Interii | main
+https://tygodnik.interia.pl/tygodnik/news-branza-miala-zdominowac-swiat-zgarniaja-miliardy-ale-jest-kl,nId,7054781 | Tygodnik Interii | main
+https://tygodnik.interia.pl/tygodnik/news-smierc-w-kosmosie-astronauci-nie-mieli-kombinezonow-granatow,nId,7111055 | Tygodnik Interii | main
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/7,154809,25123623,kosmiczna-wycieczka-kiedy-bedziemy-regularnie-latac-w-kosmos.html | Logo | main
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/1,125390,22622193,coaching-jak-odroznic-specjalistow-od-hochsztaplerow.html | Logo | main
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/1,125389,22492884,dziwne-zwyczaje-z-polskich-korporacji.html | Logo | main
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/1,125389,22584839,jak-skutecznie-poprosic-o-podwyzke-to-nie-pracodawca-ma-wyjsc.html | Logo | main
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/56,139563,20595917,Oto_nowe_triki_rekruterow_Jak_sobie_z_nimi_radzic.html | Logo | main
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/1,139563,19476850,jak-nie-umrzec-na-silowni.html | Logo | main
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/1,125389,19386166,korpowspinacz.html | Logo | main
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/56,125389,17170474,5_krokow_do_podwyzki__PORADNIK_.html | Logo | main
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/1,125389,18257113,Jak_zachowywac_sie_po_awansie__Z_kumpla_na_szefa.html | Logo | main
+https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/56,111693,17522926,Mobbing_w_pracy__jak_nie_dac_soba_pomiatac.html | Logo | main
