@@ -1,56 +1,85 @@
-# Codziennie rano: pobiera nowe teksty (TP, RSS, ORCID), zapisuje dane w repozytorium,
-# buduje stronę i publikuje ją na GitHub Pages. Można też uruchomić ręcznie (Actions → Run workflow).
+# Codzienna aktualizacja i publikacja strony.
+# Kolejność: import → tłumaczenie nowych tekstów (GitHub Models, darmowy limit) → identyfikatory → walidacja →
+# budowa → testy → zapis danych w repozytorium → publikacja artefaktu zbudowanego z tej samej wersji danych.
+# Awaria źródła lub tłumaczenia nie zatrzymuje publikacji (raport w podsumowaniu przebiegu);
+# błąd walidacji lub testów zatrzymuje publikację — zostaje poprzednia wersja strony.
+#
+# Adres i tryb: zmienne repozytorium (Settings → Secrets and variables → Actions → Variables):
+#   SITE_ORIGIN (domyślnie https://wojtib.github.io), BASE_PATH (domyślnie /wojtekbrzezinski-strona/), PREVIEW (domyślnie 1).
+#   Produkcja po przełączeniu domeny: SITE_ORIGIN=https://wojtekbrzezinski.pl, BASE_PATH=/, PREVIEW=0.
+# Wycofanie: Actions → „Aktualizacja i publikacja” → Run workflow → rollback_ref = SHA wcześniejszego commitu.
 name: Aktualizacja i publikacja
 on:
   schedule:
-    - cron: "17 5 * * *"     # 6:17 / 7:17 czasu polskiego
+    - cron: "17 5 * * *"
   workflow_dispatch:
     inputs:
-      full:
-        description: "Pełne przejście po archiwum TP (--full)"
-        type: boolean
-        default: false
+      full: { description: "Pełne przejście po archiwum TP", type: boolean, default: false }
+      rollback_ref: { description: "Odtwórz stronę z tego commitu (puste = zwykła aktualizacja)", required: false, default: "" }
   workflow_run:
     workflows: ["Dodaj tekst"]
     types: [completed]
   push:
     branches: [main]
-    paths: ["content/**", "templates/**", "static/**", "scripts/**"]
-
+    paths: ["content/**", "static/**", "scripts/**", "tests/**"]
 permissions:
   contents: write
   pages: write
   id-token: write
-
-concurrency: { group: site, cancel-in-progress: false }
-
+  models: read
+concurrency: { group: strona, cancel-in-progress: false }
+env:
+  SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://wojtib.github.io' }}
+  BASE_PATH: ${{ vars.BASE_PATH || '/wojtekbrzezinski-strona/' }}
+  PREVIEW: ${{ vars.PREVIEW || '1' }}
+  ROLLBACK: ${{ inputs.rollback_ref || '' }}
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.rollback_ref || github.ref }}", fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
-      - run: pip install -r requirements.txt
-      - name: Przeglądarka dla stron autorskich renderowanych JS (TVN24, Interia)
-        if: github.event_name != 'push'
-        run: pip install playwright && python -m playwright install --with-deps chromium
-      - name: Import tekstów
-        if: github.event_name != 'push'
+      - run: pip install -r requirements.txt playwright && python -m playwright install --with-deps chromium
+      - name: Import nowych tekstów
+        if: env.ROLLBACK == '' && github.event_name != 'push'
         run: python scripts/update.py ${{ inputs.full && '--full' || '' }}
-      - name: Zapis danych
-        if: github.event_name != 'push'
+      - name: Tłumaczenie nowych tekstów (GitHub Models)
+        if: env.ROLLBACK == ''
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: python scripts/translate_en.py
+      - name: Trwałe identyfikatory i slugi
+        if: env.ROLLBACK == ''
+        run: python scripts/ids.py
+      - name: Walidacja danych
+        run: python scripts/validate.py
+      - name: Budowa
+        env: { LASTMOD_WRITE: "${{ env.ROLLBACK == '' && '1' || '0' }}" }
+        run: python scripts/build.py dist
+      - name: Testy przed publikacją
+        run: |
+          python tests/test_site.py
+          python tests/test_browser.py dist "$BASE_PATH"
+      - name: Zapis danych w repozytorium
+        if: env.ROLLBACK == ''
         run: |
           git config user.name "portfolio-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/
-          git diff --cached --quiet || git commit -m "Aktualizacja dorobku $(date -u +%F)" && git push
-      - run: python scripts/build.py
+          git diff --cached --quiet || git commit -m "Dane: aktualizacja $(date -u +%F)"
+          git push origin HEAD:${{ github.ref_name }}
+      - name: Wersja danych w build.json
+        run: python -c "import json,subprocess;p='dist/build.json';d=json.load(open(p));d['data_commit']=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip();d['rollback']='${{ env.ROLLBACK }}';json.dump(d,open(p,'w'),ensure_ascii=False)"
+      - name: Raport
+        if: always()
+        run: python scripts/report.py
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    environment: { name: github-pages }
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
-      - uses: actions/deploy-pages@v4
+      - id: d
+        uses: actions/deploy-pages@v4

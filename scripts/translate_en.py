@@ -1,93 +1,201 @@
 #!/usr/bin/env python3
-"""Tłumaczy na angielski tytuły i leady nowych tekstów (bez wpisu w data/articles_en.json).
+"""Tłumaczy na angielski tytuły i leady publikacji, które ich jeszcze nie mają albo których oryginał się zmienił.
 
-Bezkosztowo: GitHub Models (darmowy limit) przez wbudowany token GITHUB_TOKEN w GitHub Actions.
-Workflow musi mieć `permissions: models: read`. Lokalnie: zmienna GITHUB_TOKEN z tokenem PAT (uprawnienie Models: read).
+Bezkosztowo: GitHub Models w darmowym limicie, wbudowanym tokenem GITHUB_TOKEN w GitHub Actions
+(workflow: `permissions: models: read`). Skrypt NIE korzysta z płatnego rozliczania — nie włączaj
+„paid usage” dla GitHub Models w ustawieniach konta; po przekroczeniu darmowego limitu skrypt kończy pracę
+i resztę zostawia na następny przebieg.
 
-Teksty tłumaczone są paczkami (domyślnie 20 na zapytanie), żeby zmieścić się w dziennym limicie zapytań.
-Błąd lub przekroczenie limitu nie przerywa budowy strony: nieprzetłumaczone teksty zostają na następny przebieg,
-a w wersji EN pokazują się z oryginalnym tytułem. Ręczne poprawki w content/overrides.yml (title_en, lead_en)
-mają pierwszeństwo i nie są nadpisywane.
+Zasady:
+- wybór tekstów: ta sama reguła widoczności co generator (common.is_visible), tylko publikacje po polsku;
+- ręczne poprawki z content/overrides.yml (title_en, lead_en — także celowo puste "") mają pierwszeństwo:
+  takiego pola skrypt nie tłumaczy i nie nadpisuje;
+- każdy wpis ma source_hash oryginalnego tytułu i leadu; zmiana oryginału = ponowne tłumaczenie;
+- odpowiedź modelu jest walidowana (typy, identyfikatory, kompletność); błędny rekord jest pomijany, nie psuje reszty;
+- status: complete (tytuł + lead albo brak leadu w oryginale) / incomplete (brak tłumaczenia leadu);
+- zapis atomowy; przy awarii zostają poprzednie poprawne dane;
+- zbyt duże zapytanie (413 / limit tokenów) → paczka dzielona na pół; limit zapytań (429) → koniec przebiegu;
+- wynik przebiegu trafia do data/translate_report.json (także częściowe awarie).
 
-Użycie: python scripts/translate_en.py [--limit 200] [--batch 20] [--model openai/gpt-4o-mini]
+Użycie: python scripts/translate_en.py [--limit 200] [--batch 20] [--model openai/gpt-4o-mini] [--dry-run]
+Zmienne: GITHUB_TOKEN (wymagany), TRANSLATE_ENDPOINT (do testów), TRANSLATE_MODEL.
 """
 import argparse
 import datetime as dt
 import json
 import os
-import re
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-ARTICLES = ROOT / "data" / "articles.json"
-EN = ROOT / "data" / "articles_en.json"
-ENDPOINT = "https://models.github.ai/inference/chat/completions"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import DATA, atomic_write_json, is_visible, load_articles, load_yaml, norm_url, source_hash, visibility_rules  # noqa: E402
+
+EN = DATA / "articles_en.json"
+REPORT = DATA / "translate_report.json"
+ENDPOINT = os.environ.get("TRANSLATE_ENDPOINT", "https://models.github.ai/inference/chat/completions")
+MAX_FIELD = 2000
 
 RULES = """You translate headlines and standfirsts of Polish journalism into British English for an author's portfolio site.
-Rules:
-- Translate faithfully; do not add facts, context or explanations that are not in the Polish text. If the Polish text is cut off mid-sentence, translate only what is there.
-- Keep proper names as they are. Do not translate titles of books (e.g. "Strefy cyberwojny", "Co to będzie?", "Krzemowa kompania") or series names ("WybierAI: algorytmy demokracji", "Algorytmy demokracji 2023", "Miłego antropocenu!"); keep them in Polish.
-- Use British spelling and typographic conventions; keep it sober and concise, no clickbait.
+Strict rules:
+- Translate faithfully and only what is in the Polish text. Do not add facts, names, numbers, context, explanations or conclusions.
+- Do not strengthen or soften claims and do not change the degree of certainty (e.g. "może", "prawdopodobnie", "podobno" must stay hedged; a question stays a question).
+- If the Polish text is cut off mid-sentence, translate only what is there and end with "…". Never complete an unfinished sentence.
+- Each item is independent: never move information from one item to another.
+- Keep proper names as they are. Do not translate titles of books ("Strefy cyberwojny", "Co to będzie?", "Krzemowa kompania") or series names ("WybierAI: algorytmy demokracji", "Algorytmy demokracji 2023", "Miłego antropocenu!"); keep them exactly in Polish.
+- British spelling and conventions; sober and concise, no clickbait, no added emphasis.
 - Drop bracketed section tags such as [Tematy Tygodnika] or [JAGIELSKI STORY #48].
-Return only JSON: {"items": [{"id": <id>, "title_en": "...", "lead_en": "..."}]} with one entry per input item; lead_en is "" when the lead is empty."""
+Return only JSON: {"items": [{"id": <id>, "title_en": "...", "lead_en": "..."}]} with exactly one entry per input id; lead_en is "" when the input lead is empty."""
+
+
+class RateLimited(Exception):
+    pass
+
+
+class TooLarge(Exception):
+    pass
 
 
 def call(items, model, token):
-    payload = {
-        "model": model,
-        "temperature": 0.2,
-        "response_format": {"type": "json_object"},
-        "messages": [
-            {"role": "system", "content": RULES},
-            {"role": "user", "content": json.dumps({"items": items}, ensure_ascii=False)},
-        ],
-    }
+    payload = {"model": model, "temperature": 0.1, "response_format": {"type": "json_object"},
+               "messages": [{"role": "system", "content": RULES},
+                            {"role": "user", "content": json.dumps({"items": items}, ensure_ascii=False)}]}
     req = urllib.request.Request(ENDPOINT, data=json.dumps(payload).encode(), method="POST", headers={
         "Authorization": f"Bearer {token}", "Content-Type": "application/json", "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        content = json.load(r)["choices"][0]["message"]["content"]
-    return {int(x["id"]): x for x in json.loads(content).get("items", [])}
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            body = json.load(r)
+    except urllib.error.HTTPError as ex:
+        text = ex.read().decode(errors="replace")[:300]
+        if ex.code == 429:
+            raise RateLimited(text)
+        if ex.code == 413 or "too large" in text.lower() or "maximum context" in text.lower() or "tokens" in text.lower():
+            raise TooLarge(text)
+        raise RuntimeError(f"HTTP {ex.code}: {text}")
+    content = body["choices"][0]["message"]["content"]
+    return json.loads(content)
 
 
-def main():
+def validate(resp, chunk):
+    """Zwraca {id: (title_en, lead_en|None)} tylko dla poprawnych rekordów; lead_en=None = brak tłumaczenia leadu."""
+    out, problems = {}, []
+    if not isinstance(resp, dict) or not isinstance(resp.get("items"), list):
+        return out, ["odpowiedź bez listy items"]
+    want = {i: a for i, a in enumerate(chunk)}
+    for r in resp["items"]:
+        if not isinstance(r, dict) or not isinstance(r.get("id"), int) or r["id"] not in want:
+            problems.append(f"nieznany lub błędny id: {str(r)[:80]}")
+            continue
+        t, l = r.get("title_en"), r.get("lead_en", "")
+        if not isinstance(t, str) or not t.strip() or len(t) > MAX_FIELD:
+            problems.append(f"id {r['id']}: brak/niepoprawny title_en")
+            continue
+        if not isinstance(l, str) or len(l) > MAX_FIELD:
+            l = None
+        src_lead = (want[r["id"]].get("lead") or "").strip()
+        if src_lead and not (l or "").strip():
+            l = None
+        if not src_lead:
+            l = ""
+        out[r["id"]] = (" ".join(t.split()), None if l is None else " ".join(l.split()))
+    missing = set(want) - set(out)
+    if missing:
+        problems.append(f"brak odpowiedzi dla id: {sorted(missing)}")
+    return out, problems
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--limit", type=int, default=200, help="najwyżej tyle tekstów w jednym przebiegu")
+    ap.add_argument("--limit", type=int, default=200)
     ap.add_argument("--batch", type=int, default=20)
     ap.add_argument("--model", default=os.environ.get("TRANSLATE_MODEL", "openai/gpt-4o-mini"))
-    args = ap.parse_args()
+    ap.add_argument("--dry-run", action="store_true", help="tylko lista tekstów do tłumaczenia")
+    ap.add_argument("--out", default=str(EN), help="plik z tłumaczeniami (testy)")
+    args = ap.parse_args(argv)
+    out_path = Path(args.out)
 
+    report = {"started": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "model": args.model,
+              "translated": 0, "incomplete": 0, "skipped_manual": 0, "problems": [], "stopped": ""}
+    rules = visibility_rules()
+    ov = load_yaml("overrides.yml") or {}
+    ov = {norm_url(k): v for k, v in ov.items() if isinstance(v, dict)}
+    store = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {"_meta": {}, "items": {}}
+    done = store.setdefault("items", {})
+
+    todo = []
+    for a in load_articles():
+        if not is_visible(a, rules) or (a.get("lang") or "pl") != "pl":
+            continue
+        man = ov.get(norm_url(a["url"]), {})
+        need_title, need_lead = "title_en" not in man, "lead_en" not in man and bool((a.get("lead") or "").strip())
+        if not need_title and not need_lead:
+            report["skipped_manual"] += 1
+            continue
+        h = source_hash(a.get("title"), a.get("lead"))
+        cur = done.get(a["url"])
+        if cur and cur.get("source_hash") == h and cur.get("status") == "complete":
+            continue
+        if cur and not cur.get("source_hash") and cur.get("title_en"):   # starsze wpisy bez odcisku: dopisz odcisk
+            cur["source_hash"] = h
+            cur.setdefault("status", "complete" if (cur.get("lead_en") or not (a.get("lead") or "").strip()) else "incomplete")
+            if cur["status"] == "complete":
+                continue
+        todo.append(a)
+    todo = todo[:args.limit]
+    report["queued"] = len(todo)
+
+    if args.dry_run:
+        print(json.dumps([a["url"] for a in todo], ensure_ascii=False, indent=1))
+        return 0
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
-        print("translate_en: brak GITHUB_TOKEN — pomijam tłumaczenie", file=sys.stderr)
-        return 0
-    data = json.loads(ARTICLES.read_text(encoding="utf-8"))
-    store = json.loads(EN.read_text(encoding="utf-8")) if EN.exists() else {"_meta": {}, "items": {}}
-    done = store.setdefault("items", {})
-    todo = [a for a in data if a.get("url") not in done and a.get("kind") != "sponsored"
-            and not a.get("hidden") and (a.get("lang") or "pl") == "pl" and a.get("title")][: args.limit]
-    if not todo:
-        print("translate_en: nic do tłumaczenia")
-        return 0
-    added = 0
-    for i in range(0, len(todo), args.batch):
-        chunk = todo[i:i + args.batch]
-        items = [{"id": j, "title": re.sub(r"\s+", " ", a["title"]).strip(), "lead": (a.get("lead") or "").strip()}
-                 for j, a in enumerate(chunk)]
-        try:
-            res = call(items, args.model, token)
-        except Exception as ex:  # limit, sieć, zły JSON — reszta zostaje na kolejny przebieg
-            print(f"translate_en: przerwano po {added} tekstach ({ex})", file=sys.stderr)
-            break
-        for j, a in enumerate(chunk):
-            r = res.get(j)
-            if r and r.get("title_en"):
-                done[a["url"]] = {"title_en": r["title_en"].strip(), "lead_en": (r.get("lead_en") or "").strip() if a.get("lead") else "",
-                                  "source": f"auto:{args.model}", "translated": dt.date.today().isoformat()}
-                added += 1
-    EN.write_text(json.dumps(store, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"translate_en: przetłumaczono {added} z {len(todo)}")
+        report["stopped"] = "brak GITHUB_TOKEN"
+    else:
+        batch = max(1, args.batch)
+        i = 0
+        while i < len(todo):
+            chunk = todo[i:i + batch]
+            items = [{"id": j, "title": " ".join((a.get("title") or "").split()), "lead": " ".join((a.get("lead") or "").split())}
+                     for j, a in enumerate(chunk)]
+            try:
+                resp = call(items, args.model, token)
+            except TooLarge as ex:
+                if batch > 1:
+                    batch = max(1, batch // 2)
+                    report["problems"].append(f"zapytanie za duże — paczka zmniejszona do {batch}")
+                    continue
+                report["problems"].append(f"pojedynczy tekst za duży, pominięty: {chunk[0]['url']} ({ex})")
+                i += 1
+                continue
+            except RateLimited as ex:
+                report["stopped"] = f"limit zapytań GitHub Models: {str(ex)[:120]}"
+                break
+            except Exception as ex:  # noqa: BLE001 — sieć, zły JSON, błąd serwera: paczka zostaje na kolejny przebieg
+                report["problems"].append(f"paczka od {chunk[0]['url']}: {type(ex).__name__}: {str(ex)[:160]}")
+                i += len(chunk)
+                continue
+            ok, problems = validate(resp, chunk)
+            report["problems"] += [f"{chunk[0]['url']}…: {p}" for p in problems]
+            for j, (t, l) in ok.items():
+                a = chunk[j]
+                prev = done.get(a["url"], {})
+                entry = {"title_en": t, "lead_en": l if l is not None else prev.get("lead_en", ""),
+                         "status": "complete" if l is not None else "incomplete",
+                         "source_hash": source_hash(a.get("title"), a.get("lead")),
+                         "source": f"auto:{args.model}", "translated": dt.date.today().isoformat()}
+                done[a["url"]] = entry
+                report["translated"] += 1
+                report["incomplete"] += entry["status"] == "incomplete"
+            i += len(chunk)
+            # zapis po każdej paczce: awaria w połowie nie traci tego, co już przetłumaczone
+            atomic_write_json(out_path, store)
+    store.setdefault("_meta", {})["updated"] = dt.date.today().isoformat()
+    atomic_write_json(out_path, store)
+    report["finished"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
+    atomic_write_json(Path(os.environ.get("TRANSLATE_REPORT", REPORT)), report)
+    print(f"translate_en: przetłumaczono {report['translated']} z {len(todo)} (niekompletne: {report['incomplete']}); "
+          f"problemy: {len(report['problems'])}; {report['stopped']}")
     return 0
 
 

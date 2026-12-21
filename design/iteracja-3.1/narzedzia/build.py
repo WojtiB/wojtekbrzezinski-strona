@@ -193,7 +193,7 @@ if os.environ.get('DUMP_ARTS'):
 def art_title(a, link=True, cls='t'):
     # Zasada: zawsze oryginalny tytuł; w wersji EN — jeśli jest — tłumaczenie tytułu jako dopisek pod spodem.
     tt = e(a['display_title'])
-    attr = ' lang="pl"' if LANG == 'en' else ''
+    attr = f' lang="{a["lang"]}"' if a['lang'] != LANG else ''   # rzeczywisty język publikacji
     href = U('piece', slug=a['slug'])
     inner = f'<a href="{href}"{attr}>{tt}</a>' if link else f'<span{attr}>{tt}</span>'
     tr_ = f'<span class="title-tr">{e(a["title_en"])}</span>' if LANG == 'en' and a['title_en'] else ''
@@ -392,12 +392,15 @@ def shortcuts():
 
 
 def talk_date(x):
+    """(data do porównań, etykieta). Gdy znany jest tylko rok albo miesiąc, do porównań służy ostatni dzień
+    okresu — wydarzenie „marzec 2027” jest „najbliższe” do końca marca, a nie tylko do 1 marca."""
     d = x['date']
-    if isinstance(d, int):
-        return dt.date(d, 1, 1), str(d)
-    if isinstance(d, str) and len(d) == 7:   # RRRR-MM: znany tylko miesiąc
+    if isinstance(d, int) or (isinstance(d, str) and re.fullmatch(r'\d{4}', d)):
+        return dt.date(int(d), 12, 31), str(d)
+    if isinstance(d, str) and re.fullmatch(r'\d{4}-\d{2}', d):   # RRRR-MM: znany tylko miesiąc
         y, m = map(int, d.split('-'))
-        return dt.date(y, m, 1), f'{MONTHS_NOM[LANG][m - 1]} {y}'
+        last = (dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1))
+        return last, f'{MONTHS_NOM[LANG][m - 1]} {y}'
     if isinstance(d, str):
         d = dt.date.fromisoformat(d)
     return d, fdate(d)
@@ -500,7 +503,7 @@ def p_piece(a):
     same_series = [x for x in ARTS if a['series'] and x['series'] == a['series'] and x is not a][:6]
     related = [x for x in ARTS if x is not a and x not in same_series and set(x['topics']) & set(a['topics'])][:4]
     rel = lambda xs: ''.join(entry(kind_label(x) + ' · ' + e(x['outlet']), art_title(x), art_meta(x, outlet=False)) for x in xs)
-    h1 = f'<span{" lang=pl" if LANG == "en" else ""}>{e(a["display_title"])}</span>'
+    h1 = f'<span{f" lang={a['lang']}" if a["lang"] != LANG else ""}>{e(a["display_title"])}</span>'
     orig = f'<p class="meta">English headline: {e(a["title_en"])}</p>' if LANG == 'en' and a['title_en'] else ''
     lead = a['lead'] if LANG == 'pl' else (a['summary_en'] or '')
     meta = [kind_label(a), e(a['outlet'])]
