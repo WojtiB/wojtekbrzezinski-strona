@@ -1,6 +1,6 @@
 # Test rzeczywistego API tłumacza. Tłumaczy 3 teksty do osobnego pliku w reports/ — nie zmienia data/articles_en.json.
 # Dostawca jak w update.yml: domyślnie GitHub Models; inny — sekret TRANSLATE_API_KEY + zmienne TRANSLATE_ENDPOINT/TRANSLATE_MODEL.
-# (przebieg 13: lista modeli)
+# (przebieg 14: gemini-flash-latest)
 name: Test tłumacza
 on:
   push:
