@@ -1,12 +1,12 @@
 {
- "started": "2026-12-21T14:01+00:00",
- "model": "openai/gpt-4o-mini",
+ "started": "2026-12-21T15:24+00:00",
+ "model": "gemini-flash-latest",
  "translated": 0,
  "incomplete": 0,
  "skipped_manual": 0,
  "problems": [],
  "stopped": "",
  "queued": 0,
- "endpoint": "models.github.ai",
- "finished": "2026-12-21T14:01+00:00"
+ "endpoint": "generativelanguage.googleapis.com",
+ "finished": "2026-12-21T15:24+00:00"
 }
