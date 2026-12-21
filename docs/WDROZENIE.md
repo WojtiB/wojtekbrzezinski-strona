@@ -113,15 +113,15 @@ Możliwości (bez płatnego rozliczania GitHub Models):
 
 ## 9. Nierozstrzygnięte fakty
 
-1. TVN24: „2021–obecnie” (CV 2023) vs „2021–2024” (CV 2026); na stronie 2021–2024.
+1. ~~TVN24~~ — rozstrzygnięte: 2021–2024.
 2. Academia PAN: start „maj 2025” (CV 2026); na stronie „od 2025”.
 3. Studia magisterskie (stosunki międzynarodowe): Collegium Civitas czy Uniwersytet Civitas na dyplomie; rok ukończenia (na stronie 2023–2025).
 4. Angielskie nazwy: AON („National Defense University” w CV vs „National Defence Academy” w biogramie EN); Civitas („Civitas University” vs „Collegium Civitas”).
-5. Zielona Gruszka: SDP (CV 2023) vs SDRP (CV 2026); na stronie SDRP.
+5. ~~Zielona Gruszka~~ — rozstrzygnięte: nagroda Małopolskiego Oddziału Stowarzyszenia Dziennikarzy RP (SDRP) dla młodych dziennikarzy (Radio Kraków, RMF24).
 6. Grand Press 2023: potwierdzone w biogramie TP i CV, nieodczytane w archiwum Fundacji Grand Press.
 7. Wydawca „Stref cyberwojny”: Oficyna 4eM vs „Wydawnictwo 4eM”.
 8. **Okresy kursów:**
-   - `teaching.yml` podaje `civitas_since: 2023`, a wszystkie znane kursy Civitas są z lat 2025/26–2026/27 — czy przed 2025/26 były inne zajęcia na Civitas?
+   - Civitas: uczysz od 2023 (potwierdzone); znane kursy są z lat 2025/26–2026/27 — kursy z lat 2023/24–2024/25 do uzupełnienia, jeśli mają być na stronie.
    - „Digital Disinformation”: 2025/26 (semestr letni, wcześniejsza edycja) i 2026/27 (semestr zimowy) — zgodne z Twoimi informacjami, do potwierdzenia, że edycja letnia 2025/26 to pierwsza.
    - Kurs UJ: nazwa w programie „Media a nauka”, w kalendarzu „Nauka a Media”, w Twoich materiałach „Nauka i media”; na stronie nazwa z programu.
 9. Cykl „WybierAI: algorytmy demokracji”: odcinki 2–6 rozpoznane po oznaczeniu redakcji („WybierAI odc. N”); tekst „Algorytmy demokracji 2023. Kto zdecyduje za niezdecydowanych” jest w cyklu, ale bez numeru odcinka w źródle — nie dopisuję numeru 1.
@@ -134,7 +134,7 @@ Możliwości (bez płatnego rozliczania GitHub Models):
 - Gościnne wystąpienia: decyzja o nagraniach z YouTube (Sekielski Brothers Studio ×2, „Lepiej nie mówić” #113, Onet Rano, zapowiedzi Oficyny 4eM).
 - Wystąpienia: daty Wiosennej Szkoły; data i temat Cyber-Wawer; temat wystąpienia na konferencji Tygodnika Trzeciego Wieku; ewentualne nagrania.
 - Teksty: przegląd tłumaczeń maszynowych; wyjątki od reguły współautorstwa (np. Michał Kuźmiński); decyzja o klasyfikacji form; teksty spoza automatu (Poland Today, Warsaw Business Journal).
-- Zdjęcia: zgoda autorów na pobieranie i brzmienie zasad wykorzystania.
+- Zdjęcia: zgoda autorów potwierdzona; do akceptacji tylko brzmienie zasad wykorzystania (`content/bios.yml`).
 - Poczta `wojtek@wojtekbrzezinski.pl` (punkt 7) — przed publikacją adresu.
 - Tłumaczenie nowych tekstów: wybór wariantu z punktu 8.
 - Dostęp do Google Search Console (inwentarz starych adresów).
