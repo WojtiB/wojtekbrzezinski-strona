@@ -38,16 +38,19 @@ courses:
     materials: []
   - slug: professional-standards
     page: false
+    years: ["2025/26"]
     title: { pl: "Professional Standards vs. Propaganda Agents", en: "Professional Standards vs. Propaganda Agents" }
     institution: { pl: Uniwersytet Civitas, en: Civitas University }
     unit: { pl: "Szkoła Dziennikarstwa", en: "School of Journalism" }
   - slug: audio-storytelling
     page: false
+    years: ["2025/26"]
     title: { pl: "Warsztat audio storytellingu", en: "Warsztat audio storytellingu (audio storytelling workshop)" }
     institution: { pl: Uniwersytet Civitas, en: Civitas University }
     unit: { pl: "Szkoła Dziennikarstwa", en: "School of Journalism" }
   - slug: warsztat-researchu
     page: false
+    years: ["2025/26"]
     title: { pl: "Warsztat researchu", en: "Warsztat researchu (research workshop)" }
     institution: { pl: Uniwersytet Civitas, en: Civitas University }
     unit: { pl: "Szkoła Dziennikarstwa", en: "School of Journalism" }

@@ -23,7 +23,7 @@ Stan na 21.12.2026. Nic z tego planu nie zostało jeszcze wykonane na `main` ani
 | Audio i wideo | `/audio-i-wideo/`, `/audio-i-wideo/<cykl>/` | `/en/audio-video/`, `/en/audio-video/<series>/` |
 | Kontakt | `/kontakt/` | `/en/contact/` |
 
-Do decyzji **[akceptacja]**: polska wersja w korzeniu (`/teksty/`) czy pod `/pl/` (`/pl/teksty/`). Rekomenduję korzeń — krótsze adresy, a `/` nie musi niczego przekierowywać. Wariant z `/pl/` wymaga strony wyboru języka lub przekierowania na `/`.
+**Zdecydowane (21.12.2026):** polska wersja w korzeniu (`/teksty/`), angielska pod `/en/`.
 
 Zasady trwałości adresów:
 - **Slug tekstu zapisuje się w `data/articles.json` przy imporcie i nigdy się nie przelicza.** Dziś prototyp liczy slug z tytułu przy każdej budowie — zmiana tytułu w TP zmieniłaby adres. To pierwsza zmiana w kodzie przy przenoszeniu.
@@ -45,7 +45,7 @@ Zasady trwałości adresów:
 Jeden workflow GitHub Actions, codziennie rano (i ręcznie na żądanie):
 
 1. `scripts/update.py` — nowe teksty z TP (strona autora), TVN24 Premium, Tygodnika Interii, Substacka; sprawdzanie autorstwa (odrzuca teksty innych autorów), daty, leady, rozmówcy/goście, cykle.
-2. **Tłumaczenie nowych pozycji** — nowy krok: dla tekstów bez wpisu w `data/articles_en.json` tłumaczy tytuł i lead na angielski przez API modelu językowego (klucz w sekretach repozytorium). Bez klucza tekst pojawia się w wersji EN z oryginalnym tytułem, a workflow dopisuje go do raportu „do przetłumaczenia”. **[akceptacja: czy i przez które API]**
+2. **Tłumaczenie nowych pozycji** — `scripts/translate_en.py` (gotowy w gałęzi projektowej): dla tekstów bez wpisu w `data/articles_en.json` tłumaczy tytuł i lead na angielski przez **GitHub Models** — bezpłatnie, w ramach darmowego limitu, wbudowanym tokenem Actions (w workflow `permissions: models: read`; bez klucza, bez karty). Paczki po 20 tekstów na zapytanie, więc nawet kilkadziesiąt nowych tekstów to kilka zapytań dziennie. Gdy limit się wyczerpie albo usługa nie odpowie, budowa idzie dalej, a nieprzetłumaczone teksty czekają na następny dzień (w EN mają wtedy tylko oryginalny tytuł). Ręczne poprawki w `overrides.yml` mają pierwszeństwo. Skrypt nie był jeszcze uruchomiony na żywym API — pierwszy test przy wdrożeniu.
 3. `scripts/build.py` → `dist/`.
 4. Testy (punkt 2.5). Błąd testu zatrzymuje publikację; poprzednia wersja strony zostaje.
 5. Publikacja na GitHub Pages.

@@ -168,7 +168,7 @@ Rozbieżności, których nie rozstrzygam (bez zmian względem poprzedniej listy)
 ## Brakujące dane i materiały (lista zbiorcza)
 
 **Dydaktyka**
-- Status trzech kursów Civitas (Professional Standards vs. Propaganda Agents, Warsztat audio storytellingu, Warsztat researchu): lata akademickie, w których były prowadzone, albo informacja, że są planowane.
+- Trzy kursy Civitas (Professional Standards vs. Propaganda Agents, Warsztat audio storytellingu, Warsztat researchu) — uzupełnione: prowadzone w poprzednim semestrze (2025/26), na stronie we „Wcześniejszych kursach”. Gdy dwa pierwsze wrócą, wystarczy dopisać rok w `years`.
 - Ewentualne wcześniejsze kursy (z sylabusów) — dziś na liście tylko te, które znam z danych.
 
 **Książki i przekład**
@@ -198,6 +198,6 @@ Rozbieżności, których nie rozstrzygam (bez zmian względem poprzedniej listy)
 - CV do pobrania (PDF) — czy ma być na stronie.
 
 **Wdrożenie** (szczegóły w `PLAN-WDROZENIA.md`)
-- Decyzja o strukturze adresów (polska wersja w korzeniu czy pod `/pl/`).
-- Decyzja o automatycznym tłumaczeniu nowych tekstów (API, klucz).
+- Struktura adresów — zdecydowana: polska wersja w korzeniu, angielska pod `/en/`.
+- Tłumaczenie nowych tekstów — bezkosztowo przez GitHub Models (`scripts/translate_en.py`), do przetestowania przy wdrożeniu.
 - Dostęp do Google Search Console dla domeny (inwentarz starych adresów).
