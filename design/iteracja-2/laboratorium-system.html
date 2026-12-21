@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Laboratorium — system</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>body{margin:0}.sw{height:96px}.sw+p{margin:10px 0 0;font-size:13px}</style>
+<link rel="stylesheet" href="css/lab.css">
+</head>
+<body>
+<div class="b" style="width: 1280px; min-height: 1690px; padding-bottom: 56px">
+
+<section class="grid" style="padding-top: 52px">
+<p class="label accent" style="grid-column: 1 / -1; margin: 0">B · Laboratorium — system typograficzny i paleta</p>
+<h1 style="grid-column: 1 / -1; font-size: 72px; letter-spacing: -0.04em; margin-top: 10px">Archivo, jedna rodzina</h1>
+<p class="muted" style="grid-column: 1 / span 8; margin: 12px 0 0">Krój grotesk o szerokim zakresie grubości: 800 do nazwiska i nagłówków, 600 do tytułów, 400–500 do tekstu. Cyfry tabelaryczne — daty i lata układają się w kolumny. Siatka 12 kolumn, odstęp 24 px, margines 56 px.</p>
+</section>
+
+<section class="grid" style="margin-top: 44px">
+<div style="grid-column: 1 / -1; border-top: 2px solid #111; padding-top: 20px; display: grid; grid-template-columns: 200px minmax(0, 1fr); row-gap: 22px; column-gap: 40px; align-items: baseline">
+<span class="muted" style="font-size: 13px">Nazwisko · 148 / 800 / −5%</span><span style="font-size: 120px; font-weight: 800; letter-spacing: -0.05em; line-height: 0.86">Brzeziński</span>
+<span class="muted" style="font-size: 13px">H1 podstrony · 96 / 800</span><span style="font-size: 96px; font-weight: 800; letter-spacing: -0.04em; line-height: 1">Książki</span>
+<span class="muted" style="font-size: 13px">H2 sekcji · 40 / 800</span><span style="font-size: 40px; font-weight: 800; letter-spacing: -0.02em">Teraz · Obszary · Kalendarz</span>
+<span class="muted" style="font-size: 13px">Tytuł w tabeli · 21 / 600</span><span style="font-size: 21px; font-weight: 600">Zażółć gęślą jaźń — Źdźbło, łąka, ćma, żuraw</span>
+<span class="muted" style="font-size: 13px">Zdanie osobiste · 20 / 500</span><span style="font-size: 20px; font-weight: 500">Zajmuję się nauką, technologią i tym, jak zmieniają nasze społeczeństwo.</span>
+<span class="muted" style="font-size: 13px">Tekst · 16 / 1,5</span><span style="max-width: 640px">Tekst użytkowy w szerokości 6 kolumn (ok. 70 znaków). Polskie cudzysłowy „…”, półpauza w zakresach dat 2008–2021.</span>
+<span class="muted" style="font-size: 13px">Daty · 13 tabelaryczne</span><span class="muted" style="font-size: 13px">03.12.2026 · 22–25.11.2026 · 24.03.2025 · 10.11.2023</span>
+<span class="muted" style="font-size: 13px">Rodzaj · 13 / 600</span><span class="accent" style="font-size: 13px; font-weight: 600">Tekst · Książka · Wystąpienie · Dydaktyka · Badania · Podcast</span>
+</div>
+</section>
+
+<section class="grid" style="margin-top: 48px">
+<div style="grid-column: 1 / -1; border-top: 2px solid #111; padding-top: 20px">
+<p class="label" style="margin: 0 0 14px">Paleta i kontrast (WCAG 2.1)</p>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px">
+<div><div class="sw" style="background: #f6f6f3; border: 1px solid #d4d4cf"></div><p><b>Papier</b> #F6F6F3<br><span class="muted">tło</span></p></div>
+<div><div class="sw" style="background: #111"></div><p><b>Czerń</b> #111111<br><span class="muted">17,4 : 1</span></p></div>
+<div><div class="sw" style="background: #5f5f5a"></div><p><b>Szary</b> #5F5F5A<br><span class="muted">5,9 : 1 — AA</span></p></div>
+<div><div class="sw" style="background: #2140e8"></div><p><b>Kobalt</b> #2140E8<br><span class="muted">6,6 : 1 — tylko akcent</span></p></div>
+<div><div class="sw" style="background: #d4d4cf"></div><p><b>Linia</b> #D4D4CF<br><span class="muted">podziały wierszy</span></p></div>
+<div><div class="sw" style="background: #eceeff"></div><p><b>Wyróżnienie</b> #ECEEFF<br><span class="muted">jedna pozycja naraz</span></p></div>
+</div>
+<p class="muted" style="margin: 14px 0 0; font-size: 13px">Biały tekst na kobalcie 6,9 : 1 — dopuszczalny na przyciskach. Kobalt nigdy nie służy za tło dużych płaszczyzn.</p>
+</div>
+</section>
+
+<section class="grid" style="margin-top: 48px">
+<div style="grid-column: 1 / -1; border-top: 2px solid #111; padding-top: 20px">
+<p class="label" style="margin: 0 0 14px">Nagłówek — dwa warianty</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div style="background: #fff; padding: 28px; border: 1px solid #d4d4cf"><p class="muted" style="margin: 0 0 12px; font-size: 12px">A · nazwisko i zdanie (zalecany)</p><p style="margin: 0; font-size: 60px; font-weight: 800; letter-spacing: -0.05em; line-height: 0.86">Wojciech<br>Brzeziński</p><p style="margin: 16px 0 0; font-size: 16px; font-weight: 500">Zajmuję się nauką, technologią i tym, jak zmieniają nasze społeczeństwo.</p></div>
+<div style="background: #fff; padding: 28px; border: 1px solid #d4d4cf"><p class="muted" style="margin: 0 0 12px; font-size: 12px">B · z linią zawodów w kolumnie obok</p><div style="display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 16px; align-items: end"><p style="margin: 0; font-size: 60px; font-weight: 800; letter-spacing: -0.05em; line-height: 0.86">Wojciech<br>Brzeziński</p><p class="accent" style="margin: 0; font-size: 13px; font-weight: 600; line-height: 1.5">Dziennikarz<br>Autor<br>Wykładowca</p></div><p style="margin: 16px 0 0; font-size: 16px; font-weight: 500">Zajmuję się nauką, technologią i tym, jak zmieniają nasze społeczeństwo.</p></div>
+</div>
+</div>
+</section>
+
+<section class="grid" style="margin-top: 48px">
+<div style="grid-column: span 4; border-top: 2px solid #111; padding-top: 14px"><p class="label" style="margin: 0">Mało treści</p><p style="margin: 8px 0 0; font-size: 14px">Tabela „Teraz” działa od jednego wiersza. Puste obszary pokazują jedno zdanie zamiast listy. Numeracja 01–06 trzyma rytm, nawet gdy obszar jest skromny.</p></div>
+<div style="grid-column: span 4; border-top: 2px solid #111; padding-top: 14px"><p class="label" style="margin: 0">Duże archiwum</p><p style="margin: 8px 0 0; font-size: 14px">Kolumny data · rodzaj · tytuł · redakcja skanują się jak spis. Filtry w lewej kolumnie, rok jako gruby separator, 40 wierszy na stronę.</p></div>
+<div style="grid-column: span 4; border-top: 2px solid #111; padding-top: 14px"><p class="label" style="margin: 0">Dostępność i telefon</p><p style="margin: 8px 0 0; font-size: 14px">Na telefonie tabela zamienia się w wiersze: rodzaj i data nad tytułem. Cele dotyku 44 px, fokus kobaltowym obrysem 2 px, czerń-biel zdjęcia nie niesie informacji.</p></div>
+</section>
+</div>
+</body>
+</html>

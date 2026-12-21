@@ -1,0 +1,27 @@
+/* Kierunek H — Kadr. Instrument Serif + Instrument Sans. */
+.k{background:#efede8;color:#1b1a17;font-family:'Instrument Sans',system-ui,sans-serif;font-size:17px;line-height:1.55}
+.k a{color:inherit;text-decoration:none}
+.k a:hover{color:#4b5a24}
+.k .serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.k .wrap{padding:0 64px}
+.k .top{display:flex;justify-content:space-between;align-items:center;padding:26px 64px;font-size:15px}
+.k .top nav{display:flex;gap:28px}
+.k .top .util{display:flex;gap:20px;color:#5d5a52}
+.k .brand{font-family:'Instrument Serif',Georgia,serif;font-size:22px}
+.k .label{font-size:13px;font-weight:600;color:#4b5a24;letter-spacing:.02em}
+.k .muted{color:#5d5a52}
+.k .rule{border-top:1px solid #cfcbc1}
+.k .rule-ink{border-top:1px solid #1b1a17}
+.k h1,.k h2,.k h3{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1.05}
+.k .h2{font-size:44px}
+.k .h3{font-size:28px;line-height:1.15}
+.k .item{display:grid;grid-template-columns:150px minmax(0,1fr) 200px;gap:28px;padding:18px 0;border-top:1px solid #cfcbc1;align-items:baseline}
+.k .item .t{font-family:'Instrument Serif',Georgia,serif;font-size:25px;line-height:1.2}
+.k .item .s{font-size:14px;color:#5d5a52;text-align:right}
+.k .sample{font-style:italic;color:#5d5a52}
+.k .tag-sample{display:inline-block;font-size:12px;font-style:normal;border:1px dashed #8a8579;padding:1px 7px;margin-left:8px;color:#5d5a52;vertical-align:middle}
+.k .more{font-size:15px;font-weight:600;color:#4b5a24}
+.k .foot{background:#1b1a17;color:#efede8;padding:56px 64px 40px;font-size:15px}
+.k .foot a:hover{color:#b8c47e}
+.k .foot .muted{color:#b9b4a8}
+.k .lang{font-size:12px;border:1px solid #8a8579;padding:0 5px;margin-left:8px;color:#5d5a52;vertical-align:2px}
