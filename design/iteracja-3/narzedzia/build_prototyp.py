@@ -226,7 +226,7 @@ def p_about():
     body = f'''<section class="page-head wrap with-photo"><div><h1>{t('O mnie', 'About')}</h1>
 <p class="lede">{t('Zajmuję się nauką, technologią i tym, jak zmieniają nasze społeczeństwo.', 'I explore science, technology, and how they shape our society.')}</p>
 <p class="on-page"><a href="#przebieg">{t('Przebieg pracy', 'Career')}</a><a href="#nagrody">{t('Nagrody', 'Awards')}</a><a href="#wyksztalcenie">{t('Wykształcenie', 'Education')}</a><a href="#biogram">{t('Biogram i zdjęcia', 'Bio and photos')}</a></p></div>
-<figure style="margin:0"><img src="../assets/portret-postac.jpg" alt="Wojciech Brzeziński" width="1280" height="1920" style="aspect-ratio:4/5;object-fit:cover;object-position:50% 12%"><figcaption class="meta">{t('fot.', 'Photo:')} Rafał Meszka</figcaption></figure></section>
+<figure style="margin:0"><img src="../assets/portret-postac.jpg" alt="Wojciech Brzeziński" width="1280" height="1920" style="aspect-ratio:4/5;object-fit:cover;object-position:50% 12%"><figcaption class="meta">{t('fot.', 'Photo:')} Grażyna Makara</figcaption></figure></section>
 <div class="wrap section"><div class="side-layout"><div class="prose">{bio}</div>
 <aside><p class="label">{t('W skrócie', 'At a glance')}</p><dl class="facts" style="grid-template-columns:minmax(0,1fr)">{''.join(f'<div class="rule-top" style="padding-bottom:10px"><dt class="small">{a}</dt><dd>{b}</dd></div>' for a, b in facts)}</dl></aside></div></div>
 {section('przebieg', t('Przebieg pracy', 'Career'), exp)}
@@ -236,9 +236,9 @@ def p_about():
 <button class="btn" type="button" data-copy="bio-short" data-done="{t('Skopiowano', 'Copied')}">{t('Kopiuj biogram', 'Copy bio')}</button></div>
 <div class="press">{''.join(f'<figure><a href="../assets/{f}" download><img src="../assets/{f}" alt="{t("Zdjęcie prasowe", "Press photo")}: {a}" loading="lazy" style="object-position:{pos}"></a><figcaption class="meta">{a} · <a class="link" href="../assets/{f}" download>JPG</a><br>{cr}</figcaption></figure>'
     for f, a, pos, cr in [('portrait.jpg', t('przy biurku', 'at the desk'), '50% 25%', t('fot. Rafał Meszka', 'Photo: Rafał Meszka')),
-                          ('portret-jasne-tlo.jpg', t('jasne tło', 'light background'), '50% 30%', '<span class="sample">' + t('autor zdjęcia do potwierdzenia', 'photo credit to confirm') + '</span>'),
-                          ('portret-postac.jpg', t('postać', 'standing'), '50% 15%', t('fot. Rafał Meszka', 'Photo: Rafał Meszka')),
-                          ('portret-ciemne-tlo.jpg', t('ciemne tło', 'dark background'), '50% 30%', '<span class="sample">' + t('autor zdjęcia do potwierdzenia', 'photo credit to confirm') + '</span>')])}</div></div>""")}'''
+                          ('portret-jasne-tlo.jpg', t('jasne tło', 'light background'), '50% 30%', t('fot. Grażyna Makara', 'Photo: Grażyna Makara')),
+                          ('portret-postac.jpg', t('postać', 'standing'), '50% 15%', t('fot. Grażyna Makara', 'Photo: Grażyna Makara')),
+                          ('portret-ciemne-tlo.jpg', t('ciemne tło', 'dark background'), '50% 30%', '')])}</div></div>""")}'''
     return page('about', t('O mnie', 'About'), body)
 
 def p_writing():

@@ -49,7 +49,7 @@ Ryzyko B: jeśli mosiądz zacznie pojawiać się poza ciemnymi powierzchniami al
 - Strona pojedynczej publikacji opisuje i linkuje do oryginału.
 - Afiliacje w dwóch rzędach: „Tygodnik Powszechny” · Academia PAN · Zielona Interia / Uniwersytet Civitas · Uniwersytet Jagielloński · Knight Science Journalism Fellow · Grand Press 2023.
 - Kontakt: sam e-mail, bez formularza (strona Kontakt ma skróty dla redakcji, organizatorów, studentów i partnerów).
-- Fakty: debata w Sejmie 7 września 2026; „Krzemowa Kompania” — https://wydawnictwoport.pl/ksiazki/krzemowa-kompania/, ISBN 978-83-68380-56-9; nazwa cyklu „WybierAI: algorytmy demokracji”; fot. Rafał Meszka.
+- Fakty: debata w Sejmie 7 września 2026; „Krzemowa Kompania” — https://wydawnictwoport.pl/ksiazki/krzemowa-kompania/, ISBN 978-83-68380-56-9; nazwa cyklu „WybierAI: algorytmy demokracji”. Autorzy zdjęć: przy biurku — Rafał Meszka; postać i zbliżenie na jasnym tle — Grażyna Makara; zdjęcie na ciemnym tle (Knight Science Journalism) — bez podpisu, prawa przekazane autorowi.
 - Nowe zdjęcia: `assets/portret-postac.jpg` (nagłówek „O mnie”), `assets/portret-ciemne-tlo.jpg` (nagłówek „Wystąpienia”), `assets/portret-jasne-tlo.jpg`; wszystkie cztery w sekcji zdjęć prasowych do pobrania.
 
 **Do przeniesienia do `content/` przy wdrożeniu** (w prototypie poprawione w generatorze, pliki źródłowe nietknięte): data debaty w `talks.yml`, adres i ISBN w `books.yml`, nazwa cyklu w `site.yml` i `awards.yml`, cudzysłów w `research.yml`, kontakt bez formularza.
