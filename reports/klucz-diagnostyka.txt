@@ -1,0 +1,5 @@
+dlugosc_klucza=0
+poczatek=
+spacje_lub_nowe_linie=0
+lista_modeli_status=403
+lista_modeli_naglowek_status=403
