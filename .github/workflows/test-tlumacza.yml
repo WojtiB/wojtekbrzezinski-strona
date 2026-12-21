@@ -1,6 +1,7 @@
-# Jednorazowy test rzeczywistego API GitHub Models (darmowy limit, token Actions).
-# Tłumaczy 3 teksty do osobnego pliku raportu — nie zmienia data/articles_en.json. (przebieg 5: diagnostyka action ai-inference i SDK openai)
-name: Test tłumacza (GitHub Models)
+# Test rzeczywistego API tłumacza. Tłumaczy 3 teksty do osobnego pliku w reports/ — nie zmienia data/articles_en.json.
+# Dostawca jak w update.yml: domyślnie GitHub Models; inny — sekret TRANSLATE_API_KEY + zmienne TRANSLATE_ENDPOINT/TRANSLATE_MODEL.
+# (przebieg 6)
+name: Test tłumacza
 on:
   push:
     branches: [wdrozenie]
@@ -15,42 +16,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
-      - name: Diagnostyka — bezpośrednie zapytanie curl
-        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: |
-          mkdir -p reports
-          curl -sS -i -X POST "https://models.github.ai/inference/chat/completions" \
-            -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" \
-            -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" \
-            -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"Say OK in JSON: {\"ok\":true}"}]}' \
-            | sed -E 's/(authorization|cookie|set-cookie):.*/\1: [usunięte]/I' > reports/curl-test.txt 2>&1 || true
-          env | grep -i -E "^(https?_proxy|no_proxy|TRANSLATE)" | sed 's/=.*/=[ustawione]/' >> reports/curl-test.txt || true
-      - name: Diagnostyka — actions/ai-inference
-        id: ai
-        continue-on-error: true
-        uses: actions/ai-inference@v2.1.1
-        with:
-          model: openai/gpt-4o-mini
-          prompt: 'Return exactly this JSON and nothing else: {"ok": true}'
-      - name: Zapis wyniku action
-        env: { AI_OUT: "${{ steps.ai.outputs.response }}", AI_OUTCOME: "${{ steps.ai.outcome }}" }
-        run: printf 'outcome=%s\nresponse=%s\n' "$AI_OUTCOME" "$AI_OUT" > reports/ai-inference-test.txt
-      - name: Diagnostyka — SDK openai
-        continue-on-error: true
-        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: |
-          pip install -q openai
-          python - <<'PY' > reports/openai-sdk-test.txt 2>&1
-          import os
-          from openai import OpenAI
-          c = OpenAI(base_url="https://models.github.ai/inference", api_key=os.environ["GITHUB_TOKEN"])
-          r = c.chat.completions.with_raw_response.create(model="openai/gpt-4o-mini", messages=[{"role": "user", "content": 'Return {"ok": true}'}])
-          print("status", r.status_code, r.headers.get("content-type"))
-          print(r.text[:500])
-          PY
-      - name: Tłumaczenie 3 tekstów przez GitHub Models
+      - name: Tłumaczenie 3 tekstów
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TRANSLATE_API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
+          TRANSLATE_ENDPOINT: ${{ vars.TRANSLATE_ENDPOINT || 'https://models.github.ai/inference/chat/completions' }}
+          TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL || 'openai/gpt-4o-mini' }}
           TRANSLATE_REPORT: reports/translate-api-test-report.json
         run: |
           mkdir -p reports
@@ -60,5 +31,5 @@ jobs:
           git config user.name "portfolio-bot"
           git config user.email "actions@users.noreply.github.com"
           git add reports/
-          git diff --cached --quiet || git commit -m "Test tłumacza GitHub Models: wynik"
+          git diff --cached --quiet || git commit -m "Test tłumacza: wynik"
           git pull --rebase origin wdrozenie && git push origin HEAD:wdrozenie

@@ -27,6 +27,14 @@ class Fake(http.server.BaseHTTPRequestHandler):
         MODE["calls"] += 1
         MODE["sizes"].append(len(items))
         m = MODE["mode"]
+        if m == "plainok":
+            b = b"OK\r\n"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain")
+            self.send_header("Content-Length", str(len(b)))
+            self.end_headers()
+            self.wfile.write(b)
+            return
         if m == "500":
             return self.reply(500, {"error": "boom"})
         if m == "429":
@@ -109,6 +117,10 @@ def main():
         check("rodzaj sponsored poza kolejką", "https://example.org/sponsorowany" not in q)
         check("ręczne title_en + puste lead_en respektowane", "https://example.org/reczny" not in q)
 
+        MODE.update(mode="plainok", calls=0, sizes=[])
+        rep = run(tmp, port)
+        check("usługa odpowiada „OK” zamiast JSON: dane bez zmian, przerwanie po 1 zapytaniu",
+              en(tmp) == before and MODE["calls"] == 1 and "nie zwraca odpowiedzi modelu" in rep["stopped"], rep)
         for mode in ("500", "badjson", "429"):
             MODE.update(mode=mode, calls=0, sizes=[])
             rep = run(tmp, port)

@@ -45,9 +45,15 @@ jobs:
       - name: Import nowych tekstów
         if: env.ROLLBACK == '' && github.event_name != 'push'
         run: python scripts/update.py ${{ inputs.full && '--full' || '' }}
-      - name: Tłumaczenie nowych tekstów (GitHub Models)
+      - name: Tłumaczenie nowych tekstów
+        # Domyślnie GitHub Models (token Actions). Inny dostawca zgodny z OpenAI Chat Completions (np. Gemini):
+        # sekret TRANSLATE_API_KEY + zmienne TRANSLATE_ENDPOINT i TRANSLATE_MODEL.
         if: env.ROLLBACK == ''
-        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TRANSLATE_API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
+          TRANSLATE_ENDPOINT: ${{ vars.TRANSLATE_ENDPOINT || 'https://models.github.ai/inference/chat/completions' }}
+          TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL || 'openai/gpt-4o-mini' }}
         run: python scripts/translate_en.py
       - name: Trwałe identyfikatory i slugi
         if: env.ROLLBACK == ''

@@ -18,7 +18,12 @@ Zasady:
 - wynik przebiegu trafia do data/translate_report.json (także częściowe awarie).
 
 Użycie: python scripts/translate_en.py [--limit 200] [--batch 20] [--model openai/gpt-4o-mini] [--dry-run]
-Zmienne: GITHUB_TOKEN (wymagany), TRANSLATE_ENDPOINT (do testów), TRANSLATE_MODEL.
+Zmienne:
+  GITHUB_TOKEN        token Actions (GitHub Models, domyślnie)
+  TRANSLATE_API_KEY   klucz innego dostawcy zgodnego z OpenAI Chat Completions (ma pierwszeństwo przed GITHUB_TOKEN)
+  TRANSLATE_ENDPOINT  adres API (domyślnie GitHub Models), np. Gemini:
+                      https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
+  TRANSLATE_MODEL     model, np. openai/gpt-4o-mini (GitHub Models) albo gemini-2.0-flash (Gemini)
 """
 import argparse
 import datetime as dt
@@ -58,20 +63,25 @@ class TooLarge(Exception):
     pass
 
 
+class ServiceDown(Exception):
+    """Usługa odpowiada, ale nie zwraca odpowiedzi modelu (np. GitHub Models: HTTP 200, text/plain „OK”)."""
+
+
 def call(items, model, token):
     payload = {"model": model, "temperature": 0.1, "response_format": {"type": "json_object"},
                "messages": [{"role": "system", "content": RULES},
                             {"role": "user", "content": json.dumps({"items": items}, ensure_ascii=False)}]}
     req = urllib.request.Request(ENDPOINT, data=json.dumps(payload).encode(), method="POST", headers={
-        "Authorization": f"Bearer {token}", "Content-Type": "application/json",
-        "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "wojtekbrzezinski-strona"})
+        "Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "wojtekbrzezinski-strona",
+        **({"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"} if "models.github.ai" in ENDPOINT
+           else {"Accept": "application/json"})})
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             raw = r.read()
             try:
                 body = json.loads(raw)
             except json.JSONDecodeError:
-                raise ValueError(f"odpowiedź API nie jest JSON (HTTP {r.status}, {r.headers.get('Content-Type')}, adres {r.geturl()}): {raw[:200]!r}")
+                raise ServiceDown(f"odpowiedź API nie jest JSON (HTTP {r.status}, {r.headers.get('Content-Type')}, adres {r.geturl()}): {raw[:200]!r}")
     except urllib.error.HTTPError as ex:
         text = ex.read().decode(errors="replace")[:300]
         if ex.code == 429:
@@ -174,7 +184,8 @@ def main(argv=None):
     if args.dry_run:
         print(json.dumps([a["url"] for a in todo], ensure_ascii=False, indent=1))
         return 0
-    token = os.environ.get("GITHUB_TOKEN")
+    token = os.environ.get("TRANSLATE_API_KEY") or os.environ.get("GITHUB_TOKEN")
+    report["endpoint"] = ENDPOINT.split("/")[2]
     if not token:
         report["stopped"] = "brak GITHUB_TOKEN"
     else:
@@ -195,7 +206,10 @@ def main(argv=None):
                 i += 1
                 continue
             except RateLimited as ex:
-                report["stopped"] = f"limit zapytań GitHub Models: {str(ex)[:120]}"
+                report["stopped"] = f"limit zapytań: {str(ex)[:120]}"
+                break
+            except ServiceDown as ex:
+                report["stopped"] = f"usługa tłumaczenia nie zwraca odpowiedzi modelu: {str(ex)[:160]}"
                 break
             except Exception as ex:  # noqa: BLE001 — sieć, zły JSON, błąd serwera: paczka zostaje na kolejny przebieg
                 report["problems"].append(f"paczka od {chunk[0]['url']}: {type(ex).__name__}: {str(ex)[:160]}")
