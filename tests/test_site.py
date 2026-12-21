@@ -31,7 +31,9 @@ def copy_repo(tmp):
 
 
 def build(tmp, out, **env):
-    e = dict(os.environ, PYTHONPATH="", PROTO_TODAY=env.pop("today", "2026-12-21"), **env)
+    # testy nie dziedziczą ustawień podglądu z workflow (PREVIEW, BASE_PATH, SITE_ORIGIN, LASTMOD_WRITE)
+    base = {k: v for k, v in os.environ.items() if k not in ("PREVIEW", "BASE_PATH", "SITE_ORIGIN", "LASTMOD_WRITE", "GITHUB_SHA")}
+    e = dict(base, PYTHONPATH="", PROTO_TODAY=env.pop("today", "2026-12-21"), **env)
     r = subprocess.run([sys.executable, str(tmp / "scripts/build.py"), str(out)], env=e, capture_output=True, text=True, cwd=tmp)
     if r.returncode:
         raise SystemExit(r.stdout + r.stderr)
@@ -188,7 +190,7 @@ def main():
         bad = json.loads((tmp / "data/articles.json").read_text())
         bad[0].pop("slug")
         (tmp / "data/articles.json").write_text(json.dumps(bad, ensure_ascii=False))
-        e = dict(os.environ, PYTHONPATH="", LASTMOD_WRITE="0")
+        e = dict({k: v for k, v in os.environ.items() if k not in ("PREVIEW", "BASE_PATH", "SITE_ORIGIN")}, PYTHONPATH="", LASTMOD_WRITE="0")
         r = subprocess.run([sys.executable, str(tmp / "scripts/build.py"), str(tmp / "x")], env=e, capture_output=True, text=True)
         check("brak trwałego sluga zatrzymuje budowę", r.returncode != 0 and "slug" in (r.stdout + r.stderr))
 
