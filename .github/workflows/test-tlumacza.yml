@@ -1,5 +1,5 @@
 # Jednorazowy test rzeczywistego API GitHub Models (darmowy limit, token Actions).
-# Tłumaczy 3 teksty do osobnego pliku raportu — nie zmienia data/articles_en.json. (przebieg 4: diagnostyka curl)
+# Tłumaczy 3 teksty do osobnego pliku raportu — nie zmienia data/articles_en.json. (przebieg 5: diagnostyka action ai-inference i SDK openai)
 name: Test tłumacza (GitHub Models)
 on:
   push:
@@ -25,6 +25,29 @@ jobs:
             -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"Say OK in JSON: {\"ok\":true}"}]}' \
             | sed -E 's/(authorization|cookie|set-cookie):.*/\1: [usunięte]/I' > reports/curl-test.txt 2>&1 || true
           env | grep -i -E "^(https?_proxy|no_proxy|TRANSLATE)" | sed 's/=.*/=[ustawione]/' >> reports/curl-test.txt || true
+      - name: Diagnostyka — actions/ai-inference
+        id: ai
+        continue-on-error: true
+        uses: actions/ai-inference@v2.1.1
+        with:
+          model: openai/gpt-4o-mini
+          prompt: 'Return exactly this JSON and nothing else: {"ok": true}'
+      - name: Zapis wyniku action
+        env: { AI_OUT: "${{ steps.ai.outputs.response }}", AI_OUTCOME: "${{ steps.ai.outcome }}" }
+        run: printf 'outcome=%s\nresponse=%s\n' "$AI_OUTCOME" "$AI_OUT" > reports/ai-inference-test.txt
+      - name: Diagnostyka — SDK openai
+        continue-on-error: true
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          pip install -q openai
+          python - <<'PY' > reports/openai-sdk-test.txt 2>&1
+          import os
+          from openai import OpenAI
+          c = OpenAI(base_url="https://models.github.ai/inference", api_key=os.environ["GITHUB_TOKEN"])
+          r = c.chat.completions.with_raw_response.create(model="openai/gpt-4o-mini", messages=[{"role": "user", "content": 'Return {"ok": true}'}])
+          print("status", r.status_code, r.headers.get("content-type"))
+          print(r.text[:500])
+          PY
       - name: Tłumaczenie 3 tekstów przez GitHub Models
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
