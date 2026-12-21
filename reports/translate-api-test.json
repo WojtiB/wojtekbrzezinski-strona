@@ -26,6 +26,30 @@
    "source_hash": "0099eb7cf498",
    "source": "auto:gemini-3.5-flash-lite",
    "translated": "2026-12-21"
+  },
+  "https://www.tygodnikpowszechny.pl/jan-szuster-laureat-w-kategorii-technologia-chcialem-zeby-furtka-sama-mnie-zawolala": {
+   "title_en": "Jan Szuster. Winner in the Technology category: I wanted the gate to call me itself",
+   "lead_en": "When blind people make plans, they choose a place that each of them can find, not one they like. TOTUPOINT exists so that blind people can reach the places they really want to go.",
+   "status": "complete",
+   "source_hash": "41b1fb870999",
+   "source": "auto:gemini-3.1-flash-lite",
+   "translated": "2026-12-21"
+  },
+  "https://www.tygodnikpowszechny.pl/afera-nvidii-ile-w-polityce-trumpa-wobec-chin-zalezalo-od-huanga": {
+   "title_en": "The Nvidia scandal. How much of Trump's policy towards China depended on Huang?",
+   "lead_en": "The extramarital affair of the CEO of Nvidia – a hegemon of the processor market – with a Beijing agent is escalating into a state scandal. What role does Donald Trump play in it?",
+   "status": "complete",
+   "source_hash": "9310fafb4ab6",
+   "source": "auto:gemini-3.1-flash-lite",
+   "translated": "2026-12-21"
+  },
+  "https://www.tygodnikpowszechny.pl/fizycy-zlapali-antymaterie-chca-zrozumiec-dlaczego-istniejemy": {
+   "title_en": "Physicists have caught antimatter. They want to understand why we exist",
+   "lead_en": "Physicists have learned how to contain antimatter particles for months. They want to examine them and explain why anything remained after the Big Bang from which the world could have been formed.",
+   "status": "complete",
+   "source_hash": "9a84c3d85e39",
+   "source": "auto:gemini-3.1-flash-lite",
+   "translated": "2026-12-21"
   }
  }
 }
