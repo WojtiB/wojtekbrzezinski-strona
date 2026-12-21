@@ -30,8 +30,8 @@
   if (!A || !window.ARTICLES) return;
   var L = A.getAttribute('data-lang');
   var T = {
-    pl: { undated: 'Bez daty', shown: 'Pokazano {n} z {m}', none: 'Brak tekstów spełniających te kryteria.', co: 'współautorstwo: ', guest: 'gość: ', podcast: 'Podcast' },
-    en: { undated: 'Undated', shown: 'Showing {n} of {m}', none: 'No pieces match these filters.', co: 'with ', guest: 'guest: ', podcast: 'Podcast' }
+    pl: { undated: 'Bez daty', shown: 'Pokazano {n} z {m}', none: 'Brak tekstów spełniających te kryteria.', co: 'współautorstwo: ', iv: 'rozmówca: ', ivs: 'rozmówcy: ', guest: 'gość: ', podcast: 'Podcast' },
+    en: { undated: 'Undated', shown: 'Showing {n} of {m}', none: 'No pieces match these filters.', co: 'with ', iv: 'interviewee: ', ivs: 'interviewees: ', guest: 'guest: ', podcast: 'Podcast' }
   }[L];
   var TOP = window.TOPICS, MONTHS = window.MONTHS, DIR = window.PIECE_DIR;
   var KEYS = ['q', 'topic', 'year', 'outlet', 'kind', 'co', 'lang'];
@@ -73,7 +73,7 @@
     var langAttr = L === 'en' ? ' lang="pl"' : '';
     var trl = (L === 'en' && a.title_en) ? '<span class="title-tr">' + esc(a.title_en) + '</span>' : '';
     var o = [esc(a.outlet)]; if (a.date) o.push(fmt(a.date));
-    var who = a.co.length ? '<br>' + T.co + esc(a.co.join(', ')) : (a.guests.length ? '<br>' + T.guest + esc(a.guests.join(', ')) : '');
+    var who = (a.co.length ? '<br>' + T.co + esc(a.co.join(', ')) : '') + ((a.iv || []).length ? '<br>' + (a.iv.length > 1 ? T.ivs : T.iv) + esc(a.iv.join(', ')) : '') + (a.guests.length ? '<br>' + T.guest + esc(a.guests.join(', ')) : '');
     var tags = (a.kind === 'podcast' ? [T.podcast] : []).concat(a.topics.map(function (t) { return TOP[t]; }));
     var inPl = L === 'en' && a.lang === 'pl' ? '<span class="lang">In Polish</span>' : '';
     return '<div class="arow"><div><a class="t" href="' + DIR + a.slug + '.html"' + langAttr + '>' + esc(title) + '</a>' + trl + inPl +

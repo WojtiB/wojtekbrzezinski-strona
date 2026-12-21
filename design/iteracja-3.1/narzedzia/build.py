@@ -35,6 +35,9 @@ books, translations = C('books.yml', []), C('translations.yml', [])
 teaching, research, talks = C('teaching.yml', {}), C('research.yml', {}), C('talks.yml', [])
 experience, awards, fellowships = C('experience.yml', []), C('awards.yml', []), C('fellowships.yml', [])
 media, outlets, overrides = C('media.yml', {}), C('outlets.yml', []), C('overrides.yml', {})
+# Angielskie tytuły i streszczenia (tłumaczenia leadów) — data/articles_en.json; overrides.yml ma pierwszeństwo.
+_en_path = os.path.join(REPO, 'data', 'articles_en.json')
+EN = json.load(open(_en_path, encoding='utf-8')).get('items', {}) if os.path.exists(_en_path) else {}
 with open(os.path.join(REPO, 'data', 'articles.json'), encoding='utf-8') as f:
     raw = json.load(f)
 
@@ -160,7 +163,7 @@ for a in raw:
     series = a.get('series') or (m.group(1) if m else ('WybierAI: algorytmy demokracji' if title.startswith('Algorytmy demokracji 2023') else ''))
     ARTS.append({
         'slug': slug, 'url': a['url'], 'title': title, 'display_title': re.sub(r'^Miłego antropocenu! \(#\d+\)\s*', '', re.sub(r'\s*\[Miłego antropocenu! #\d+\]\s*$', '', title)),
-        'title_en': ov.get('title_en', ''), 'summary_en': ov.get('lead_en', ''), 'lead': a.get('lead') or '',
+        'title_en': ov.get('title_en') or EN.get(a['url'], {}).get('title_en', ''), 'summary_en': ov.get('lead_en') or EN.get(a['url'], {}).get('lead_en', ''), 'lead': a.get('lead') or '',
         'outlet': a.get('outlet', ''), 'date': (a.get('date') or '')[:10], 'kind': kind, 'topics': ov.get('topics', a.get('topics') or topics_for(title + ' ' + (a.get('lead') or ''))),
         'coauthors': coauthors, 'guests': guests, 'interviewees': interviewees,
         'series': series, 'episode': a.get('episode') or (int(m.group(2)) if m else None), 'lang': a.get('lang') or 'pl',
@@ -170,6 +173,9 @@ for a in raw:
 dated = sorted([x for x in ARTS if x['date']], key=lambda x: x['date'], reverse=True)
 undated = [x for x in ARTS if not x['date']]
 ARTS = dated + undated
+if os.environ.get('DUMP_ARTS'):
+    json.dump([{'url': a['url'], 'title': a['display_title'], 'lead': a['lead']} for a in ARTS], open(os.environ['DUMP_ARTS'], 'w'), ensure_ascii=False, indent=0)
+    sys.exit(0)
 
 
 def art_title(a, link=True, cls='t'):
@@ -426,7 +432,7 @@ def p_writing():
         f'<li><button type="button" data-topic="{k}" aria-pressed="false">{topic(k)}</button></li>' for k in used_topics)
     sec = [o for o in outlets if o.get('listing') == 'secondary' and o.get('verified', True)]
     opt = lambda vals, names=None: ''.join(f'<option value="{e(v)}">{e(names.get(v, v) if names else v)}</option>' for v in vals)
-    lang_opts = '' if LANG == 'pl' else '<label class="field">Language<select id="f-lang"><option value="">all</option><option value="en">with English summary</option></select></label>'
+    lang_opts = ''
     body = head(t('Teksty', 'Writing'), tr(pages['writing_intro'])) + f'''
 <section class="wrap section" id="archive" data-lang="{LANG}" style="margin-top:40px">
 <form class="filters" role="search" onsubmit="return false">
@@ -732,7 +738,7 @@ def main():
             write(f'{L}/{SUBDIR["series"][i]}/{s["slug"]}.html', p_series(s))
         # dane archiwum dla JS
         js = [{'slug': a['slug'], 'title': a['display_title'], 'title_en': a['title_en'], 'outlet': a['outlet'], 'date': a['date'], 'kind': a['kind'],
-               'topics': a['topics'], 'co': a['coauthors'], 'guests': a['guests'], 'lang': a['lang'], 'series': a['series']} for a in ARTS]
+               'topics': a['topics'], 'co': a['coauthors'], 'iv': a['interviewees'], 'guests': a['guests'], 'lang': a['lang'], 'series': a['series']} for a in ARTS]
         write(f'teksty-{L}.js', f'window.ARTICLES={json.dumps(js, ensure_ascii=False)};window.PIECE_DIR="{SUBDIR["piece"][i]}/";')
     # biogramy do pobrania
     for kind in ('short', 'long'):
