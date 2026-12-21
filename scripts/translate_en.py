@@ -71,7 +71,7 @@ def call(items, model, token):
             try:
                 body = json.loads(raw)
             except json.JSONDecodeError:
-                raise ValueError(f"odpowiedź API nie jest JSON (HTTP {r.status}, {r.headers.get('Content-Type')}): {raw[:200]!r}")
+                raise ValueError(f"odpowiedź API nie jest JSON (HTTP {r.status}, {r.headers.get('Content-Type')}, adres {r.geturl()}): {raw[:200]!r}")
     except urllib.error.HTTPError as ex:
         text = ex.read().decode(errors="replace")[:300]
         if ex.code == 429:

@@ -1,5 +1,5 @@
 # Jednorazowy test rzeczywistego API GitHub Models (darmowy limit, token Actions).
-# Tłumaczy 3 teksty do osobnego pliku raportu — nie zmienia data/articles_en.json. (przebieg 3)
+# Tłumaczy 3 teksty do osobnego pliku raportu — nie zmienia data/articles_en.json. (przebieg 4: diagnostyka curl)
 name: Test tłumacza (GitHub Models)
 on:
   push:
@@ -15,6 +15,16 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
+      - name: Diagnostyka — bezpośrednie zapytanie curl
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          mkdir -p reports
+          curl -sS -i -X POST "https://models.github.ai/inference/chat/completions" \
+            -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" \
+            -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" \
+            -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"Say OK in JSON: {\"ok\":true}"}]}' \
+            | sed -E 's/(authorization|cookie|set-cookie):.*/\1: [usunięte]/I' > reports/curl-test.txt 2>&1 || true
+          env | grep -i -E "^(https?_proxy|no_proxy|TRANSLATE)" | sed 's/=.*/=[ustawione]/' >> reports/curl-test.txt || true
       - name: Tłumaczenie 3 tekstów przez GitHub Models
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
