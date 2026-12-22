@@ -35,6 +35,10 @@ SITE_ORIGIN = os.environ.get('SITE_ORIGIN', 'https://wojtekbrzezinski.pl').rstri
 BASE = '/' + os.environ.get('BASE_PATH', '/').strip('/') + '/'
 BASE = '/' if BASE == '//' else BASE
 PREVIEW = os.environ.get('PREVIEW') == '1'
+# Licznik odwiedzin GoatCounter (bez cookies) — tylko w wersji produkcyjnej.
+GOATCOUNTER = os.environ.get('GOATCOUNTER', 'wojtekbrzezinski')
+ANALYTICS = ('' if PREVIEW or not GOATCOUNTER else
+             f'\n<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
 TODAY = dt.date.today() if os.environ.get('PROTO_TODAY') is None else dt.date.fromisoformat(os.environ['PROTO_TODAY'])
 NOW_PAST_DAYS = 45      # jak długo minione wystąpienie zostaje w „Teraz i wkrótce”
 NOW_PAST_MAX = 2        # najwyżej tyle minionych wystąpień
@@ -366,7 +370,7 @@ def page(key, title, body, desc='', slug=None, alt=None, ld=None, image=None, og
 </div>
 <p class="bottom">© {TODAY.year} Wojciech Brzeziński</p>
 </div></footer>
-<script src="{BASE}app.js" defer></script>
+<script src="{BASE}app.js" defer></script>{ANALYTICS}
 </body>
 </html>
 '''
