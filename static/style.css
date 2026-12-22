@@ -357,3 +357,5 @@ h4 { font: 600 15px/1.4 var(--sans); }
 .doc-figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .doc-figure figcaption { margin-top: var(--s2); }
 .doc-pair { align-items: start; }
+.talk-photo { margin: var(--s3) 0 var(--s1); max-width: 360px; }
+.talk-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }

@@ -54,6 +54,7 @@
   event: { pl: "Central Square Theater (rozmowa po spektaklu)", en: "Central Square Theater" }
   place: { pl: "Cambridge (Massachusetts)", en: "Cambridge, MA" }
   role: { pl: "uczestnik dyskusji", en: "panellist" }
+  photo: dok-ada-teatr.jpg
 - date: 2018-12-20
   type: panel
   title: { pl: "Panel o komunikacji naukowej", en: "Panel on science communication" }

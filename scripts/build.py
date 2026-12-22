@@ -400,8 +400,8 @@ def entry(label, title_html, meta=''):
     return f'<div class="entry"><p class="label">{label}</p>{title_html}' + (f'<p class="meta">{meta}</p>' if meta else '') + '</div>'
 
 
-def dated_row(d, title_html, meta='', right=''):
-    return f'<div class="dated"><span class="d">{d}</span><div>{title_html}' + (f'<p class="meta">{meta}</p>' if meta else '') + f'</div><span class="o">{right}</span></div>'
+def dated_row(d, title_html, meta='', right='', after=''):
+    return f'<div class="dated"><span class="d">{d}</span><div>{title_html}' + (f'<p class="meta">{meta}</p>' if meta else '') + after + f'</div><span class="o">{right}</span></div>'
 
 
 def on_page(items):
@@ -740,8 +740,11 @@ def p_speaking():
     up_, past = [], []
     for x in sorted(talks, key=lambda x: talk_date(x)[0], reverse=True):
         d, ds = talk_date(x)
-        row = dated_row(ds, f'<span class="t">{e(tr(x["title"]))}</span>', ' · '.join(v for v in [e(tr(x['event'])), e(tr(x['place'])), e(tr(x.get('role', '')))] if v),
-                        f'<a class="more" href="#nagrania">{t("Nagranie", "Recording")} →</a>' if x.get('video') else '')
+        meta = ' · '.join(v for v in [e(tr(x['event'])), e(tr(x['place'])), e(tr(x.get('role', '')))] if v)
+        ph = (f'<figure class="talk-photo"><img src="{A(x["photo"])}" alt="{t("Wojciech Brzeziński podczas wydarzenia", "Wojciech Brzeziński at the event")}: {e(tr(x["title"]))}" '
+              f'width="1204" height="903" loading="lazy"></figure>') if x.get('photo') else ''
+        row = dated_row(ds, f'<span class="t">{e(tr(x["title"]))}</span>', meta,
+                        f'<a class="more" href="#nagrania">{t("Nagranie", "Recording")} →</a>' if x.get('video') else '', ph)
         (up_ if d >= TODAY else past).append(row)
     videos = ''.join(f'''<div class="cols-2 video-row"><a class="video" href="{e(x['url'])}"><img src="https://img.youtube.com/vi/{e(x["video"])}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play" aria-hidden="true"></span></a>
 <div><p class="label">{talk_date(x)[1]}</p><h3 style="margin-top:6px">{e(tr(x['title']))}</h3><p class="meta">{e(tr(x['event']))} · {e(tr(x['place']))}{'' if LANG == 'pl' else ' · <span class="lang">In Polish</span>'}</p>
