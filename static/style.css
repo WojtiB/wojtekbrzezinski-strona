@@ -306,7 +306,7 @@ h4 { font: 600 15px/1.4 var(--sans); }
 .identity { aspect-ratio: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; }
 .identity .serif { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.02; margin: 0; color: var(--on-dark); }
 .series-title { font-size: 32px; margin-top: 6px; }
-.contact-mail { font-size: clamp(26px, 3.4vw, 40px); margin: 0; }
+.contact-mail { font-size: clamp(26px, 3.4vw, 40px); margin: var(--s6) 0 0; }
 .contact-mail a { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .contact-mail a:hover { color: var(--accent); }
 .link-list.plain { list-style: none; padding: 0; margin: 0; }

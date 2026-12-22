@@ -838,10 +838,10 @@ def p_contact():
              (U('science', 'wspolpraca'), t('Partnerzy badawczy', 'Research partners'), t('Zainteresowania i współpraca naukowa', 'Research interests and collaboration'))]
     grid = '<div class="cols-2 contact-links">' + ''.join(f'<div class="rule-top"><p class="label">{a}</p><p class="small" style="margin:6px 0 0"><a class="link" href="{h}">{b}</a></p></div>' for h, a, b in links) + '</div>'
     elsewhere = ''.join(f'<li><a href="{e(l["url"])}">{e(l["label"])}</a></li>' for l in site['links'])
-    body = head(t('Kontakt', 'Contact'), tr(pages['contact']), photo=('portret-jasne-tlo.jpg', '46% 30%')) + f'''
-<div class="wrap section" style="margin-top:32px"><div class="side-layout"><div>
-<p class="serif contact-mail"><a href="mailto:{site['email']}">{site['email']}</a></p>
-<div style="margin-top:48px">{grid}</div></div>
+    mail = f'<p class="serif contact-mail"><a href="mailto:{site["email"]}">{site["email"]}</a></p>'
+    body = head(t('Kontakt', 'Contact'), tr(pages['contact']), photo=('portret-jasne-tlo.jpg', '46% 30%'), extra=mail) + f'''
+<div class="wrap section"><div class="side-layout"><div>
+<div>{grid}</div></div>
 <aside><p class="label">{t('Gdzie indziej', 'Elsewhere')}</p><ul class="link-list plain" style="margin-top:8px;line-height:2.1">{elsewhere}</ul></aside></div></div>'''
     return page('contact', t('Kontakt', 'Contact'), body)
 
