@@ -351,3 +351,9 @@ h4 { font: 600 15px/1.4 var(--sans); }
 
 /* tłumaczenie tytułu w wersji EN — dopisek pod oryginałem */
 .title-tr { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; font-style: italic; }
+
+/* zdjęcia dokumentalne */
+.doc-figure { margin: 0; }
+.doc-figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.doc-figure figcaption { margin-top: var(--s2); }
+.doc-pair { align-items: start; }

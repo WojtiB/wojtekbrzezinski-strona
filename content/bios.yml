@@ -34,6 +34,18 @@ photos:
   - file: portret-ciemne-tlo.jpg
     caption: { pl: ciemne tło, en: dark background }
     credit: ""
+# Zdjęcia dokumentalne na podstronach (nie trafiają do materiałów prasowych do pobrania).
+# credit puste = brak podpisu autora (zdjęcia własne lub autor do potwierdzenia).
+documentary:
+  - file: portret-kolumny.jpg
+    caption: { pl: portret przy kolumnach, en: portrait by the columns }
+    credit: ""           # autor do potwierdzenia
+  - file: dok-panel.jpg
+    caption: { pl: podczas dyskusji panelowej, en: during a panel discussion }
+    credit: ""           # autor do potwierdzenia
+  - file: dok-studio-rdc.jpg
+    caption: { pl: w studiu Radia dla Ciebie, en: in the Radio dla Ciebie studio }
+    credit: ""           # zdjęcie własne
 # Zgoda autorów zdjęć na udostępnianie do pobrania: potwierdzona (21.12.2026)
 photo_terms:
   pl: Zdjęcia można bezpłatnie wykorzystywać w materiałach dotyczących Wojciecha Brzezińskiego, z podaniem autora zdjęcia, jeśli jest wskazany.

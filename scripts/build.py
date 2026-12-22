@@ -373,7 +373,7 @@ def page(key, title, body, desc='', slug=None, alt=None, ld=None, image=None, og
 
 
 def photo_credit(f):
-    cr = next((p.get('credit') for p in bios['photos'] if p['file'] == f), '')
+    cr = next((p.get('credit') for p in bios['photos'] + (bios.get('documentary') or []) if p['file'] == f), '')
     return f'<figcaption class="meta">{t("fot.", "Photo:")} {e(cr)}</figcaption>' if cr else ''
 
 
@@ -385,7 +385,7 @@ def head(h1, lede='', crumbs=None, extra='', photo=None, label=''):
     ledes = ''.join(f'<p class="lede">{e(p.strip())}</p>' for p in str(lede or '').split('\n\n') if p.strip())
     if photo:
         return (f'<section class="page-head wrap with-photo"><div>{c}{lab}<h1>{h1}</h1>{ledes}{extra}</div>'
-                f'<figure style="margin:0"><img src="{A(photo[0])}" alt="Wojciech Brzeziński" style="aspect-ratio:4/5;object-fit:cover;object-position:{photo[1]};width:100%">'
+                f'<figure style="margin:0"><img src="{A(photo[0])}" alt="{photo[2] if len(photo) > 2 else "Wojciech Brzeziński"}" style="aspect-ratio:4/5;object-fit:cover;object-position:{photo[1]};width:100%">'
                 + photo_credit(photo[0]) + '</figure></section>')
     return f'<section class="page-head wrap">{c}{lab}<h1>{h1}</h1>{ledes}{extra}</section>'
 
@@ -692,7 +692,7 @@ def p_science():
     boards = ''.join(dated_row(e(x['period']), f'<span class="t">{e(tr(x["title"]))}</span>', e(tr(x['note']))) for x in teaching.get('training', []) if x.get('kind') != 'workshop')
     projects = ''.join(entry(e(tr(x.get('label', ''))), f'<span class="t">{e(tr(x.get("title", "")))}</span>', e(tr(x.get('note', '')))) for x in research.get('projects', []))
     pubs = ''.join(entry(e(str(x.get('year', ''))), f'<span class="t">{e(x.get("title", ""))}</span>', e(x.get('venue', ''))) for x in research.get('publications', []))
-    body = head(t('Nauka', 'Research & Teaching'), tr(sci['intro']), extra=on_page([('dydaktyka', t('Dydaktyka', 'Teaching')), ('badania', t('Zainteresowania badawcze', 'Research interests')), ('wspolpraca', t('Współpraca naukowa', 'Research collaboration'))]))
+    body = head(t('Nauka', 'Research & Teaching'), tr(sci['intro']), photo=('portret-kolumny.jpg', '50% 18%'), extra=on_page([('dydaktyka', t('Dydaktyka', 'Teaching')), ('badania', t('Zainteresowania badawcze', 'Research interests')), ('wspolpraca', t('Współpraca naukowa', 'Research collaboration'))]))
     body += section('dydaktyka', t('Dydaktyka', 'Teaching'), f'<div class="prose">{paras(tr(sci["teaching"]))}</div><div style="margin-top:24px">{courses}</div>')
     body += section('szkolenia', t('Szkolenia i warsztaty', 'Training and workshops'), training)
     body += section('rady', t('Rady i jury', 'Boards and juries'), boards)
@@ -754,7 +754,8 @@ def p_speaking():
     body += section('archiwum', t('Wcześniejsze wystąpienia', 'Past events'), ''.join(past))
     body += section('nagrania', t('Nagrania', 'Recordings'), videos)
     body += section('tematy', t('O czym opowiadam', 'Selected topics'), f'<div class="cols-2 topics-grid">{topics}</div>')
-    body += section('dla-organizatorow', t('Dla organizatorów', 'For organisers'), f'<div class="prose">{paras(tr(sp["organisers"]))}<p><a class="link" href="mailto:{site["email"]}">{site["email"]}</a></p></div>')
+    body += section('dla-organizatorow', t('Dla organizatorów', 'For organisers'), f'<div class="cols-2 doc-pair"><div class="prose">{paras(tr(sp["organisers"]))}<p><a class="link" href="mailto:{site["email"]}">{site["email"]}</a></p></div>'
+                    f'<figure class="doc-figure"><img src="{A("dok-panel.jpg")}" alt="{t("Wojciech Brzeziński podczas dyskusji panelowej", "Wojciech Brzeziński during a panel discussion")}" width="1600" height="1067" loading="lazy">{photo_credit("dok-panel.jpg")}</figure></div>')
     body += press_kit('materialy-prasowe')
     return page('speaking', t('Wystąpienia', 'Speaking'), body)
 
@@ -787,7 +788,7 @@ def p_av():
                                ' · '.join(x for x in [e(g['station']), e(tr(g.get('note', ''))), '' if LANG == 'pl' else '<span class="lang">In Polish</span>'] if x))
                      for g in sorted(media.get('guest') or [], key=lambda g: str(g['date']), reverse=True))
     tv = ''.join(dated_row(e(str(tr(x['period']))), f'<span class="t">{e(x["org"])}</span>', e(tr(x['role']))) for x in experience if x['org'] in ('Polsat News', 'TVP1', 'TVP Kraków', 'TVN'))
-    body = head(t('Audio i wideo', 'Audio & Video'), tr(pages['av_intro']))
+    body = head(t('Audio i wideo', 'Audio & Video'), tr(pages['av_intro']), photo=('dok-studio-rdc.jpg', '45% 40%', t('Wojciech Brzeziński w studiu Radia dla Ciebie', 'Wojciech Brzeziński in the Radio dla Ciebie studio')))
     body += section('cykle', t('Moje programy', 'My programmes'), f'<div class="cols-2">{cards}</div>')
     body += section('goscinnie', t('Gościnnie w mediach', 'Guest appearances'), guests)
     body += section('telewizja', t('Praca w telewizji', 'Television work'), tv)
