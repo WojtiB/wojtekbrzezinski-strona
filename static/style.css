@@ -144,7 +144,7 @@ h4 { font: 600 15px/1.4 var(--sans); }
 .crumbs { font-size: 14px; color: var(--muted); margin: 0 0 var(--s4); }
 .crumbs a { text-decoration: underline; text-underline-offset: 3px; }
 .page-head .lede { margin-top: var(--s3); }
-.page-head.with-photo { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--s7); align-items: end; }
+.page-head.with-photo { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--s7); align-items: start; }
 .on-page { font-size: 14px; color: var(--muted); margin: var(--s5) 0 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); }
 .on-page a { color: var(--accent); }
 
