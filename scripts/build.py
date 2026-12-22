@@ -790,11 +790,9 @@ def p_av():
     guests = ''.join(dated_row(fdate(str(g['date'])), f'<span class="t"><a href="{e(g["url"])}"{"" if LANG == "pl" else " lang=\"pl\""}>{e(tr(g["title"]))}</a></span>' + (f'<span class="title-tr">{e(g["about_en"])}</span>' if LANG == 'en' and g.get('about_en') else ''),
                                ' · '.join(x for x in [e(g['station']), e(tr(g.get('note', ''))), '' if LANG == 'pl' else '<span class="lang">In Polish</span>'] if x))
                      for g in sorted(media.get('guest') or [], key=lambda g: str(g['date']), reverse=True))
-    tv = ''.join(dated_row(e(str(tr(x['period']))), f'<span class="t">{e(x["org"])}</span>', e(tr(x['role']))) for x in experience if x['org'] in ('Polsat News', 'TVP1', 'TVP Kraków', 'TVN'))
     body = head(t('Audio i wideo', 'Audio & Video'), tr(pages['av_intro']), photo=('dok-studio-rdc.jpg', '45% 40%', t('Wojciech Brzeziński w studiu Radia dla Ciebie', 'Wojciech Brzeziński in the Radio dla Ciebie studio')))
     body += section('cykle', t('Moje programy', 'My programmes'), f'<div class="cols-2">{cards}</div>')
     body += section('goscinnie', t('Gościnnie w mediach', 'Guest appearances'), guests)
-    body += section('telewizja', t('Praca w telewizji', 'Television work'), tv)
     return page('av', t('Audio i wideo', 'Audio & Video'), body)
 
 
