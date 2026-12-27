@@ -9,15 +9,15 @@ courses:
     page: false
     years: ["2026/27"]
     semester: { pl: "semestr zimowy", en: "autumn semester" }
-    title: { pl: "Media a nauka", en: "Media a nauka" }
+    title: { pl: "Media a nauka", en: "Media and Science (Media a nauka)" }
     institution: { pl: Uniwersytet Jagielloński, en: Jagiellonian University }
-    unit: { pl: "dziennikarstwo, studia II stopnia", en: "journalism, second-cycle (Master's) programme" }
+    unit: { pl: "dziennikarstwo, studia II stopnia", en: "journalism, Master's programme" }
     language: { pl: polski, en: Polish }
-    format: { pl: "warsztat, 30 godzin, 5 ECTS; moja część: cztery czterogodzinne bloki", en: "workshop, 30 hours, 5 ECTS; my part: four four-hour blocks" }
+    format: { pl: "warsztat, 30 godzin, 5 ECTS; moja część: cztery czterogodzinne bloki", en: "30-hour workshop, 5 ECTS credits; I teach four sessions of four hours each" }
     co_teachers: [Tomasz Aleksandrowicz]
     desc:
       pl: Warsztaty o tym, jak pisać o nauce — z gośćmi-naukowcami, oparte m.in. na „KSJ Science Editing Handbook”.
-      en: Workshops on reporting science, with guest scientists, based in part on the KSJ Science Editing Handbook.
+      en: Workshops on science reporting with guest scientists, drawing in part on the KSJ Science Editing Handbook.
     syllabus: ""        # adres pliku sylabusa (PDF), gdy będzie publiczny
     reading:
       - { title: "KSJ Science Editing Handbook", note: { pl: "Knight Science Journalism Program, MIT", en: "Knight Science Journalism Program, MIT" } }
@@ -30,7 +30,7 @@ courses:
     institution: { pl: Uniwersytet Civitas, en: Civitas University }
     unit: { pl: "Szkoła Dziennikarstwa, studia stacjonarne w języku angielskim", en: "School of Journalism, full-time English-language programme" }
     language: { pl: angielski, en: English }
-    format: { pl: "ocena: prezentacja i zadania w trakcie semestru oraz projekt końcowy o największej wadze", en: "assessment: presentation and coursework during the semester, plus a final project carrying most of the weight" }
+    format: { pl: "ocena: prezentacja i zadania w trakcie semestru oraz projekt końcowy o największej wadze", en: "assessment: a presentation, coursework and a final project worth the largest share of the grade" }
     co_teachers: []
     desc: { pl: "", en: "" }
     syllabus: ""
@@ -45,13 +45,13 @@ courses:
   - slug: audio-storytelling
     page: false
     years: ["2025/26"]
-    title: { pl: "Warsztat audio storytellingu", en: "Warsztat audio storytellingu (audio storytelling workshop)" }
+    title: { pl: "Warsztat audio storytellingu", en: "Audio Storytelling Workshop (Warsztat audio storytellingu)" }
     institution: { pl: Uniwersytet Civitas, en: Civitas University }
     unit: { pl: "Szkoła Dziennikarstwa", en: "School of Journalism" }
   - slug: warsztat-researchu
     page: false
     years: ["2025/26"]
-    title: { pl: "Warsztat researchu", en: "Warsztat researchu (research workshop)" }
+    title: { pl: "Warsztat researchu", en: "Research Workshop (Warsztat researchu)" }
     institution: { pl: Uniwersytet Civitas, en: Civitas University }
     unit: { pl: "Szkoła Dziennikarstwa", en: "School of Journalism" }
 civitas_since: "2023"
@@ -61,9 +61,9 @@ training:
   # Warsztaty z konkretną datą wpisuj w talks.yml z type: workshop.
   - period: "2023–"
     kind: board
-    title: { pl: "Frontiers — członek rady doradczej", en: "Frontiers — Board of Advisors" }
+    title: { pl: "Frontiers — członek rady doradczej", en: "Frontiers — advisory board member" }
     note: { pl: "program rezydencji dla dziennikarzy naukowych finansowany przez ERC", en: "ERC-funded residency programme for science journalists" }
   - period: "2016–2020"
     kind: jury
-    title: { pl: "FameLab — jury półfinałów", en: "FameLab — semi-final jury" }
+    title: { pl: "FameLab — jury półfinałów", en: "FameLab — semi-final judge" }
     note: { pl: "międzynarodowy konkurs komunikacji naukowej", en: "international science communication competition" }
