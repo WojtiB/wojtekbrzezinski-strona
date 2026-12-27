@@ -526,7 +526,14 @@ def now_section():
 
 def p_about():
     exp = ''.join(dated_row(e(str(tr(x['period']))), f'<span class="t">{e(x["org"])}</span>', e(tr(x['role'])) + (f'<br>{e(tr(x["desc"]))}' if x.get('desc') else '')) for x in experience)
-    fel = ''.join(dated_row(e(x['period']), f'<span class="t">{e(tr(x["title"]))}</span>', e(tr(x['institution'])) + (f' · {e(tr(x["note"]))}' if x.get('note') else '')) for x in fellowships)
+    def fel_photo(x):
+        if not x.get('photo'):
+            return ''
+        w, h = x.get('photo_size', [1600, 1067])
+        cap = tr(x.get('photo_caption', ''))
+        return (f'<figure class="row-photo"><img src="{A(x["photo"])}" alt="Wojciech Brzeziński — {e(cap or tr(x["title"]))}" width="{w}" height="{h}" loading="lazy">'
+                + (f'<figcaption class="meta">{e(cap)}</figcaption>' if cap else '') + '</figure>')
+    fel = ''.join(dated_row(e(x['period']), f'<span class="t">{e(tr(x["title"]))}</span>', e(tr(x['institution'])) + (f' · {e(tr(x["note"]))}' if x.get('note') else ''), '', fel_photo(x)) for x in fellowships)
     aw = ''.join(dated_row(e(str(x['year'])), (f'<a class="t" href="{e(x["url"])}">{e(tr(x["title"]))}</a>' if x.get('url') else f'<span class="t">{e(tr(x["title"]))}</span>'), e(tr(x.get('note')))) for x in sorted(awards, key=lambda x: -x['year']))
     edu = ''.join(dated_row(e(x['year']), f'<span class="t">{e(tr(x["degree"]))}</span>', e(tr(x['school']))) for x in research.get('education', []))
     langs = research.get('languages', {}).get(LANG, '')
