@@ -78,6 +78,17 @@ def main():
         check("produkcja: brak noindex na stronach", not any('content="noindex, nofollow"' in h for r, h in P.items() if r != "404.html"))
         check("produkcja: brak śladów prototypu i Google Fonts", not any("Prototyp" in h or "fonts.googleapis" in h for h in P.values()))
 
+        # --- język gościnnych wystąpień
+        av_pl, av_en = P["audio-i-wideo/index.html"], P["en/audio-video/index.html"]
+        for video in ("rwkiafIyan0", "YrLRfgWqELw"):
+            url = f"https://www.youtube.com/watch?v={video}"
+            needle = f'href="{url}"'
+            pl_row = next((row for row in av_pl.split('<div class="dated">') if needle in row), "")
+            en_row = next((row for row in av_en.split('<div class="dated">') if needle in row), "")
+            check(f"TVP World {video}: PL i EN, prawidłowy język",
+                  f'{needle} lang="en"' in pl_row and "Po angielsku" in pl_row
+                  and needle in en_row and "In English" in en_row and "In Polish" not in en_row)
+
         # --- canonical i hreflang
         probs = []
         for rel, h in P.items():

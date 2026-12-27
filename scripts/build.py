@@ -805,9 +805,20 @@ def p_av():
         cards += f'''<article class="rule-top"><p class="label">{t('Podcast', 'Podcast') if s['type'] == 'podcast' else t('Telewizja', 'Television')}</p>
 <h3 class="series-title" lang="pl"><a href="{U('series', slug=s['slug'])}">{e(s['title'])}</a></h3><p class="small">{e(first)}</p><p class="meta">{' · '.join(meta)}</p>
 <p><a class="more" href="{U('series', slug=s['slug'])}">{t('Więcej o cyklu', 'About the series')} →</a></p></article>'''
-    guests = ''.join(dated_row(fdate(str(g['date'])), f'<span class="t"><a href="{e(g["url"])}"{"" if LANG == "pl" else " lang=\"pl\""}>{e(tr(g["title"]))}</a></span>' + (f'<span class="title-tr">{e(g["about_en"])}</span>' if LANG == 'en' and g.get('about_en') else ''),
-                               ' · '.join(x for x in [e(g['station']), e(tr(g.get('note', ''))), '' if LANG == 'pl' else '<span class="lang">In Polish</span>'] if x))
-                     for g in sorted(media.get('guest') or [], key=lambda g: str(g['date']), reverse=True))
+    def guest_row(g):
+        language = g.get('language', 'pl')
+        lang_attr = f' lang="{e(language)}"' if language != LANG else ''
+        if language == 'en':
+            lang_label = f'<span class="lang">{t("Po angielsku", "In English")}</span>'
+        else:
+            lang_label = '<span class="lang">In Polish</span>' if LANG == 'en' else ''
+        title = f'<span class="t"><a href="{e(g["url"])}"{lang_attr}>{e(tr(g["title"]))}</a></span>'
+        if LANG == 'en' and g.get('about_en'):
+            title += f'<span class="title-tr">{e(g["about_en"])}</span>'
+        meta = ' · '.join(x for x in [e(g['station']), e(tr(g.get('note', ''))), lang_label] if x)
+        return dated_row(fdate(str(g['date'])), title, meta)
+
+    guests = ''.join(guest_row(g) for g in sorted(media.get('guest') or [], key=lambda g: str(g['date']), reverse=True))
     body = head(t('Audio i wideo', 'Audio & Video'), tr(pages['av_intro']), photo=('dok-studio-rdc.jpg', '45% 40%', t('Wojciech Brzeziński w studiu Radia dla Ciebie', 'Wojciech Brzeziński in the Radio dla Ciebie studio')))
     body += section('cykle', t('Moje programy', 'My programmes'), f'<div class="cols-2">{cards}</div>')
     body += section('goscinnie', t('Gościnnie w mediach', 'Guest appearances'), guests)
