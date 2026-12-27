@@ -2,47 +2,48 @@
  "_meta": {
   "source": "tłumaczenie maszynowe (Claude) z polskich tytułów i leadów, 21.12.2026; do przejrzenia",
   "style": "British English",
-  "updated": "2026-12-27"
+  "updated": "2026-12-27",
+  "editorial_review": "2026-12-27: British English copy-edit of headlines and standfirsts; original URLs and source hashes retained."
  },
  "items": {
   "https://www.tygodnikpowszechny.pl/tajemnice-swiatla-jak-fizyka-rozumie-jego-falowo-czasteczkowa-nature": {
-   "title_en": "The mysteries of light: how physics understands its wave–particle nature",
-   "lead_en": "Physicist Jakub Zakrzewski: our theories describe light superbly and we can harness it for many tasks. But I'd rather not try to picture what it actually is.",
+   "title_en": "The mysteries of light: how physics makes sense of wave–particle duality",
+   "lead_en": "Physicist Jakub Zakrzewski: our theories describe light remarkably well and let us harness it for all sorts of tasks. But I'd rather not try to picture what light actually is.",
    "source_hash": "a27b8876344b",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/twoje-dane-sa-zaszyfrowane-jak-dlugo-pozostana-tajemnica": {
-   "title_en": "Your data is encrypted. How long will it stay secret?",
-   "lead_en": "Anthropic's latest announcements raise the question of how much time we have to replace the security systems our economy and privacy depend on. Artificial intelligence, of course, is behind it all.",
+   "title_en": "Your data is encrypted. How long will it remain private?",
+   "lead_en": "Anthropic's latest announcements raise a question: how much time do we have to replace the security systems on which our economy and our privacy depend? Behind it all, of course, is artificial intelligence.",
    "source_hash": "63543e7d8808",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/cyberatak-na-autopay-sztuczna-inteligencja-zmienia-metody-dzialania-hakerow": {
-   "title_en": "The cyberattack on Autopay: artificial intelligence is changing how hackers operate",
-   "lead_en": "The attack on an online payment operator is the tip of the iceberg. The use of artificial intelligence is radically changing the scale and speed of such attacks.",
+   "title_en": "The Autopay cyberattack: how AI is changing the way hackers operate",
+   "lead_en": "The attack on an online payment operator is just the tip of the iceberg. AI is radically changing the scale and speed of such attacks.",
    "source_hash": "0099eb7cf498",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/jan-szuster-laureat-w-kategorii-technologia-chcialem-zeby-furtka-sama-mnie-zawolala": {
-   "title_en": "Jan Szuster, winner in the Technology category: I wanted the gate to call out to me",
-   "lead_en": "When blind people arrange to meet, they choose a place each of them can find, not the one they like. TOTUPOINT exists so that blind people can get where they really want to go.",
+   "title_en": "Jan Szuster, technology award winner: ‘I wanted the gate itself to call me’",
+   "lead_en": "When blind people arrange to meet, they choose somewhere each of them knows how to get to, rather than somewhere they'd like to go. TOTUPOINT helps blind people get where they actually want to go.",
    "source_hash": "41b1fb870999",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/afera-nvidii-ile-w-polityce-trumpa-wobec-chin-zalezalo-od-huanga": {
-   "title_en": "The Nvidia affair: how much of Trump's China policy depended on Jensen Huang?",
+   "title_en": "The Nvidia scandal: how much did Trump's China policy depend on Jensen Huang?",
    "lead_en": "An extramarital affair between the head of Nvidia, the dominant force in the chip market, and an agent working for Beijing is turning into a state scandal. What role does Donald Trump play in it?",
    "source_hash": "9310fafb4ab6",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/fizycy-zlapali-antymaterie-chca-zrozumiec-dlaczego-istniejemy": {
    "title_en": "Physicists have trapped antimatter. They want to understand why we exist",
-   "lead_en": "Physicists have learned to hold antimatter particles for months. They want to study them and explain why anything was left after the Big Bang from which the world could form.",
+   "lead_en": "Physicists can now trap antimatter particles for months. They hope to study them and find out why, after the Big Bang, anything was left from which our world could form.",
    "source_hash": "9a84c3d85e39",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/samotnosc-dzieci-w-sieci-jak-radykalizuje-sie-polska-mlodziez-i-kto-ja-wykorzystuje": {
-   "title_en": "Lonely children online: how Polish teenagers are radicalised, and who exploits them",
+   "title_en": "Loneliness online: how young Poles become radicalised and who exploits them",
    "lead_en": "Despite procedures and knowledge about youth radicalisation, the state failed to contain the panic on \"Bloody Friday\". The way the problem was handled is a recipe for another tragedy.",
    "source_hash": "00f9a00f3009",
    "status": "complete"
@@ -60,7 +61,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/co-w-razie-konfliktu-zbrojnego-decydujaca-bedzie-odpornosc-polskiego-spoleczenstwa": {
-   "title_en": "What if there is armed conflict? The resilience of Polish society will be decisive",
+   "title_en": "What if war breaks out? The resilience of Polish society will be crucial",
    "lead_en": "Russia's hybrid war is, in a sense, total war: every target is considered fair game. We are not ready for it. It is time to wake up both ourselves and the state.",
    "source_hash": "b0c8b9903689",
    "status": "complete"
@@ -72,38 +73,38 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/cyfrowa-kolonizacja-jak-big-techy-staly-sie-nowymi-imperiami": {
-   "title_en": "Digital colonisation: how Big Tech became the new empires",
+   "title_en": "Digital colonisation: the rise of Big Tech's empires",
    "lead_en": "Google, Amazon, Meta and Microsoft started out with convenient services. Today entire states depend on their servers, cables and decisions.",
    "source_hash": "f28f2a879451",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/wyciekly-dane-medyczne-polowy-polakow-kto-ponosi-odpowiedzialnosc": {
-   "title_en": "The medical records of half of Poland have leaked. Who is responsible?",
+   "title_en": "Medical data on half of Poland's population has been leaked. Who is responsible?",
    "lead_en": "The leak of data on half of Poland's population should be investigated as meticulously as an air crash — not just to find those to blame, but above all to establish which procedures and institutions failed.",
    "source_hash": "c2cfe756bade",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/perseidy-2026-deszcz-meteorow-spadnie-w-wyjatkowych-okolicznosciach": {
-   "title_en": "The Perseids: this year's meteor shower comes in exceptional circumstances",
+   "title_en": "The Perseids: what makes this year's meteor shower unusual?",
    "lead_en": "This year's Perseids could be unusually spectacular. It is worth looking up: in a few years the night sky may look different.",
    "source_hash": "39ca638e75eb",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/szturm-na-ceute-kto-stoi-za-kampania-dezinformacyjna-wobec-migrantow": {
-   "title_en": "The storming of Ceuta: who is behind the disinformation campaign targeting migrants",
+   "title_en": "The storming of Ceuta: who is behind the disinformation campaign targeting migrants?",
    "lead_en": "The crisis in Ceuta exposed the opportunism of EU leaders and showed that migration pressure is an effective tool of political blackmail.",
    "source_hash": "e6fe04da4b96",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/pozary-w-europie-kontynent-bedzie-plonac-coraz-czesciej": {
-   "title_en": "Wildfires in Europe: the continent will burn more and more often",
-   "lead_en": "Europe now has ideal conditions for megafires: a wet spring followed by drought and then heatwaves. France and Spain have suffered most, but the fires are gaining strength in many countries.",
+   "title_en": "Wildfires in Europe: the continent will burn ever more frequently",
+   "lead_en": "Europe now has ideal conditions for megafires: a wet spring followed by drought and then heatwaves. France and Spain have suffered most, but the fires are intensifying in many countries.",
    "source_hash": "cce9f7048bec",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/ptasia-grypa-nie-ma-juz-granic-jeden-chory-wydrzyk-domknal-mape": {
-   "title_en": "Bird flu knows no borders. One sick skua completed the map",
-   "lead_en": "Australia is no longer a continent free of H5N1. The avian flu virus is killing hundreds of species, but it still spreads poorly between humans.",
+   "title_en": "Bird flu knows no borders. One sick skua filled in the last gap on the map",
+   "lead_en": "Australia is no longer free of H5N1. The bird flu virus is killing hundreds of species, although it still struggles to spread from person to person.",
    "source_hash": "1e04113e85b9",
    "status": "complete"
   },
@@ -115,19 +116,19 @@
   },
   "https://www.tygodnikpowszechny.pl/co-wiemy-o-religii-na-ziemiach-polskich-przed-jezusem-i-perunem": {
    "title_en": "What we know about religion in what is now Poland before Jesus and Perun",
-   "lead_en": "Various religions were practised on Polish lands thousands of years before Perun's first thunderclap. Their oldest forms may have come from the area of Greece.",
+   "lead_en": "People living in what is now Poland practised various religions thousands of years before Perun's first thunderclap. The oldest of these may have originated in what is now Greece.",
    "source_hash": "d7541b5387e5",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/trump-rusza-po-ksiezyc-chce-tam-postawic-baze-ale-ma-problem-z-rakietami-193747": {
-   "title_en": "Trump goes for the Moon. He wants a base there, but has a rocket problem",
+   "title_en": "Trump wants a Moon base. But he has a rocket problem",
    "lead_en": "A huge explosion in Florida may delay NASA's even bigger plans. The Americans intend to build a lunar base the size of a small town. But without new rockets there will be no colony.",
    "source_hash": "d0a504b04dee",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/tajna-misja-kosmitow-jak-ufo-dzieli-ameryke": {
    "title_en": "The aliens' secret mission: how UFOs divide America",
-   "lead_en": "The US government keeps declassifying documents about UFO investigations. Fans of little green men are disappointed, but psychologists, sociologists and researchers of political emotion have been handed first-rate material.",
+   "lead_en": "The US government continues to declassify documents from its UFO investigations. Fans of little green men are disappointed, but psychologists, sociologists and researchers studying political emotions have been handed a wealth of material.",
    "source_hash": "e9f082eab21f",
    "status": "complete"
   },
@@ -144,38 +145,38 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/komandos-znal-tajna-operacje-i-wygral-fortune-czy-jeden-193475": {
-   "title_en": "A commando knew about a secret operation and won a fortune. Is he the only one?",
+   "title_en": "A commando knew about a secret operation and won a fortune. Was he the only one?",
    "lead_en": "An American commando allegedly used classified information to make more than 400,000 dollars. But in the US this appears to be only the tip of the iceberg.",
    "source_hash": "03acb7d960fc",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/program-artemis-wchodzi-w-faze-zalogowa-dlaczego-amerykanie-chca-wrocic-na-ksiezyc-193266": {
-   "title_en": "The Artemis programme enters its crewed phase. Why do the Americans want to return to the Moon?",
-   "lead_en": "The Artemis II mission will test whether NASA can safely take astronauts to the vicinity of the Moon. It is the first step in the new US plan to build a permanent lunar base.",
+   "title_en": "Artemis moves on to crewed missions. Why does America want to return to the Moon?",
+   "lead_en": "The Artemis II mission will test whether NASA can safely take astronauts to the vicinity of the Moon. It is the first step in America's new plan to build a permanent lunar base.",
    "source_hash": "ce10bfb5fe38",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/zanim-trafimy-do-lekarza-pytamy-ai-kiedy-doktor-chat-nie-wystarczy": {
    "title_en": "Before we see a doctor, we ask AI. When \"Doctor Chat\" is not enough",
-   "lead_en": "Millions of people ask chatbots about their health before they ask a doctor. AI diagnoses ever faster and errs ever less often, and the digital health sector is attracting billions of dollars.",
+   "lead_en": "Millions of people ask chatbots about their health before consulting a doctor. AI is making diagnoses faster and with fewer errors, and the digital health sector is attracting billions of dollars.",
    "source_hash": "8f95a8d2d87b",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/jak-pytac-doktora-chata-o-zdrowie-i-nie-zrobic-sobie-krzywdy": {
    "title_en": "How to ask \"Doctor Chat\" about your health without harming yourself",
-   "lead_en": "An AI chatbot can help you understand symptoms and prepare for a visit to the doctor, but only if you use it consciously. These rules help avoid mistakes and a false sense of security.",
+   "lead_en": "An AI chatbot can help you make sense of symptoms and prepare for a doctor's appointment, provided you use it carefully. These guidelines can help you avoid mistakes and false reassurance.",
    "source_hash": "4aa3d50ddaaa",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/mesjasz-z-doliny-krzemowej-kim-jest-peter-thiel-i-czemu-miesza-religie-z-biznesem": {
-   "title_en": "The messiah of Silicon Valley: who Peter Thiel is and why he mixes religion with business",
+   "title_en": "Silicon Valley's messiah: who is Peter Thiel and why does he mix religion with business?",
    "lead_en": "Peter Thiel is a Silicon Valley billionaire and the spiritual patron of America's elites. He warns of the end of the world while building real power.",
    "source_hash": "91494341eb64",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/grenlandzki-interes-sponsorow-trumpa-wzgledy-bezpieczenstwa-tylko-dekoracja-192674": {
    "title_en": "Trump's backers and their Greenland interests: security is just window dressing",
-   "lead_en": "The announced compromise on the presence of US troops in Greenland has not ended the excitement around the island. When it is unclear what something is about, it is often about money. The trail leads to Trump's campaign donors and his family.",
+   "lead_en": "The announced compromise on the US military presence in Greenland has done little to quell the furore over the island. When the reasons for something aren't clear, money is often involved. The trail leads to Trump's campaign donors and his family.",
    "source_hash": "72685d1e3057",
    "status": "complete"
   },
@@ -186,26 +187,26 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/epoka-youtubea-jak-krotkie-filmy-zmienily-swiat-i-nas-samych": {
-   "title_en": "The YouTube era: how short videos changed the world and ourselves",
-   "lead_en": "In the competition for reach and attention, what counts is not competence or credibility but the ability to fit the logic of the algorithm. And it will get worse: AI is being trained on YouTube videos.",
+   "title_en": "The YouTube era: how short videos changed the world and changed us",
+   "lead_en": "In the competition for reach and attention, what counts is the ability to play to the algorithm, rather than competence or credibility. And things are set to get worse: AI is being trained on YouTube videos.",
    "source_hash": "f29aea26f568",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/media-spolecznosciowe-trudno-sie-nie-zdenerwowac-192437": {
-   "title_en": "Social media: hard not to get angry",
+   "title_en": "Social media: why it's so hard not to get angry",
    "lead_en": "Australia is introducing one of the world's strictest bans on social media use by minors. At the same time, \"rage bait\" has been named word of the year. What does this say about our relationship with the internet?",
    "source_hash": "cf89bdf119da",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/powinnismy-docenic-nasze-ciala-homo-sapiens-udany-projekt-ewolucji-192341": {
-   "title_en": "We should appreciate our bodies. Homo sapiens is a successful product of evolution",
+   "title_en": "Give your body some credit: Homo sapiens is an evolutionary success story",
    "lead_en": "Juan Luis Arsuaga, anthropologist and author of a book on the human body as a masterpiece of seven million years of evolution: our bodies are perfectly adapted. We just sometimes forget what for.",
    "source_hash": "b8bdda5ffab8",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/pierwszych-piec-polskich-satelitow-jest-juz-na-orbicie-czym-sie-beda-zajmowac-192375": {
    "title_en": "Poland's first five satellites are in orbit. What will they do?",
-   "lead_en": "Our satellites prove that Polish industry is already doing extremely well in space. The state is doing somewhat worse: apart from the defence ministry, it is at odds with using satellite technology.",
+   "lead_en": "Our satellites prove that Polish industry is already doing extremely well in space. The Polish state is faring less well: outside the defence ministry, it struggles to put satellite technology to use.",
    "source_hash": "852074146e14",
    "status": "complete"
   },
@@ -246,13 +247,13 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/kosmiczne-rzemioslo-czym-polska-blyszczy-na-orbicie-191567": {
-   "title_en": "Space craftsmanship: where Poland shines in orbit",
-   "lead_en": "Poland has become an important part of the European space sector. We have our own astronaut, our own satellites and our own technology champions. And this is only the beginning.",
+   "title_en": "The craft of spaceflight: where Poland shines in orbit",
+   "lead_en": "Poland has become an important player in the European space sector. We have our own astronaut, satellites and leading technology companies. And this is only the beginning.",
    "source_hash": "0635a070c254",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/krystaliczna-klatka-na-czastki-nobel-z-chemii-za-nowatorskie-materialy-191918": {
-   "title_en": "A crystal cage for molecules: the chemistry Nobel for innovative materials",
+   "title_en": "Molecular cages: the Nobel Prize in Chemistry honours pioneering materials",
    "lead_en": "Susumu Kitagawa of Japan and Americans Richard Robson and Omar M. Yaghi have won the Nobel Prize in Chemistry for creating materials that can absorb, store and release molecules.",
    "source_hash": "7a803822dce9",
    "status": "complete"
@@ -264,7 +265,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/czy-polska-powinna-wydac-niemcom-podejrzanego-o-wysadzenie-nord-stream-191901": {
-   "title_en": "Should Poland hand over to Germany a man suspected of blowing up Nord Stream?",
+   "title_en": "Should Poland extradite a Nord Stream bombing suspect to Germany?",
    "lead_en": "The lawyer for Volodymyr Z. argues that since Ukraine is at war with Russia, and Nord Stream belongs to a Russian company that finances the war, no Ukrainian should be tried for blowing up the pipeline.",
    "source_hash": "faad7f331525",
    "status": "complete"
@@ -288,8 +289,8 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/linia-frontu-z-rosja-idzie-przez-nasze-glowy-jak-zachowac-odpornosc-w-obliczu-prowokacji-191718": {
-   "title_en": "The front line with Russia runs through our heads. How to stay resilient in the face of provocation",
-   "lead_en": "Security expert Paulina Piasecka: in response to Russia's provocations, we must build society's resilience to the panic it is trying to sow.",
+   "title_en": "The front line with Russia runs through our minds. How can we withstand provocation?",
+   "lead_en": "Security expert Paulina Piasecka: to withstand Russia's provocations, we need to make our society more resilient to the panic Moscow is trying to spread.",
    "source_hash": "82aa760e4d0e",
    "status": "complete"
   },
@@ -306,8 +307,8 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/krajobraz-po-ukrainskim-wecie-czego-nie-mowia-zapatrzeni-w-sondaze-politycy-191601": {
-   "title_en": "After the Ukrainian veto: what poll-watching politicians are not saying",
-   "lead_en": "The president's veto of the amendment to the special law on aid for Ukrainians triggered a wave of comment in which Poles' fears and prejudices mixed with Kremlin propaganda. Facts and data? Nobody bothers with them.",
+   "title_en": "After the veto on aid for Ukrainians: what poll-obsessed politicians aren't telling us",
+   "lead_en": "The president's veto of an amendment to the special law on aid for Ukrainians prompted a wave of commentary mixing Polish fears and prejudices with Kremlin propaganda. Facts and figures? Nobody seems to bother with them.",
    "source_hash": "046120fc014e",
    "status": "complete"
   },
@@ -348,32 +349,32 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/pozary-czy-podpalenia-najrozsadniej-jest-wstrzymac-sie-z-szybkimi-ocenami-191184": {
-   "title_en": "Fires or arson? It is wisest to hold off on quick judgements",
-   "lead_en": "Yes, last year's proven arson attacks, such as the one at a Warsaw shopping centre, show that the Kremlin is waging a hybrid war against Poland. Spreading fear is part of that war, so we should not add fuel to the fire ourselves.",
+   "title_en": "Accidental fires or arson? Why we shouldn't rush to judgement",
+   "lead_en": "Last year's confirmed arson attacks, including the one at a Warsaw shopping centre, do show that the Kremlin is waging a hybrid war against Poland. Spreading fear is part of that war. We shouldn't add fuel to the fire ourselves.",
    "source_hash": "5cad06762945",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/ai-ma-zapewnic-bliskosc-przyjazn-i-milosc-cyfrowa-utopia-czy-zagrozenie-tematy-tygodnika": {
-   "title_en": "AI is meant to provide closeness, friendship and love. Digital utopia or threat?",
-   "lead_en": "Artificial intelligence is no longer meant merely to answer our questions. Big tech companies promise a world in which it will give us closeness, understanding, care, friendship and even love.",
+   "title_en": "AI promises intimacy, friendship and love. Digital utopia or threat?",
+   "lead_en": "AI is no longer meant simply to answer our questions. Big tech companies promise a world in which it will offer intimacy, understanding, care, friendship and even love.",
    "source_hash": "0a4f662406f9",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/bezpieczne-cyberwakacje-191015": {
    "title_en": "A cyber-safe holiday",
-   "lead_en": "Can't wait for your holiday? Neither can cybercriminals. For us it is a chance to relax; for them, a chance of quick cash.",
+   "lead_en": "Can't wait for your holiday? Neither can cybercriminals. For us, it's a chance to relax; for them, a chance to make easy money.",
    "source_hash": "0cfa18a26413",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/rozwoj-sztucznej-inteligencji-wrozy-koniec-czlowieczenstwa-jakie-znamy-191094": {
-   "title_en": "The development of artificial intelligence spells the end of humanity as we know it",
+   "title_en": "The advance of AI spells the end of humanity as we know it",
    "lead_en": "Vincent F. Hendricks: AI will make us even lonelier. We are also on the road to techno-feudalism.",
    "source_hash": "089a032f65d5",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/przewroty-dzieja-sie-nie-tylko-w-szkolach-191133": {
    "title_en": "Revolutions don't only happen in schools",
-   "lead_en": "In a library in Rawicz, an art gallery in Krosno, a training room full of midwives: wherever education stops being a formula and becomes a relationship, courage and shared action. We talk to three women who every day overturn traditional ideas of where and how people can learn.",
+   "lead_en": "A library in Rawicz, an art gallery in Krosno, a training room full of midwives: wherever education goes beyond a formula and becomes a matter of relationships, courage and working together. We speak to three women who challenge conventional ideas about where and how people can learn every day.",
    "source_hash": "27ca9d73acf2",
    "status": "complete"
   },
@@ -385,13 +386,13 @@
   },
   "https://www.tygodnikpowszechny.pl/kosmos-zaczyna-sie-w-klasie-czego-uczniowie-naprawde-potrzebuja-zeby-zainteresowac-sie-nauka-191095": {
    "title_en": "Space begins in the classroom. What do pupils really need to get interested in science?",
-   "lead_en": "Sometimes it is enough to look at the sky and realise that questions about space are really questions about life, technology, the climate and the future. Space topics may sound like the preserve of NASA specialists, but in Polish schools they are becoming one of the most effective tools for teaching science, combining experiments, design, teamwork and independent thinking. How does it work in practice, and who is behind it?",
+   "lead_en": "Sometimes a glance at the sky is enough to realise that questions about space are really questions about life, technology, climate and the future. Space may sound like the preserve of NASA experts, but in Polish schools it is becoming one of the most effective ways to teach science, combining experiments, design, teamwork and independent thinking. How does it work, and who's behind it?",
    "source_hash": "0db8ec87ed94",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/polak-w-kosmosie-slawosz-uznanski-wisniewski-rozpoczal-misje-orbitalna-191086": {
    "title_en": "A Pole in space: Sławosz Uznański-Wiśniewski begins his orbital mission",
-   "lead_en": "The historic launch of the Axiom-4 mission carries into orbit not only Sławosz Uznański-Wiśniewski but also the ambitions of the Polish space sector. The roar of the Falcon 9 is meant to be a starting pistol for our advanced technologies.",
+   "lead_en": "The historic launch of Axiom-4 carries both Sławosz Uznański-Wiśniewski and the ambitions of Poland's space sector into orbit. The roar of Falcon 9 is intended as the starting gun for Polish advanced technology.",
    "source_hash": "fc71bc233b72",
    "status": "complete"
   },
@@ -402,14 +403,14 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/brutalne-rozstanie-muska-z-trumpem-i-jego-skutki-melodramat-w-pieciu-aktach": {
-   "title_en": "Musk and Trump's brutal break-up and its consequences: a melodrama in five acts",
+   "title_en": "Musk and Trump's bitter break-up and its fallout: a melodrama in five acts",
    "lead_en": "Instead of a quiet divorce there is all-out war, in which the public washing of dirty linen has just begun. The world's richest man will probably lose millions, perhaps billions. But in the end the feud may cost the US president even more.",
    "source_hash": "cdcc8bec3656",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/biokomputery-ktore-mysla-jak-my-milego-antropocenu-21-190892": {
    "title_en": "Biocomputers that think like us?",
-   "lead_en": "How does information processing in a real neuron differ from digital computation? Will we one day have to water our computers instead of charging them? And could what looks like science fiction today revolutionise artificial intelligence within a decade? A conversation about the boundaries between human and machine, biological matter and artificial intelligence, energy efficiency and philosophical questions about consciousness.",
+   "lead_en": "How does a living neuron process information differently from a digital computer? Might we one day water our computers instead of charging them? Could today's science fiction revolutionise AI within a decade? A conversation about humans and machines, biology and artificial intelligence, energy efficiency and the nature of consciousness.",
    "source_hash": "fbafecd42931",
    "status": "complete"
   },
@@ -420,7 +421,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/jak-dziala-rosyjska-dywersja-w-europie-strategia-dzieciola-190819": {
-   "title_en": "How Russian sabotage works in Europe: the \"woodpecker strategy\"",
+   "title_en": "Russia's sabotage campaign in Europe: the ‘woodpecker strategy’",
    "lead_en": "Disposable agents, arson, cyberattacks: Russia has a rich array of tools for subversion against European countries. Let us take a closer look.",
    "source_hash": "b82f57884146",
    "status": "complete"
@@ -433,7 +434,7 @@
   },
   "https://www.tygodnikpowszechny.pl/tiktok-na-wyborach-polityczny-kac-pokolenia-scrolla-wlasnie-sie-skonczyl-190820": {
    "title_en": "TikTok and the election: the scroll generation's political hangover is over",
-   "lead_en": "Political TikTok on the eve of the presidential election is not a place for the faint-hearted. There is swearing (lots of it), disco polo and God-and-country iconography.",
+   "lead_en": "Political TikTok on the eve of the presidential election is not for the faint-hearted: expect plenty of swearing, disco polo and patriotic and religious imagery.",
    "source_hash": "59c7363ba9ba",
    "status": "complete"
   },
@@ -445,12 +446,12 @@
   },
   "https://www.tygodnikpowszechny.pl/dna-na-sprzedaz-plajta-amerykanskiego-koncernu-budzi-obawy-o-prywatnosc-danych-genetycznych-190737": {
    "title_en": "DNA for sale: an American company's bankruptcy raises fears about the privacy of genetic data",
-   "lead_en": "23andMe collected genetic data, but not only that. It also gathered data on health, lifestyle, psychological traits, addictions and habits, which can be used to build very precise psychological profiles.",
+   "lead_en": "23andMe collected far more than genetic data: it amassed information about health, lifestyle, psychological traits, addictions and habits, enough to build highly detailed psychological profiles.",
    "source_hash": "2e67dd27f630",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/rosyjski-sabotaz-w-europie-kreml-rekrutuje-amatorow": {
-   "title_en": "More and more acts of sabotage in Europe. Why is Russia recruiting amateurs for attacks?",
+   "title_en": "Sabotage is on the rise in Europe. Why is Russia recruiting amateurs?",
    "lead_en": "Not only Poland but also Germany and the UK are targets of amateur saboteurs recruited online by Russia. According to the Guardian, the campaign is run by a Russian military intelligence unit specialising in sabotage and assassinations.",
    "source_hash": "0737c4fac35b",
    "status": "complete"
@@ -462,20 +463,20 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/z-robotem-wsrod-zwierzat-milego-antropocenu-20-190596": {
-   "title_en": "With a robot among the animals",
+   "title_en": "A robot among the animals",
    "lead_en": "An electronic forester may start patrolling Polish forests this year. Scientists from two universities in Poznań are working on a robot designed to monitor the state of forest wildlife.",
    "source_hash": "d3c02941a3fc",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/uczniowski-kosmos-jak-edukacja-kosmiczna-otwiera-nowe-drzwi-dla-polskiej-mlodziezy-190579": {
-   "title_en": "Pupils' space: how space education opens new doors for young Poles",
-   "lead_en": "From school, one step to space. Participants in the CanSat competition take on a real challenge: relying mainly on their own effort, enthusiasm and skills, they must design and build a prototype satellite the size of a drinks can.",
+   "title_en": "Space in the classroom: how space education opens doors for young Poles",
+   "lead_en": "From the classroom, it's one small step to space. CanSat competitors face a formidable challenge: using mainly their own initiative, enthusiasm and skills, they have to design and build a prototype satellite the size of a drinks can.",
    "source_hash": "56bac48c01c9",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/polska-wraca-na-orbite-misja-uznanskiego": {
-   "title_en": "Poland returns to orbit with space ambitions",
-   "lead_en": "Our astronaut, Sławosz Uznański-Wiśniewski, will carry out experiments in orbit in materials science, biotechnology and artificial intelligence, which are meant to translate into what Polish companies can offer here on Earth.",
+   "title_en": "Poland returns to orbit with ambitions for space",
+   "lead_en": "In orbit, our astronaut Sławosz Uznański-Wiśniewski will conduct experiments in materials science, biotechnology and AI. The aim is to develop technologies that Polish companies can offer back on Earth.",
    "source_hash": "82d024b9d65d",
    "status": "complete"
   },
@@ -505,7 +506,7 @@
   },
   "https://www.tygodnikpowszechny.pl/komputery-kwantowe-sa-coraz-bardziej-zlozone-jak-i-kiedy-zmienia-swiat-190258": {
    "title_en": "Quantum computers are becoming ever more complex. How and when will they change the world?",
-   "lead_en": "Tech giants are racing not only to be the first to create general artificial intelligence. The second major race is to build quantum computers, which are also expected to change the world.",
+   "lead_en": "Tech giants are racing to build artificial general intelligence. A second race is under way to develop quantum computers, which are also expected to change the world.",
    "source_hash": "06dcbce69d5d",
    "status": "complete"
   },
@@ -516,14 +517,14 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/nie-boimy-sie-buntu-robotow-boimy-sie-tego-ze-nie-zdolamy-przewidziec-jak-ai-zmieni-nasz-swiat": {
-   "title_en": "We don't fear a robot rebellion. We fear being unable to predict how AI will change our world",
+   "title_en": "We don't fear a robot uprising. We fear not knowing how AI will change our world",
    "lead_en": "Aleksander Mądry: it is not that AI models polarise us or discriminate against us. They simply, or perhaps crucially, amplify our instincts and prejudices.",
    "source_hash": "881748025d29",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/wszyscy-potrzebujemy-cyfrowej-higieny-powinnismy-jej-uczyc-w-szkolach": {
    "title_en": "We all need digital hygiene, and it should be taught in schools",
-   "lead_en": "Aleksandra Przegalińska: AI is changing how we work, learn and process data. It is changing us. The question is what it gives us in return, and what skills we need to make use of its possibilities.",
+   "lead_en": "Aleksandra Przegalińska: AI is changing how we work, learn and process data. It is changing us. What does it give us in return, and what skills do we need to make the most of it?",
    "source_hash": "0dc1c81f7be1",
    "status": "complete"
   },
@@ -534,14 +535,14 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/zlosc-i-pogarda-co-najwazniejsi-ludzie-z-administracji-usa-mowia-miedzy-soba-o-europie-190199": {
-   "title_en": "Anger and contempt: what the top people in the US administration say to each other about Europe",
-   "lead_en": "For many Americans this is the biggest political scandal in decades; for Europeans, another slap in the face. The leak of conversations held by senior White House figures on Signal shows what Trump's inner circle really thinks of the Old Continent.",
+   "title_en": "Anger and contempt: what senior US officials say to each other about Europe",
+   "lead_en": "For many Americans it's the biggest political scandal in decades; for Europeans, another slap in the face. Leaked Signal conversations among senior White House figures reveal what Trump's inner circle really thinks of Europe.",
    "source_hash": "db468956107d",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/wybory-prezydenckie-na-celowniku-moskwy-jakich-atakow-rosyjskich-sluzb-mozna-sie-spodziewac-190175": {
    "title_en": "The presidential election in Moscow's sights: what attacks can we expect from Russian intelligence?",
-   "lead_en": "Our domestic Polish quarrels will be at the centre of their operations. They already have the infrastructure in our country.",
+   "lead_en": "Political divisions within Poland will be at the heart of their operations. They already have the infrastructure in place here.",
    "source_hash": "cb855ffa8222",
    "status": "complete"
   },
@@ -559,30 +560,30 @@
   },
   "https://www.tygodnikpowszechny.pl/czy-rzad-tuska-opodatkuje-cyfrowych-gigantow-z-usa-190097": {
    "title_en": "Will Tusk's government tax the US digital giants?",
-   "lead_en": "Levies on Big Tech are undoubtedly needed, not least to raise funds so that our own technology firms can keep up with the rest of the world. But the timing of work on them deserves careful thought.",
+   "lead_en": "Big Tech levies are undoubtedly needed, not least to raise the money our own technology companies need to keep pace globally. But the timing of the move deserves careful thought.",
    "source_hash": "d458fec68e6a",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/zgoda-ukrainy-na-zawieszenie-broni-powazne-ryzyko-dla-kijowa-190054": {
    "title_en": "Ukraine's agreement to a ceasefire is a serious risk for Kyiv",
-   "lead_en": "Ukraine only appears to lose nothing by announcing that it agrees to an immediate ceasefire.",
+   "lead_en": "Ukraine's agreement to an immediate ceasefire only appears to come without cost.",
    "source_hash": "8a9dca00240e",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/damy-rade-bez-trumpa-nieprawda-ze-europa-bez-usa-jest-bezbronna-wobec-rosji-190035": {
-   "title_en": "We can manage without Trump. It is not true that Europe is defenceless against Russia without the US",
+   "title_en": "We can manage without Trump. Europe is not defenceless against Russia without the US",
    "lead_en": "How can Europeans achieve military self-reliance? What advantages does Europe have, and how can it be made strong again? And why is the US president showing ever more openly that he wants to end the alliance with us?",
    "source_hash": "741272afe817",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/po-starciu-sikorskiego-z-musk-rubio-polscy-internauci-na-celowniku-amerykanskich-trolli": {
    "title_en": "A worrying trend after the Sikorski clash: Polish internet users targeted by American trolls",
-   "lead_en": "The strange activity in the Polish-language internet after Elon Musk, Radosław Sikorski and Marco Rubio argued on X is the latest case that raises the question of possible interference in Polish affairs by American online platforms.",
+   "lead_en": "Unusual activity on the Polish-language internet following a spat between Elon Musk, Radosław Sikorski and Marco Rubio on X raises fresh questions about possible interference in Polish affairs by American technology platforms.",
    "source_hash": "143690c36aef",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/sztuczna-inteligencja-w-kazdej-gminie-polski-model-jezykowy-ma-skrocic-kolejki-do-urzedow-milego": {
-   "title_en": "Artificial intelligence in every municipality: a Polish language model is to shorten queues at public offices",
+   "title_en": "AI for every municipality: a Polish language model could cut queues at public offices",
    "lead_en": "PLLuM, a large language model created by Polish engineers, is soon expected to make dealing with public administration simpler and more efficient. The guest of this episode is Dr Jan Kocoń, scientific head of the PLLuM programme.",
    "source_hash": "185937b1e505",
    "status": "complete"
@@ -594,14 +595,14 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/aplikacja-mobywatel-dostanie-swoja-sztuczna-inteligencje-189980": {
-   "title_en": "The mObywatel app is getting its own artificial intelligence",
+   "title_en": "Poland's mObywatel app is getting AI of its own",
    "lead_en": "The Ministry of Digital Affairs is starting to deploy PLLuM, a Polish large language model. The AI will support officials' work and add features to the mObywatel government app.",
    "source_hash": "577c8249ee72",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/sims-ta-gra-nie-mogla-sie-udac-nie-mozemy-sie-oderwac-189896": {
    "title_en": "The Sims: this game was never supposed to succeed, yet we can't put it down",
-   "lead_en": "Exactly 25 years ago one of the most unusual games in history became an unexpected hit. The Sims, a simulator of quite ordinary life, won the hearts of millions of players and proved once and for all that games do not have to be bloody.",
+   "lead_en": "Exactly 25 years ago, one of the most unusual video games ever made became an unexpected hit. The Sims, a simulation of everyday life, won over millions of players and proved that games needn't be bloody.",
    "source_hash": "5d71e2c3b944",
    "status": "complete"
   },
@@ -618,7 +619,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/big-techy-na-wojnie-z-unia-europejska-inwestuja-w-polsce-czy-bedzie-zderzenie-189820": {
-   "title_en": "Big Tech, at war with the European Union, is investing in Poland. Will there be a clash?",
+   "title_en": "Big Tech is at odds with the EU and investing in Poland. Is a clash inevitable?",
    "lead_en": "It is no coincidence that all the Silicon Valley tech magnates gave generously to Donald Trump's inauguration fund and then turned up at his swearing-in.",
    "source_hash": "88bdd3aedfe2",
    "status": "complete"
@@ -636,7 +637,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/fundamenty-zycia-rodza-sie-w-kosmosie-przebadano-probki-z-asteroidy-bennu-189691": {
-   "title_en": "The building blocks of life are born in space: samples from asteroid Bennu analysed",
+   "title_en": "Life's building blocks form in space: what samples from asteroid Bennu tell us",
    "lead_en": "Dust samples from asteroid Bennu, collected by an American probe in 2020, contain 14 of the 20 amino acids found on Earth and all five nucleobases that form the basis of RNA and DNA.",
    "source_hash": "e2d9317e179c",
    "status": "complete"
@@ -648,8 +649,8 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/ai-bedzie-nam-zastepowac-jezyk-tak-jak-jezyk-kiedys-zastapil-gesty-i-wokalizacje-189562": {
-   "title_en": "AI will replace language for us, just as language once replaced gestures and vocalisations",
-   "lead_en": "Michał Kosiński, psychologist and AI researcher: we still have poets, programmers and translators better than a language model. But there is no human who can simultaneously write poetry and a computer manual, program in Python and converse in 200 languages.",
+   "title_en": "AI will take the place of language, just as language once supplanted gestures and vocalisations",
+   "lead_en": "Michał Kosiński, psychologist and AI researcher: we still have poets, programmers and translators who are better than a language model. But there isn't a single human who can write poetry and a computer manual, code in Python and speak 200 languages.",
    "source_hash": "c6d32aa53e37",
    "status": "complete"
   },
@@ -661,7 +662,7 @@
   },
   "https://www.tygodnikpowszechny.pl/krypto-rzadzi-swiatem-189434": {
    "title_en": "Crypto rules the world",
-   "lead_en": "The popularity of cryptocurrencies is not hurt by links with criminals, price swings or one scandal after another. Promoted by politicians and billionaires, they have become a fully fledged part of the global economy, and they bring enormous influence.",
+   "lead_en": "Links to criminals, volatile prices and scandal after scandal have done little to dent the popularity of cryptocurrencies. Promoted by politicians and billionaires, they have become an established part of the global economy and a source of enormous influence.",
    "source_hash": "29af509a1e98",
    "status": "complete"
   },
@@ -673,12 +674,12 @@
   },
   "https://www.tygodnikpowszechny.pl/prof-michal-kosinski-w-swiecie-myslacych-maszyn-milego-antropocenu-16-189445": {
    "title_en": "Prof. Michał Kosiński: in a world of thinking machines",
-   "lead_en": "Our guest explains what it means that we will soon live surrounded by machines that at least pretend to think, or perhaps do more than pretend. Can we work with them calmly and help each other develop?",
+   "lead_en": "Our guest considers what it means to live among machines that at least appear to think — and perhaps do more than that. Can we work alongside them and help one another develop?",
    "source_hash": "edaea9900a40",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/zuckerberg-podlizuje-sie-trumpowi-bedzie-wiecej-pornografii-i-przemocy-na-facebooku-189430": {
-   "title_en": "Zuckerberg is sucking up to Trump. There will be more pornography and violence on Facebook",
+   "title_en": "Zuckerberg is pandering to Trump. Expect more pornography and violence on Facebook",
    "lead_en": "Since Elon Musk took over Twitter three years ago, it has turned into a cesspit reeking of hate speech and conspiracy theories. Now Mark Zuckerberg and Facebook are joining the race to the bottom.",
    "source_hash": "7f6f2b03f2f7",
    "status": "complete"
@@ -697,7 +698,7 @@
   },
   "https://www.tygodnikpowszechny.pl/czy-rok-2024-byl-poczatkiem-konca-social-mediow-jakie-znamy-189398": {
    "title_en": "Was the past year the beginning of the end of social media as we know it?",
-   "lead_en": "For the first time in 12 years, average time spent on social media has started to fall. Their impact on mental health and on democracy was one of the themes of 2024.",
+   "lead_en": "For the first time in 12 years, people are spending less time on social media on average. Its impact on mental health and democracy was one of the defining issues of 2024.",
    "source_hash": "d4c4ef797ca8",
    "status": "complete"
   },
@@ -720,14 +721,14 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/rodzenstwa-wsrod-zwierzat-milego-antropocenu-15-189289": {
-   "title_en": "Siblings among animals",
-   "lead_en": "Over the holidays we all spend more time than usual with our families, and family relationships, especially between siblings, vary. We talk about siblings, animal ones, with Dr Joanna Bagniewska.",
+   "title_en": "Siblings in the animal kingdom",
+   "lead_en": "We tend to spend more time with our families over the holidays, and relationships between relatives, particularly siblings, can vary widely. Our guest, Dr Joanna Bagniewska, explores sibling relationships in the animal kingdom.",
    "source_hash": "c02a872c7fe4",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/pogoda-nie-musi-zaskakiwac-google-juz-nad-tym-pracuje-189215": {
    "title_en": "The weather need not come as a surprise. Google is already working on it",
-   "lead_en": "There is a chance that one day winter will not catch road crews by surprise. Artificial intelligence forecasts the weather better than a supercomputer.",
+   "lead_en": "Perhaps one day even winter won't take road crews by surprise. AI is better at forecasting the weather than a supercomputer.",
    "source_hash": "88c68d80305f",
    "status": "complete"
   },
@@ -744,7 +745,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/jak-diagnozowac-nasze-zdrowie-za-pomoca-naszego-glosu-milego-antropocenu-14-189110": {
-   "title_en": "How can our health be diagnosed using our voice?",
+   "title_en": "Can the sound of our voices help diagnose illness?",
    "lead_en": "The latest technologies can help diagnose our illnesses in completely unexpected ways.",
    "source_hash": "9596e357d628",
    "status": "complete"
@@ -769,12 +770,12 @@
   },
   "https://www.tygodnikpowszechny.pl/masowe-odejscia-z-x-dokad-ida-uzytkownicy-dawnego-twittera-188994": {
    "title_en": "A mass exodus from X: where are the users of the former Twitter going?",
-   "lead_en": "In two years Elon Musk turned the platform into a cesspit with practically no moderation. Now popular users with millions of followers are leaving X.",
+   "lead_en": "In just two years, Elon Musk turned the platform into a practically unmoderated cesspit. Now prominent users with millions of followers are abandoning X.",
    "source_hash": "93b61db9d52d",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/co-spadlo-pod-dzisiejszym-poznaniem-45-tysiaca-lat-temu-i-co-z-tego-dzis-wynika-milego-antropocenu": {
-   "title_en": "What fell near today's Poznań 4,500 years ago, and what it means for us today",
+   "title_en": "What struck the area near present-day Poznań 4,500 years ago, and why does it matter today?",
    "lead_en": "Let us go back in time to tell the story of a project that could be under way in Poland today, and to consider serious problems our civilisation may face in the not-too-distant future.",
    "source_hash": "30c23f5e391b",
    "status": "complete"
@@ -786,7 +787,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/czy-trump-usunie-wszelkie-hamulce-rozwoju-big-tech-188941": {
-   "title_en": "Will Trump remove all the brakes on Big Tech?",
+   "title_en": "Will Trump lift all constraints on Big Tech?",
    "lead_en": "Elon Musk and bitcoin won the US election, at least for now. And a very particular coalition has formed around Trump.",
    "source_hash": "3bef0a027980",
    "status": "complete"
@@ -804,8 +805,8 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/cyfrowe-duchy-sztuczna-inteligencja-wkracza-w-dziedzine-pamieci-o-zmarlych-188799": {
-   "title_en": "Digital ghosts: artificial intelligence enters the realm of remembering the dead",
-   "lead_en": "Realistic replicas of the dead that can talk, offer comfort or simply be there are no longer science fiction. But researchers warn that the consequences of this technology becoming widespread could be troubling.",
+   "title_en": "Digital ghosts: AI is changing how we remember the dead",
+   "lead_en": "Lifelike digital recreations of the dead that can talk, offer comfort or simply be there are no longer science fiction. But researchers warn that widespread use of the technology could have troubling consequences.",
    "source_hash": "c79b1e9f505e",
    "status": "complete"
   },
@@ -822,7 +823,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/jak-oczyscic-nasze-morze-w-baltyku-czai-sie-bomba-ekologiczna-milego-antropocenu-12-188726": {
-   "title_en": "How do we clean up our sea? An ecological time bomb lurks in the Baltic",
+   "title_en": "How can we clean up the Baltic? An ecological time bomb lurks beneath its waters",
    "lead_en": "The Baltic was the scene of fierce fighting during the Second World War, and its remains still lie on the seabed. Conventional munitions and chemical weapons lie in many places, including off the Polish coast.",
    "source_hash": "bbf1ea657410",
    "status": "complete"
@@ -834,8 +835,8 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/kosmiczna-ekspansja-spacex-zlapalo-starshipa-a-nasa-leci-na-europe-188666": {
-   "title_en": "Space expansion is no fairy tale: SpaceX catches Starship and NASA heads for Europa",
-   "lead_en": "In six years two space probes, belonging to NASA and ESA, will be orbiting around Europa and other moons of Jupiter. Meanwhile SpaceX, the leader in space services and technology, has brought into service a powerful new rocket, Starship, which is meant to carry astronauts to our Moon within a few years.",
+   "title_en": "The new space age is real: SpaceX catches Starship and NASA heads for Europa",
+   "lead_en": "In six years, two NASA and ESA probes will be exploring Europa and other moons of Jupiter from orbit. Meanwhile, SpaceX, a leader in space technology and services, has introduced Starship, a powerful new rocket intended to carry astronauts to our own Moon within a few years.",
    "source_hash": "bc233233898a",
    "status": "complete"
   },
@@ -852,7 +853,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/nagroda-nobla-z-chemii-za-badania-nad-bialkami-jakie-praktyczne-zastosowanie-moga-miec-dokonania": {
-   "title_en": "The Nobel Prize in Chemistry for protein research: what practical uses could the laureates' work have?",
+   "title_en": "A Nobel Prize in Chemistry for protein research: what can the laureates' discoveries be used for?",
    "lead_en": "David Baker, Demis Hassabis and John Jumper received the prize for advances in predicting the three-dimensional structure of proteins and for creating tools to design new molecules.",
    "source_hash": "b24783d50da3",
    "status": "complete"
@@ -864,14 +865,14 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/sztuczna-inteligencja-czas-na-decyzje-rozmawiamy-z-wiceprezeska-meta-ai-188434": {
-   "title_en": "Artificial intelligence: time for decisions. An interview with Meta AI's vice-president",
-   "lead_en": "Canadian computer scientist Joëlle Pineau: we need a global classification of AI risks and uniform ways of measuring them. But legal solutions must be worked out by society as a whole.",
+   "title_en": "AI: time to make decisions. In conversation with Meta AI's vice-president",
+   "lead_en": "Canadian computer scientist Joëlle Pineau: we need a global system for classifying AI risks and consistent ways of measuring them. But the legal solutions have to be worked out by society as a whole.",
    "source_hash": "bc1a00cacad2",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/polska-odpowiedz-na-chatgpt-milego-antropocenu-10-188424": {
    "title_en": "The Polish answer to ChatGPT",
-   "lead_en": "Why is it worth teaching computers to think in Polish? The guest of this episode is Sebastian Kondracki, the initiator of Bielik, a Polish large language model and Poland's counterpart to ChatGPT.",
+   "lead_en": "Why should we teach computers to think in Polish? Our guest is Sebastian Kondracki, the driving force behind Bielik, a Polish large language model and the country's answer to ChatGPT.",
    "source_hash": "1dfce3974303",
    "status": "complete"
   },
@@ -883,13 +884,13 @@
   },
   "https://www.tygodnikpowszechny.pl/z-woda-nie-da-sie-walczyc-ale-mozna-wspolpracowac-188392": {
    "title_en": "You can't fight water, but you can work with it",
-   "lead_en": "Environmental scientist Zbigniew Karaczun: Poland has no coherent policy for managing the effects of the climate crisis. As a state and as citizens we are not prepared for them — in terms of infrastructure, expertise or mindset.",
+   "lead_en": "Environmental scientist Zbigniew Karaczun: Poland has no coherent policy for dealing with the effects of the climate crisis. Neither the state nor its citizens are prepared, whether in terms of infrastructure, expertise or mindset.",
    "source_hash": "157470a23053",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/facebook-odbiera-glos-polskim-mediom-o-co-chodzi-w-tym-sporze-188405": {
-   "title_en": "Facebook takes away Polish media's voice. What is the dispute about?",
-   "lead_en": "Facebook has changed how posts published on the platform by media outlets are displayed. Social media users will no longer see a photo and an extract from an article, only a link. How will this affect news sites?",
+   "title_en": "Facebook is silencing the Polish media. What's behind the dispute?",
+   "lead_en": "Facebook has changed the way it displays posts from media outlets. Users will see only links instead of photos and excerpts from articles. What does that mean for news websites?",
    "source_hash": "cfbebba76d90",
    "status": "complete"
   },
@@ -900,8 +901,8 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/plyna-fake-newsy-jak-oszusci-zeruja-na-powodzi-188352": {
-   "title_en": "A flood of fake news: how fraudsters prey on the floods",
-   "lead_en": "Fake fundraisers for flood victims used to extract money and data. Videos labelled as \"latest\" and \"from Poland\" that were in fact recorded years ago in Portugal or Mexico. Conspiracy theories on top. All of it doused in the hate of tribal political warfare. This is the picture of the floods on social media.",
+   "title_en": "A flood of fake news: how fraudsters exploit a natural disaster",
+   "lead_en": "Fraudulent appeals for flood victims used to steal money and data. Footage billed as ‘the latest from Poland’ but actually filmed years ago in Portugal or Mexico. Add conspiracy theories and the venom of tribal politics, and you have a picture of the floods on social media.",
    "source_hash": "bbd1cac56988",
    "status": "complete"
   },
@@ -913,12 +914,12 @@
   },
   "https://www.tygodnikpowszechny.pl/antynoble-2024-przyznane-oto-lista-najciekawszych-badan-naukowych-tego-roku-188298": {
    "title_en": "The 2024 Ig Nobel Prizes: the most intriguing research of the year",
-   "lead_en": "The Ig Nobel Prizes celebrate everything in science that is unusual and most human. As the founder of the prize tells Tygodnik, you cannot spend your whole life cracking the world's puzzles without a sense of humour.",
+   "lead_en": "The Ig Nobel Prizes celebrate science at its most unusual and human. As their founder tells Tygodnik, you can't spend a lifetime solving the world's mysteries without a sense of humour.",
    "source_hash": "15a7d7d92884",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/google-zaplaci-24-mld-euro-grzywny-apple-13-mld-euro-zaleglych-podatkow-188282": {
-   "title_en": "Google will pay a 2.4 billion euro fine and Apple 13 billion euros in back taxes",
+   "title_en": "Google faces a €2.4 billion fine and Apple a €13 billion bill for back taxes",
    "lead_en": "The rulings of the EU Court of Justice are seen as a test of the Union's real strength in its fight against the digital giants. Given Americans' traditional reluctance to restrain big corporations, Brussels has become the world's most important regulator of the digital sphere.",
    "source_hash": "2a06ac6588be",
    "status": "complete"
@@ -931,18 +932,18 @@
   },
   "https://www.tygodnikpowszechny.pl/rozbitkowie-188137": {
    "title_en": "Castaways",
-   "lead_en": "Two astronauts who unexpectedly got stuck on the International Space Station for half a year face difficult times. The lack of Earth's gravity and confined space challenge both body and mind.",
+   "lead_en": "Two astronauts unexpectedly stranded on the International Space Station for six months face a difficult time. The lack of Earth's gravity and the confined space put both body and mind to the test.",
    "source_hash": "87b2a51f4030",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/brazylia-zablokowala-serwis-spolecznosciowy-elona-muska-poszlo-o-wladze-188188": {
-   "title_en": "Brazil has blocked Elon Musk's social network. It was about power",
+   "title_en": "Brazil blocked Elon Musk's social network. It was a struggle for power",
    "lead_en": "Brazil's Supreme Court ordered the \"complete and immediate suspension\" of X (formerly Twitter) until it complies with all previous rulings and pays its fines. Elon Musk, who owns the platform, has no intention of doing so.",
    "source_hash": "1b424d8e1e95",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/pawel-durow-zwolniony-z-aresztu-tworca-telegrama-zbudowal-sobie-legende-obroncy-wolnosci-slowa": {
-   "title_en": "Pavel Durov released from custody. The Telegram founder built a legend as a defender of free speech: we check how it squares with the facts",
+   "title_en": "Pavel Durov freed: does the Telegram founder's reputation as a champion of free speech stand up to scrutiny?",
    "lead_en": "Pavel Durov has been placed under judicial supervision and cannot leave France. The investigation into one of the world's most popular messaging apps is gathering pace, and the questions keep multiplying.",
    "source_hash": "f07fbbae0583",
    "status": "complete"
@@ -955,7 +956,7 @@
   },
   "https://www.tygodnikpowszechny.pl/tworca-telegrama-aresztowany-we-francji-kreml-i-elon-musk-protestuja-rownie-energicznie-188093": {
    "title_en": "Telegram's founder arrested in France. The Kremlin and Elon Musk protest with equal vigour",
-   "lead_en": "These are unprecedented proceedings that concern not only Pavel Durov and the Telegram he founded. They may change how all social media platforms operate in Europe.",
+   "lead_en": "These unprecedented proceedings concern much more than Pavel Durov and the app he founded. They could change how social media platforms operate across Europe.",
    "source_hash": "62e32a0cf762",
    "status": "complete"
   },
@@ -966,13 +967,13 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/eagleeye-polski-satelita-moze-stac-sie-nasza-przepustka-do-swiatowej-ligi-przemyslu-kosmicznego": {
-   "title_en": "EagleEye: a Polish satellite could be our ticket to the global space industry's top league",
+   "title_en": "EagleEye: a Polish satellite could be our ticket to the global space industry's premier league",
    "lead_en": "Satellite images are needed, among other things, to monitor troop movements, plan operations and assess damage to critical infrastructure. But they also have uses in other fields. What else can EagleEye see?",
    "source_hash": "b7b776da3b39",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/prezydent-podpisal-ustawe-zmieniajaca-prawo-autorskie-najwazniejsza-zmiana-od-30-lat-188011": {
-   "title_en": "The president has signed a law amending copyright. It is the most important change in 30 years",
+   "title_en": "Poland's president signs the most significant copyright reform in 30 years",
    "lead_en": "For the media this could be a real breakthrough.",
    "source_hash": "82c2284ef63e",
    "status": "complete"
@@ -985,7 +986,7 @@
   },
   "https://www.tygodnikpowszechny.pl/miedzynarodowa-stacja-kosmiczna-zniknie-z-orbity-187894": {
    "title_en": "The International Space Station will disappear from orbit",
-   "lead_en": "NASA has just taken important decisions about the International Space Station. The agency has ordered a tug from SpaceX that will destroy the orbiting laboratory.",
+   "lead_en": "NASA has made important decisions about the International Space Station. It has commissioned a tug from SpaceX to bring the orbiting laboratory to its end.",
    "source_hash": "c18e26177bfb",
    "status": "complete"
   },
@@ -1015,12 +1016,12 @@
   },
   "https://www.tygodnikpowszechny.pl/najwieksza-od-czasow-zimnej-wojny-wymiana-wiezniow-dla-putina-polityczne-zloto-187876": {
    "title_en": "The biggest prisoner swap since the Cold War is \"political gold\" for Putin",
-   "lead_en": "By jailing opposition figures and Western journalists, Russia can later trade them like live goods.",
+   "lead_en": "By imprisoning opposition figures and Western journalists, Russia acquires people it can later trade as commodities.",
    "source_hash": "927024ccf4f5",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/cyfrowa-niesmiertelnosc-co-po-nas-zostanie-dzieki-nowym-technologiom-milego-antropocenu-6": {
-   "title_en": "Digital immortality: what new technologies will leave behind of us",
+   "title_en": "Digital immortality: what will technology preserve of us when we're gone?",
    "lead_en": "How does technology affect the way we experience death and mourning? Can modern technologies make us immortal? The guest of this episode is Dr Katarzyna Nowaczyk-Basińska of the University of Cambridge.",
    "source_hash": "7ac71da48926",
    "status": "complete"
@@ -1045,12 +1046,12 @@
   },
   "https://www.tygodnikpowszechny.pl/komputery-kwantowe-ujawnia-wszystkie-sekrety-swiata-milego-antropocenu-5-187608": {
    "title_en": "Quantum computers will reveal all the world's secrets",
-   "lead_en": "These technologies seem to work on the borderline of magic. Soon they may change the way we communicate and how we protect our most important secrets.",
+   "lead_en": "These technologies seem to border on magic. Soon they may change the way we communicate and protect our most important secrets.",
    "source_hash": "c374bb1f4763",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/ogle-wielki-polski-program-obserwacji-nieba-i-jego-odkrycia-187508": {
-   "title_en": "OGLE: the great Polish sky-survey programme and its discoveries",
+   "title_en": "OGLE: Poland's ambitious sky survey and what it has discovered",
    "lead_en": "Prof. Andrzej Udalski, astronomer and head of OGLE: we still do not know what dark matter is. But we have ruled out the most popular hypothesis, that dark matter could consist of the black holes discovered through observations of gravitational waves.",
    "source_hash": "65c60050f687",
    "status": "complete"
@@ -1069,7 +1070,7 @@
   },
   "https://www.tygodnikpowszechny.pl/medycyna-przyszlosci-jak-mrna-rewolucjonizuje-leczenie-milego-antropocenu-4-187463": {
    "title_en": "The medicine of the future: how mRNA is revolutionising treatment",
-   "lead_en": "In this series we explain how science and technology are changing the world, and how they will change the world and our lives in the coming years. The guest of this episode is Prof. Jacek Jemielity, who probably knows more than anyone else in Poland about what the future of medicine will look like.",
+   "lead_en": "In this series we explore how science and technology are changing the world and what that means for our lives in the years ahead. Our guest is Professor Jacek Jemielity, who probably knows more than anyone else in Poland about the future of medicine.",
    "source_hash": "159d8d7101b0",
    "status": "complete"
   },
@@ -1086,13 +1087,13 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/sztuczna-inteligencja-daje-nowe-mozliwosci-autorom-dezinformacji-i-propagandy-mowi-tygodnikowi": {
-   "title_en": "Artificial intelligence gives authors of disinformation and propaganda new possibilities, NATO expert Evanna Hu tells Tygodnik",
+   "title_en": "AI opens up new possibilities for propagandists and purveyors of disinformation, NATO expert Evanna Hu tells Tygodnik",
    "lead_en": "NATO expert Evanna Hu: during the 2016 US election, in which Russia interfered, one person at a Russian troll factory monitored at most 20 online accounts. Now it may be tens of thousands. But we are not defenceless.",
    "source_hash": "03924b66b17f",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/sabotazysci-na-wolnosci-polskie-sluzby-rozbily-siatke-szpiegow-kremla-potem-zgubily-trojke": {
-   "title_en": "Saboteurs at large: Polish services broke up a Kremlin spy ring and then lost three of the convicts",
+   "title_en": "Saboteurs at large: Poland's security services broke up a Kremlin spy ring, then lost track of three convicted members",
    "lead_en": "The situation with the convicts may not in itself be a critical threat, since they are rather \"useful idiots\" tempted by cash, but it should be a wake-up call for decision-makers.",
    "source_hash": "f7b9af7b5eab",
    "status": "complete"
@@ -1104,8 +1105,8 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/rzadowa-agencja-rezerw-strategicznych-na-zakupach-jak-wydawano-panstwowe-pieniadze-na-dowolne-cele": {
-   "title_en": "The Government Strategic Reserves Agency's shopping spree: how public money was spent at will, without tenders or explanations",
-   "lead_en": "Margins for the intermediary firms the agency (RARS) signed contracts with reached several hundred per cent. The company Seltet, for example, received 350 million zlotys to buy power generators for embattled Ukraine. It bought them in China for 69 million zlotys.",
+   "title_en": "The Government Strategic Reserves Agency's shopping spree: public money spent on arbitrary purchases, without tenders or explanations",
+   "lead_en": "The intermediaries contracted by the agency (RARS) received margins of several hundred per cent. Seltet, for instance, received 350 million zlotys to buy generators for Ukraine as it fought the war. It bought them in China for 69 million.",
    "source_hash": "c044a47abe01",
    "status": "complete"
   },
@@ -1123,12 +1124,12 @@
   },
   "https://www.tygodnikpowszechny.pl/dezinformacja-i-podpalenia-celem-kremla-jest-wbicie-klina-miedzy-panstwo-jego-obywateli-187242": {
    "title_en": "Disinformation and arson: the Kremlin's goal is to drive a wedge between the state and its citizens",
-   "lead_en": "We are entering a new phase of hybrid war: Russian services are inspiring acts of sabotage, including arson. Is an effective response in this war possible?",
+   "lead_en": "We are entering a new phase of hybrid warfare: Russian intelligence services are instigating acts of sabotage, including arson. Can we respond effectively?",
    "source_hash": "5f97c03b78a5",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/boeing-cst-100-starliner-powodzenie-tej-misji-jest-kluczowe-dla-dalszych-lotow-w-kosmos-187266": {
-   "title_en": "Boeing CST-100 Starliner: the success of this mission is key to future space flights",
+   "title_en": "Boeing's Starliner: why the success of this mission matters for the future of spaceflight",
    "lead_en": "If all goes to plan, at around 6 p.m. Polish time on Saturday Sunita Williams and Butch Wilmore will fly into space aboard a vehicle in which humans have never travelled before.",
    "source_hash": "767d6cf0d024",
    "status": "complete"
@@ -1140,26 +1141,26 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/pozary-w-polsce-dlaczego-panika-i-szpiegomania-sa-na-reke-kremlowi-187107": {
-   "title_en": "Fires in Poland: why panic and spy mania play into the Kremlin's hands",
-   "lead_en": "Russian sabotage operations are to be expected. But Putin's services are aiming above all at our peace of mind.",
+   "title_en": "Fires in Poland: why panic and paranoia about spies play into the Kremlin's hands",
+   "lead_en": "We should expect Russian sabotage operations. But the chief target of Putin's intelligence services is our peace of mind.",
    "source_hash": "e3437b542b43",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/sprawa-szmydta-nie-jest-odosobniona-oto-jak-szpieguje-nas-rosja-187077": {
-   "title_en": "The Szmydt case is not an isolated one. This is how Russia spies on us",
+   "title_en": "The Szmydt case isn't unique. Here's how Russia spies on Poland",
    "lead_en": "The empire really is striking. Are we ready for a confrontation? The political row after Tomasz Szmydt's flight certainly does not suggest so.",
    "source_hash": "c983a8523d30",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/nie-czytamy-w-myslach-186935": {
    "title_en": "We don't read minds",
-   "lead_en": "Biomedical physicist Piotr Durka: cyberpunk visions give us a language for talking about new technologies and the limits of knowledge. Their positive role is also to get bright young people interested in neuroinformatics.",
+   "lead_en": "Biomedical physicist Piotr Durka: cyberpunk gives us a language for discussing new technologies and the limits of knowledge. It also has the virtue of attracting bright young people to neuroinformatics.",
    "source_hash": "9518240b6011",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/ucieczka-szmydta-na-bialorus-co-wiadomo-o-sprawie-sedziego-i-jak-wpisuje-sie-ona-w-dzialania-187025": {
    "title_en": "Szmydt's flight to Belarus: what we know about the judge's case and how it fits into Russian intelligence operations",
-   "lead_en": "The key question is whether the knowledge Judge Szmydt has is valuable to Russian and Belarusian intelligence, and whether his activities in recent years were directed from Minsk or Moscow. Also: how many Belarusian agents in Polish and European administration are still waiting to be discovered.",
+   "lead_en": "The key questions are whether the information at Judge Szmydt's disposal is valuable to Russian and Belarusian intelligence, and whether Minsk or Moscow directed his activities in recent years. And how many Belarusian agents in Polish and European government institutions remain undiscovered?",
    "source_hash": "5ff4937b266e",
    "status": "complete"
   },
@@ -1170,8 +1171,8 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/pegasus-poniosl-wladze-wedlug-raportu-bodnara-kontrola-panstwa-nad-sluzbami-byla-iluzoryczna-186892": {
-   "title_en": "Pegasus took power for a ride: according to Bodnar's report, state control of the security services was illusory",
-   "lead_en": "The interior ministry is already working to end the services' impunity. The operational work code, due to be ready by the end of April, will take away the right of the police and the Central Anti-Corruption Bureau to use such programs.",
+   "title_en": "Pegasus ran out of control: Bodnar's report reveals that state oversight of the security services was an illusion",
+   "lead_en": "The interior ministry is already working to end the security services' impunity. A code governing intelligence operations, due by the end of April, will strip the police and the Central Anti-Corruption Bureau of the right to use such software.",
    "source_hash": "5498e7e7257a",
    "status": "complete"
   },
@@ -1206,20 +1207,20 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/terabajty-w-glebinach-jak-dziala-siec-podmorskich-kabli-internetowych-i-kto-wykorzystuje-je-do": {
-   "title_en": "Terabytes in the deep: how the network of undersea internet cables works and who uses it in the struggle for influence",
-   "lead_en": "Once this network was untouchable, because a saboteur would have harmed himself most of all. Today the world's powers are fighting over these undersea data arteries.",
+   "title_en": "Terabytes beneath the waves: how undersea internet cables work and who uses them to wield influence",
+   "lead_en": "The network was once untouchable: an act of sabotage would have hurt the saboteur most of all. Now the world's powers are fighting over these undersea arteries of data.",
    "source_hash": "c3e8ce2b8551",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/podmorskie-kable-internetowe-maja-srednice-ogrodowego-weza-sa-35-razy-dluzsze-niz-rownik-i-coraz": {
-   "title_en": "Undersea internet cables are as thick as a garden hose, 35 times longer than the equator and increasingly a tool of geopolitics",
+   "title_en": "Undersea internet cables are as thick as a garden hose and together span 35 times the Earth's circumference. They're increasingly a geopolitical tool",
    "lead_en": "They are the soft underbelly of our civilisation. Although faults are usually accidents, accusations of sabotage are becoming more frequent.",
    "source_hash": "25d70d9c5a10",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/co-sie-z-nami-stanie-gdy-arktyka-straci-lod-186531": {
-   "title_en": "What will happen to us when the Arctic loses its ice",
-   "lead_en": "The polar north is warming four times faster than the global average. The changes affecting the region will affect us all, both through the weather and through tectonic shifts in geopolitics.",
+   "title_en": "What will happen to us when the Arctic loses its ice?",
+   "lead_en": "The Arctic is warming four times as fast as the global average. Changes in the region will have consequences for us all, from the weather to seismic changes in geopolitics.",
    "source_hash": "83bb93f32187",
    "status": "complete"
   },
@@ -1254,25 +1255,25 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/usa-atak-chinskich-hakerow-udaremniony-186108": {
-   "title_en": "US: an attack by Chinese hackers foiled",
+   "title_en": "US foils a Chinese hacking attack",
    "lead_en": "\"The hackers were preparing to wreak havoc and cause real-world harm to American citizens,\" the FBI director told the US Senate. In his view, the services foiled preparations for a cyberattack on critical infrastructure.",
    "source_hash": "eb34fbc16e65",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/zeznania-zuckerberga-czy-media-spolecznosciowe-pozwalaja-krzywdzic-dzieci-186106": {
-   "title_en": "Zuckerberg's testimony: do social media allow children to be harmed?",
+   "title_en": "Zuckerberg's testimony: are social media platforms allowing children to be harmed?",
    "lead_en": "Mark Zuckerberg must genuinely hate the US Capitol. The founder of Facebook and head of Meta, the parent company that runs it along with Instagram, WhatsApp and Threads, once again had to appear before lawmakers to be scolded. This time, however, it did not end with political theatre.",
    "source_hash": "9e8b3745bc13",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/facebook-ma-juz-20-lat-co-nam-w-tym-czasie-odebral-186118": {
    "title_en": "Facebook turns 20: what has it taken from us in that time?",
-   "lead_en": "Today at least three billion people, one in three people on Earth, visit Facebook at least once a month (Meta as a whole has 3.98 billion users), and the number keeps rising. So do the problems Facebook and other social media have caused the world, on both the macro and micro scale.",
+   "lead_en": "At least three billion people, or one in three people worldwide, now visit Facebook at least once a month. Across Meta, there are 3.98 billion users. The numbers keep rising, as do the problems social media have created, both for individuals and for societies.",
    "source_hash": "567beeb7ac2c",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/dokad-dolecial-pegasus-podsluchy-sluzby-i-komisja-sledcza-tematy-tygodnika-186070": {
-   "title_en": "How far did Pegasus fly? Wiretaps, the security services and the parliamentary inquiry",
+   "title_en": "How far did Pegasus reach? Wiretapping, the security services and a parliamentary inquiry",
    "lead_en": "Was the use of Pegasus legal? Who spied on whom and what did they hear? Who broke the law, who will go to prison, and can the Sejm's investigative committee establish all this?",
    "source_hash": "c42399ccc325",
    "status": "complete"
@@ -1284,8 +1285,8 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/najwieksza-afera-pis-czy-pegasus-pograzy-mariusza-kaminskiego-i-innych-bylych-ministrow-186044": {
-   "title_en": "PiS's biggest scandal: will Pegasus sink Mariusz Kamiński and other former ministers?",
-   "lead_en": "The Pegasus committee is to hold the previous government and the special services to account for illegal surveillance. It will also confront the weaknesses of the Polish system.",
+   "title_en": "PiS's biggest scandal: will Pegasus bring down Mariusz Kamiński and other former ministers?",
+   "lead_en": "The Pegasus inquiry is intended to hold the previous government and the security services to account for unlawful surveillance. It will also bring the weaknesses of Poland's system into focus.",
    "source_hash": "334a85d2d4f8",
    "status": "complete"
   },
@@ -1296,7 +1297,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/coraz-blizej-ponownego-lotu-polaka-w-kosmos-185815": {
-   "title_en": "Ever closer to another Pole flying into space",
+   "title_en": "Poland moves a step closer to sending another astronaut into space",
    "lead_en": "Astronaut Sławosz Uznański: I was born on 12 April, the anniversary of Gagarin's flight. My mother always wished me a happy Cosmonautics Day on my birthday. I suppose that's how it started.",
    "source_hash": "0988659b377f",
    "status": "complete"
@@ -1308,13 +1309,13 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/dziennikarze-powalcza-ze-sztuczna-inteligencja-o-swoje-new-york-times-skarzy-openai-i-microsoft": {
-   "title_en": "Journalists will fight artificial intelligence for what is theirs: the New York Times sues OpenAI and Microsoft",
+   "title_en": "Journalists fight AI to defend their rights: The New York Times sues OpenAI and Microsoft",
    "lead_en": "Why has the famous New York daily demanded the \"destruction\" of GPT and other AI models that use its content?",
    "source_hash": "4b2b871f5fc0",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/przelom-technologiczny-roku-sztuczna-inteligencja-185712": {
-   "title_en": "Technology breakthrough of the year: artificial intelligence",
+   "title_en": "The year's biggest technological breakthrough: artificial intelligence",
    "lead_en": "Although 2023 brought a breakthrough, for now there is little reason to fear that we will wake up in a world like The Matrix.",
    "source_hash": "fca6d9cd2291",
    "status": "complete"
@@ -1327,7 +1328,7 @@
   },
   "https://www.tygodnikpowszechny.pl/milego-antropocenu-1-astronauta-slawosz-uznanski-w-kosmos-mamy-blisko-185645": {
    "title_en": "Astronaut Sławosz Uznański: space is closer than we think",
-   "lead_en": "This is Tygodnik's new podcast series, in which we explain how science and technology changed our world and how they can now help us save it.",
+   "lead_en": "In Tygodnik's new podcast series, we explain how science and technology changed our world and how they could now help save it.",
    "source_hash": "5eca87f0ece6",
    "status": "complete"
   },
@@ -1338,8 +1339,8 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/nieudany-przewrot-w-openai-co-oznacza-dla-prac-nad-sztuczna-inteligencja-185440": {
-   "title_en": "A failed coup at OpenAI: what does it mean for work on artificial intelligence?",
-   "lead_en": "It began like a Shakespearean drama, with an AI genius trying to stab a marketing genius in the back. But the plot soon turned into farce. The problem is that it revolves around the safety of AI development.",
+   "title_en": "The failed coup at OpenAI: what does it mean for AI development?",
+   "lead_en": "It began like a Shakespearean drama: an AI genius trying to stab a marketing genius in the back. It soon descended into farce. The trouble is that the safety of AI development is at stake.",
    "source_hash": "a0ac857a229a",
    "status": "complete"
   },
@@ -1356,14 +1357,14 @@
    "status": "complete"
   },
   "https://tygodnik.interia.pl/tygodnik/news-smierc-w-kosmosie-astronauci-nie-mieli-kombinezonow-granatow,nId,7111055": {
-   "title_en": "What to do with an astronaut who dies in space? Freeze-dry the body",
+   "title_en": "What should happen to the body of an astronaut who dies in space? One answer: freeze-drying",
    "lead_en": "Space remains a deadly environment. Although only a handful of people have died exploring this final frontier, no one has…",
    "source": "claude-2026-12-21 (korekta)",
    "source_hash": "8114a8bd19cb",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/kampania-sie-skonczyla-niesmak-po-tym-co-wyprawiano-w-tym-czasie-z-armia-pozostal-185016": {
-   "title_en": "The campaign is over. The bad taste left by what was done with the army remains",
+   "title_en": "The election campaign is over. The bitter legacy of how the military was used remains",
    "lead_en": "After two of Poland's three most senior commanders resigned, the defence minister thundered that there was \"no consent to dragging the army into the election campaign\". Yet he had been doing exactly that, systematically and for a long time.",
    "source_hash": "85f216d49527",
    "status": "complete"
@@ -1395,7 +1396,7 @@
   },
   "https://www.tygodnikpowszechny.pl/zycie-w-ukladzie-slonecznym-5-mars-planeta-niegdys-blekitna-184797": {
    "title_en": "Life in the Solar System (5): Mars, the once-blue planet",
-   "lead_en": "In our search for life in the Solar System we have not yet visited the place that, more than any other, has drawn researchers' attention in recent decades: the place of astrobiology's great hopes and great disappointments. Time to make up for it and go to meet the god of war.",
+   "lead_en": "One destination in our search for life in the Solar System remains to be explored: the place that has drawn more attention from researchers in recent decades than any other, and inspired astrobiology's greatest hopes and disappointments. Time to put that right and meet the god of war.",
    "source_hash": "c9dd1fdf695e",
    "status": "complete"
   },
@@ -1418,7 +1419,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/algorytmy-demokracji-2023-kto-zdecyduje-za-niezdecydowanych-184652": {
-   "title_en": "Algorytmy demokracji 2023: who will decide for the undecided",
+   "title_en": "Algorytmy demokracji 2023: who will decide for the undecided?",
    "lead_en": "Elections are becoming yet another battleground for the technology giants.",
    "source_hash": "83ed9c4a1aac",
    "status": "complete"
@@ -1430,8 +1431,8 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/przetasowania-w-wyscigu-mocarstw-indie-wyprzedzily-rosje-184421": {
-   "title_en": "A reshuffle in the race of powers: India has overtaken Russia",
-   "lead_en": "The crater that the Luna-25 probe punched into the Moon's surface symbolises the decline of the Russian space programme. India, meanwhile, is joining the leaders.",
+   "title_en": "A shift in the balance of power: India overtakes Russia",
+   "lead_en": "The crater gouged into the lunar surface by the Luna-25 probe symbolises the decline of Russia's space programme. India, meanwhile, is joining the leading space nations.",
    "source_hash": "148a489d980a",
    "status": "complete"
   },
@@ -1442,7 +1443,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/nadprzewodnik-na-swiat-rodem-z-filmow-science-fiction-musimy-jeszcze-poczekac-184406": {
-   "title_en": "The superconductor: we will have to wait for a world straight out of science fiction",
+   "title_en": "Superconductors: we'll have to wait a little longer for a world out of science fiction",
    "lead_en": "The sensational reports by South Korean scientists, who announced the discovery of the first room-temperature superconductor, turned out to be a mirage.",
    "source_hash": "770ccb1d23e2",
    "status": "complete"
@@ -1461,13 +1462,13 @@
   },
   "https://www.tygodnikpowszechny.pl/plywamy-w-zupie-genow-184138": {
    "title_en": "We are swimming in a soup of genes",
-   "lead_en": "Research on DNA molecules left in the environment is a new window on the present and past world. But it also threatens our privacy.",
+   "lead_en": "Studying traces of DNA left in the environment offers a new window on the world, past and present. But it also poses a threat to our privacy.",
    "source_hash": "7262c28b0997",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/wszechwladza-slabego-panstwa-170293": {
    "title_en": "The omnipotence of a weak state",
-   "lead_en": "The damage done by the Pegasus affair includes not only our privacy but also the security of the whole country. Only unserious services could have regarded using it as an opportunity.",
+   "lead_en": "The Pegasus affair compromised not only our privacy but also the security of the whole country. Only a security service that failed to take its responsibilities seriously could have seen using it as an opportunity.",
    "source_hash": "bf8329ffe0c6",
    "status": "complete"
   },
@@ -1479,7 +1480,7 @@
   },
   "https://www.tygodnikpowszechny.pl/ziemski-klimat-wlasnie-stal-sie-nieprzewidywalny-183950": {
    "title_en": "Earth's climate has just become unpredictable",
-   "lead_en": "What we hear described as \"the highest averages since records began\" results in floods, fires, hunger and mass migration. Already.",
+   "lead_en": "Behind reports of ‘the highest averages since records began’ are floods, fires, hunger and mass migration. They're happening already.",
    "source_hash": "2e41f384cf54",
    "status": "complete"
   },
@@ -1522,14 +1523,14 @@
    "status": "complete"
   },
   "https://tvn24.pl/premium/nasa-wyslala-w-kosmos-sonde-dart-ktora-staranowala-asteroide-misja-dart-na-czym-polega-st5492597": {
-   "title_en": "Testing something that is meant to save us from the dinosaurs' fate: what the DART mission is about",
+   "title_en": "Testing our defences against the fate of the dinosaurs: how the DART mission works",
    "lead_en": "We will avenge the dinosaurs. To that end NASA launched the DART mission to ram an asteroid; the collision took place on the night of 26–27 September 2022. It tests systems that may one day defend us against threats from space, because cosmic projectiles hit us with worrying regularity.",
    "source_hash": "c4b98eeb53a5",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/katastrofa-na-odrze-odpowiedzialnosc-sie-rozmywa-zaplacimy-wszyscy-178359": {
-   "title_en": "The Oder disaster: responsibility is diluted and we will all pay",
-   "lead_en": "The prime minister claims that what happened on the Oder was a \"natural event\" and that the river \"regenerates quickly\", so there is no point digging further.",
+   "title_en": "The Oder disaster: no one takes responsibility, but we'll all pay",
+   "lead_en": "The prime minister claims the Oder disaster was a ‘natural event’ and that the river is ‘recovering rapidly’. Apparently, there's no need to investigate further.",
    "source_hash": "d92a20fac1fb",
    "status": "complete"
   },
@@ -1540,7 +1541,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/kto-zatrul-odre-178105": {
-   "title_en": "Who poisoned the Oder",
+   "title_en": "Who poisoned the Oder?",
    "lead_en": "A month after the Oder disaster began, government agencies and services still cannot establish its causes, even though they are clear.",
    "source_hash": "f29758ac52e3",
    "status": "complete"
@@ -1589,7 +1590,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/wojny-klonow-zobacz-czym-zaskocza-cie-bakterie-175785": {
-   "title_en": "Clone wars: see how bacteria can surprise you",
+   "title_en": "Clone wars: the surprising world of bacteria",
    "lead_en": "Biologist Prof. Kevin Foster: bacteria have excellent noses. They can detect signals that an enemy or a friend is nearby and either rush into battle or start cooperating.",
    "source_hash": "3c61ff170bb1",
    "status": "complete"
@@ -1602,7 +1603,7 @@
   },
   "https://www.tygodnikpowszechny.pl/tyran-cesarz-i-krolowa-175060": {
    "title_en": "The tyrant, the emperor and the queen",
-   "lead_en": "In recent decades we have learned that the most famous dinosaur, T. rex, was not a loner, and how much it changed its ecosystem. We can even guess why it had such absurdly small arms.",
+   "lead_en": "In recent decades we've learnt that T. rex, the most famous dinosaur, was not a loner, and how profoundly it shaped its ecosystem. We can even hazard a guess at why its arms were so absurdly small.",
    "source_hash": "f41c6669b9c0",
    "status": "complete"
   },
@@ -1625,8 +1626,8 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/copernicus-festival-2022-gdy-siec-sie-rwie-174048": {
-   "title_en": "Copernicus Festival 2022: when the web tears",
-   "lead_en": "Before our eyes, the foundation of our economy and of global society is breaking up into small, isolated fragments. Is the end of the internet as we know it coming?",
+   "title_en": "Copernicus Festival 2022: when the web breaks",
+   "lead_en": "The foundations of our global economy and society are splintering into small, isolated fragments before our eyes. Are we witnessing the end of the internet as we know it?",
    "source_hash": "21701332d8df",
    "status": "complete"
   },
@@ -1638,14 +1639,14 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/panstwo-swiadome-naduzyc-jak-pegasusy-zabijaja-demokracje-173842": {
-   "title_en": "A state aware of abuses: how \"Pegasuses\" kill democracy",
-   "lead_en": "They were meant to be used to surveil the most serious criminals. Spyware has become a dangerous temptation for countries that consider themselves law-abiding.",
+   "title_en": "The state knows about the abuses: how Pegasus and tools like it kill democracy",
+   "lead_en": "These tools were designed to keep the most serious criminals under surveillance. Spyware has since become a dangerous temptation for countries that pride themselves on the rule of law.",
    "source_hash": "5c3b9f327507",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/nazisci-sabotazysci-i-sims-3-ulubiona-gra-putina-173682": {
    "title_en": "Nazis, saboteurs and The Sims 3: Putin's favourite game",
-   "lead_en": "Another colourful humiliation for the Russian services? Unfortunately, there is method in the nonsense they concoct.",
+   "lead_en": "Another spectacular humiliation for Russia's intelligence services? Unfortunately, there is method in the madness.",
    "source_hash": "1c5ce7c3c0a4",
    "status": "complete"
   },
@@ -1657,7 +1658,7 @@
   },
   "https://www.tygodnikpowszechny.pl/pegasus-cyberszpiedzy-nie-znaja-dzis-granic-173562": {
    "title_en": "Pegasus: today's cyber-spies know no borders",
-   "lead_en": "Those spied on reportedly include not only Polish and Hungarian opposition figures but also at least five members of the European Commission, among them Justice Commissioner Didier Reynders. Who surveilled them, and why?",
+   "lead_en": "The surveillance targets reportedly include not only Polish and Hungarian opposition figures but also at least five European Commissioners, among them Justice Commissioner Didier Reynders. Who was spying on them, and why?",
    "source_hash": "31b47efc4d3c",
    "status": "complete"
   },
@@ -1687,7 +1688,7 @@
   },
   "https://www.tygodnikpowszechny.pl/zaginione-opowiesci-172516": {
    "title_en": "Lost stories",
-   "lead_en": "Methods borrowed from ecology have allowed literary scholars to estimate how many medieval works have not survived to our times.",
+   "lead_en": "Literary scholars have borrowed methods from ecology to estimate how many medieval works have been lost.",
    "source_hash": "47c2bdaef101",
    "status": "complete"
   },
@@ -1710,7 +1711,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/wiwisekcja-trolla-jak-dziala-putinowska-propaganda-172088": {
-   "title_en": "Vivisection of a troll: how Putin's propaganda works",
+   "title_en": "Dissecting a troll: how Putin's propaganda works",
    "lead_en": "Have you read online that \"refugees from Ukraine are persecuting Poles\", that they \"will overburden our state\", and that \"Russia did not attack civilians\"? This is how the mechanism of disinformation on social media works.",
    "source_hash": "da569fb6e8e3",
    "status": "complete"
@@ -1723,19 +1724,19 @@
   },
   "https://www.tygodnikpowszechny.pl/cyberwojna-na-tajnym-froncie-putina-171875": {
    "title_en": "Cyberwar: on Putin's secret front",
-   "lead_en": "Alongside the war Russia started with its aggression against Ukraine, another battle is being fought: a digital one. Cyberwar is also extraordinarily destructive, knows no borders and tries to fight for our minds too. Agata Kaźmierska and Wojciech Brzeziński, Tygodnik journalists and authors of the book \"Strefy cyberwojny\", explain.",
+   "lead_en": "Alongside Russia's war of aggression against Ukraine, another battle is raging online. Cyberwarfare is enormously destructive, knows no borders and reaches into our minds. Tygodnik journalists and Strefy cyberwojny authors Agata Kaźmierska and Wojciech Brzeziński explain.",
    "source_hash": "de6092744742",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/tajny-front-czesc-2-arsenal-hakerow-atak-trolli-171799": {
-   "title_en": "The secret front, part 2: the hackers' arsenal and the troll attack",
+   "title_en": "The secret front, part two: the hackers' arsenal and the onslaught of trolls",
    "lead_en": "An expert: in Poland some public-sector software dates back to Wałęsa's presidency. I would treat government declarations that cyberattacks are being repelled as PR. We simply have not seen any big attacks yet.",
    "source_hash": "1d6e53d43cbb",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/tajny-front-czesc-1-cyfrowe-starcie-nad-ukraina-171798": {
    "title_en": "The secret front, part 1: the digital clash over Ukraine",
-   "lead_en": "The battles of this war almost never make it into the media. Cyberwar is extraordinarily destructive and knows no borders. It even wants to reach into our heads.",
+   "lead_en": "The battles in this war rarely make the news. Cyberwarfare is extraordinarily destructive and knows no borders. It even reaches into our heads.",
    "source_hash": "1c85102cb3cb",
    "status": "complete"
   },
@@ -1759,12 +1760,12 @@
   },
   "https://www.tygodnikpowszechny.pl/pokaz-z-czlowiekiem-170702": {
    "title_en": "A display of people",
-   "lead_en": "Dominika Czarnecka and Dagnosław Demski: at the end of the 19th and the beginning of the 20th century, crowds came to such shows in Wrocław, Prague and Budapest, drawn by exoticism and entertainment.",
+   "lead_en": "Dominika Czarnecka and Dagnosław Demski: in the late nineteenth and early twentieth centuries, audiences in Wrocław, Prague and Budapest flocked to these shows, drawn by their exoticism and entertainment value.",
    "source_hash": "686c3dd02efb",
    "status": "complete"
   },
   "https://tygodnik.interia.pl/tygodnik/news-webb-to-tylko-poczatek-ludzkosc-otwiera-oczy-na-wszechswiat,nId,5797911": {
-   "title_en": "A glimpse into the aliens' backyard: humanity pursues its dreams",
+   "title_en": "A glimpse into the aliens' backyard: humanity pursues a dream",
    "lead_en": "The successful launch and deployment of the James Webb Space Telescope, a 10-billion-dollar astronomical super-observatory, is only the beginning of the adventure. During…",
    "source": "claude-2026-12-21 (korekta)",
    "source_hash": "c9985eb228cd",
@@ -1772,7 +1773,7 @@
   },
   "https://www.tygodnikpowszechny.pl/pegasusa-mozna-zastapic-170390": {
    "title_en": "Pegasus can be replaced",
-   "lead_en": "What PiS politicians say about Pegasus is worth listening to carefully. Between attempts to play the matter down and murky manoeuvring around the facts, they sometimes say something important.",
+   "lead_en": "It's worth listening carefully to what PiS politicians say about Pegasus. Amid efforts to play down the affair and evasions of the facts, they occasionally reveal something important.",
    "source_hash": "1db501035b01",
    "status": "complete"
   },
@@ -1795,7 +1796,7 @@
    "status": "complete"
   },
   "https://tvn24.pl/premium/teleskop-kosmiczny-jamesa-webba-zlote-origami-moze-odnalezc-zycie-we-wszechswiecie-st5534903": {
-   "title_en": "Golden origami worth 10 billion dollars: the Webb Telescope may find life in the universe",
+   "title_en": "Ten-billion-dollar golden origami: the Webb telescope may find life in the universe",
    "lead_en": "It could be either a great scientific revolution or a horrendously expensive disaster. The largest space telescope in history is setting off. It is so sensitive that it can glimpse the beginning of the universe. It is meant to open our eyes to the cosmos, but first it has to survive.",
    "source_hash": "b6a0d1346cb6",
    "status": "complete"
@@ -1808,7 +1809,7 @@
   },
   "https://www.tygodnikpowszechny.pl/pegasus-w-cuglach-169853": {
    "title_en": "Pegasus reined in",
-   "lead_en": "The lawsuit against the maker of Pegasus spyware, which also made headlines in Poland, does not mean such programs will disappear from the market or that security services will stop surveilling citizens this way. But those who want to use such tools in democratic countries should now think twice about whether it is worth it.",
+   "lead_en": "The lawsuit against the maker of Pegasus spyware, widely reported in Poland, doesn't mean such software will vanish from the market or that the security services will stop monitoring citizens this way. But anyone considering its use in a democracy should now think twice.",
    "source_hash": "4747a8419450",
    "status": "complete"
   },
@@ -1826,7 +1827,7 @@
   },
   "https://www.tygodnikpowszechny.pl/handlarze-gniewem-169533": {
    "title_en": "Merchants of anger",
-   "lead_en": "There is evidence that Facebook not only knew about its toxic influence but deliberately amplified it. This may be the beginning of its downfall. But we may also face even more Facebook, and a more dangerous one.",
+   "lead_en": "There is evidence that Facebook was aware of its toxic effects and deliberately amplified them. This could be the beginning of its downfall. Or we could end up with an even more pervasive and dangerous Facebook.",
    "source_hash": "735fa1431b21",
    "status": "complete"
   },
@@ -1849,7 +1850,7 @@
    "status": "complete"
   },
   "https://tvn24.pl/premium/awaria-facebooka-hegemon-wywrocil-sie-na-skorce-od-banana-5446372": {
-   "title_en": "The Facebook outage: the hegemon slipped on a banana skin",
+   "title_en": "Facebook's outage: a tech giant slips on a banana skin",
    "lead_en": "Even the biggest outage in Facebook's history, which coincided with damaging testimony by a former employee before the US Senate, did little harm to the internet behemoth. A few hours of downtime may have cost the company up to 140 million dollars, but that is peanuts compared with its daily revenue. Does that mean Facebook is immortal?",
    "source_hash": "ae152f4b6317",
    "status": "complete"
@@ -1874,7 +1875,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/awaria-na-iss-poczatek-konca-stacji-168951": {
-   "title_en": "A failure on the ISS: the beginning of the end for the station?",
+   "title_en": "A malfunction aboard the ISS: the beginning of the end for the station?",
    "lead_en": "",
    "source_hash": "af787f9d3f0a",
    "status": "complete"
@@ -1888,7 +1889,7 @@
   },
   "https://www.tygodnikpowszechny.pl/trzy-dekady-w-sieci-168782": {
    "title_en": "Three decades online",
-   "lead_en": "Connecting a few cables at the University of Warsaw 30 years ago opened a new era. The statement is both somewhat trite and completely inadequate to the scale of the phenomenon. On 17 August 1991 Poland connected to the internet.",
+   "lead_en": "Connecting a few cables at the University of Warsaw 30 years ago ushered in a new era. That sounds trite, but it doesn't come close to conveying the scale of what happened. On 17 August 1991, Poland joined the internet.",
    "source_hash": "a91e5fc3eb7b",
    "status": "complete"
   },
@@ -1917,14 +1918,14 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/upaly-w-kanadzie-nas-tez-czeka-168303": {
-   "title_en": "The heatwave in Canada: it awaits us too",
+   "title_en": "Canada's heatwave: a taste of what's to come for us",
    "lead_en": "",
    "source_hash": "fb73ce45cc4a",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/katastrofa-juz-tu-jest-168164": {
    "title_en": "The catastrophe is already here",
-   "lead_en": "Extreme weather events will become more frequent. Climate warming did not go away because of the pandemic, and it will affect us far more than the pandemic did.",
+   "lead_en": "Extreme weather will become more frequent. The pandemic didn't make global warming go away, and its effects on our lives will be far greater.",
    "source_hash": "89330d8895a6",
    "status": "complete"
   },
@@ -1967,12 +1968,12 @@
   },
   "https://www.tygodnikpowszechny.pl/lot-nad-marsem-167294": {
    "title_en": "A flight over Mars",
-   "lead_en": "The feat of the Ingenuity Mars helicopter, which took off for the second time last week, somewhat overshadowed another event that took place 64 metres away. There, aboard the Perseverance rover, the way to a crewed mission to Mars was opened.",
+   "lead_en": "The second flight of the Ingenuity Mars helicopter rather overshadowed another achievement 64 metres away. There, aboard the Perseverance rover, a breakthrough opened the way for a crewed mission to Mars.",
    "source_hash": "be3ab5fe5fdc",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/dane-policjantow-dla-kazdego-167296": {
-   "title_en": "Police officers' data for anyone",
+   "title_en": "Police officers' personal data, available to anyone",
    "lead_en": "It was not a hacker or other dark forces that revealed the data of 22,000 uniformed officers.",
    "source_hash": "160eba81f5bd",
    "status": "complete"
@@ -1984,7 +1985,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/jak-zbadac-badania-167172": {
-   "title_en": "How to examine research",
+   "title_en": "How to scrutinise scientific research",
    "lead_en": "During a pandemic, trust in science and its discoveries can be a matter of life and death. It is time to improve the process of doing science itself.",
    "source_hash": "c868530e5ca9",
    "status": "complete"
@@ -2021,7 +2022,7 @@
   },
   "https://www.tygodnikpowszechny.pl/zasady-spolecznosci-166229": {
    "title_en": "Community standards",
-   "lead_en": "A few private companies now hold a monopoly on matters important to entire societies. And they have just reached a turning point; we just do not know whether for better or worse.",
+   "lead_en": "A handful of private companies now have a monopoly over matters of vital importance to entire societies. They have reached a turning point; we just don't know whether it's for better or worse.",
    "source_hash": "508df31c520d",
    "status": "complete"
   },
@@ -2051,7 +2052,7 @@
   },
   "https://www.tygodnikpowszechny.pl/strach-przed-rozbiciem-lustra-165922": {
    "title_en": "The fear of breaking the mirror",
-   "lead_en": "In the face of the unknown, even competent scientists become above all people driven by fear, anger and desire. But emotions, as Lem's fictional science of Solaristics showed, are the enemy of knowledge.",
+   "lead_en": "Faced with the unknown, even capable scientists are still human beings driven by fear, anger and desire. But emotions, as Lem's fictional science of Solaristics showed, are the enemy of knowledge.",
    "source_hash": "50c0222f29a3",
    "status": "complete"
   },
@@ -2063,7 +2064,7 @@
   },
   "https://www.tygodnikpowszechny.pl/kosmiczny-wyscig-wchodzi-w-nowa-faze-165897": {
    "title_en": "The space race enters a new phase",
-   "lead_en": "A new flag has appeared on the Moon. It does not flutter. It does not need to in order to impress: it is the first flag without the US stars and stripes.",
+   "lead_en": "There's a new flag on the Moon. It doesn't flutter, nor does it need to in order to impress: it's the first flag there that doesn't bear the American stars and stripes.",
    "source_hash": "4532d49baf34",
    "status": "complete"
   },
@@ -2092,7 +2093,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/klawiatura-nie-zastapi-piora-wez-pisz-165148": {
-   "title_en": "A keyboard cannot replace a pen. So write",
+   "title_en": "A keyboard is no substitute for a pen. Get writing",
    "lead_en": "Research by Audrey van der Meer of the Norwegian University of Science and Technology shows that a pen or pencil activates the brain in ways that computers and smartphones cannot. That makes it easier, among other things, to remember information.",
    "source_hash": "8aea9e3b8248",
    "status": "complete"
@@ -2111,13 +2112,13 @@
   },
   "https://www.tygodnikpowszechny.pl/jak-sie-dobrze-zachowac-164837": {
    "title_en": "How to stay well preserved",
-   "lead_en": "A four-hundred-year-old wooden ship in perfect condition, a relic of the first age of globalisation, has just been discovered beneath the waters of the Baltic.",
+   "lead_en": "A remarkably well-preserved 400-year-old wooden ship has just been discovered beneath the Baltic, a relic of the first era of globalisation.",
    "source_hash": "b82bd3a347e2",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/dobrze-miec-problemy-164292": {
    "title_en": "It's good to have problems",
-   "lead_en": "Palaeoanthropologist Juan Luis Arsuaga: to create a civilisation you need hands, spatial vision and social life. All apes would be good candidates to succeed us.",
+   "lead_en": "Palaeoanthropologist Juan Luis Arsuaga: building a civilisation takes hands, spatial vision and social organisation. All apes would be good candidates to succeed us.",
    "source_hash": "60d455efad94",
    "status": "complete"
   },
@@ -2134,14 +2135,14 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/wyjatkowa-gra-bedzie-szkolna-lektura-163823": {
-   "title_en": "An exceptional game will become required school reading",
+   "title_en": "An extraordinary game becomes required reading in schools",
    "lead_en": "",
    "source_hash": "a85a1e360c26",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/konflikt-miedzy-donaldem-trumpem-twitterem": {
    "title_en": "The conflict between Donald Trump and Twitter",
-   "lead_en": "It is his main channel of communication and the tool through which he does politics: with his tweets the US president attacks opponents, fires and appoints people, and breaks and negotiates deals. And he does so more and more often.",
+   "lead_en": "Twitter is his main means of communication and his instrument of politics: the US president uses it to attack opponents, fire and hire people, scrap deals and negotiate new ones. And he is doing so more and more often.",
    "source_hash": "e0fa3bdac1a9",
    "status": "complete"
   },
@@ -2219,7 +2220,7 @@
   },
   "https://www.tygodnikpowszechny.pl/cyfrowa-epidemia-162299": {
    "title_en": "A digital epidemic",
-   "lead_en": "This is massive, coordinated disinformation: according to US services, thousands of social media accounts are spreading false reports about the SARS-CoV-2 coronavirus and sowing panic, which makes fighting the real threat extremely difficult.",
+   "lead_en": "This is disinformation on a massive, coordinated scale: US intelligence says thousands of social media accounts are spreading false reports about SARS-CoV-2 and sowing panic, making it extraordinarily difficult to deal with the real threat.",
    "source_hash": "c95dd0c6f5a5",
    "status": "complete"
   },
@@ -2260,14 +2261,14 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/unik-miliarderow-161427": {
-   "title_en": "The billionaires' dodge",
+   "title_en": "How the billionaires dodge the issue",
    "lead_en": "\"Big office, good salary, little work. Trips to exotic places.\"",
    "source_hash": "cc66219a0d45",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/cien-sztucznej-inteligencji-161200": {
    "title_en": "The shadow of artificial intelligence",
-   "lead_en": "It is not yet what we take it to be. And overestimating the intelligence of all the fridges, cars and toothbrushes we have grown used to may turn against us.",
+   "lead_en": "It isn't yet what we imagine it to be. And overestimating the intelligence of the fridges, cars and toothbrushes we've grown accustomed to could backfire.",
    "source_hash": "a3878ba81ff4",
    "status": "complete"
   },
@@ -2315,7 +2316,7 @@
   },
   "https://www.tygodnikpowszechny.pl/mechaniczni-asystenci-160491": {
    "title_en": "Mechanical assistants",
-   "lead_en": "Spot, a dog-like robot, is going on the open market. It is the first machine that behaves so much like a living creature ever to reach users' hands, and the beginning of a new era, at least in industry.",
+   "lead_en": "Spot, a dog-like robot, is going on sale to the public. It is the first machine this lifelike in its behaviour to reach users, and it heralds a new era, at least for industry.",
    "source_hash": "904b8ef75a6b",
    "status": "complete"
   },
@@ -2327,12 +2328,12 @@
   },
   "https://www.tygodnikpowszechny.pl/pytania-o-pegasusa-160283": {
    "title_en": "Questions about Pegasus",
-   "lead_en": "There is nothing unusual about special services using programs to penetrate mobile phones, from tracking contacts to remotely switching on the microphone. Not having such tools would show a lack of preparation for operating in the modern world.",
+   "lead_en": "There's nothing unusual about intelligence services using software to compromise mobile phones, from tracking contacts to remotely activating the microphone. Without such tools they'd be ill-equipped to operate in the modern world.",
    "source_hash": "8a1200742761",
    "status": "complete"
   },
   "https://web.archive.org/web/2020/https://www.logo24.pl/Logo24/7,154809,25123623,kosmiczna-wycieczka-kiedy-bedziemy-regularnie-latac-w-kosmos.html": {
-   "title_en": "A trip to space: when will we fly into space regularly?",
+   "title_en": "Tourism in space: when will spaceflight become routine?",
    "lead_en": "Exactly 50 years ago a man stood on the Moon. Remember: \"One small step for man, one giant leap for mankind.\" Half a century later we are a step away from space tourism. The question is how big that step still is.",
    "source_hash": "fe96e5d8b91f",
    "status": "complete"
@@ -2345,12 +2346,12 @@
   },
   "https://www.tygodnikpowszechny.pl/inzynier-marzen-159762": {
    "title_en": "The engineer of dreams",
-   "lead_en": "To some a genius, to others a charlatan. He picks ossified industries and revolutionises them by combining technologies far removed from each other. No one before Elon Musk had thought of it, or at least no one had the nerve.",
+   "lead_en": "A genius to some, a charlatan to others. He picks stagnant industries and revolutionises them by combining seemingly unrelated technologies. Nobody before Elon Musk had thought of doing it, or at least had the nerve to try.",
    "source_hash": "2017c984d29a",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/cios-ktory-wyszedl-z-sieci-159419": {
-   "title_en": "A blow that came from the web",
+   "title_en": "A blow from cyberspace",
    "lead_en": "Donald Trump has announced that he does not want to send soldiers to war with Iran. That does not mean there will be no war. It has been going on for a long time and has recently escalated to an unprecedented level. It is being fought in cyberspace.",
    "source_hash": "d85951fb8c7f",
    "status": "complete"
@@ -2393,7 +2394,7 @@
   },
   "https://www.tygodnikpowszechny.pl/perla-w-pekinskiej-koronie-157646": {
    "title_en": "The jewel in Beijing's crown",
-   "lead_en": "The US–China conflict over Huawei broke out at no accidental moment: the coming months will be decisive for 5G technology, which will revolutionise the world.",
+   "lead_en": "It is no coincidence that the US–China conflict over Huawei erupted when it did. The coming months will be decisive for 5G, a technology that promises to revolutionise the world.",
    "source_hash": "1040f3e51cf3",
    "status": "complete"
   },
@@ -2429,13 +2430,13 @@
   },
   "https://www.tygodnikpowszechny.pl/facebook-szkodzi-157048": {
    "title_en": "Facebook is harmful",
-   "lead_en": "At the start of every year Mark Zuckerberg announces a personal goal. In 2016 it was running 365 miles; the following year, milking cows.",
+   "lead_en": "At the start of each year Mark Zuckerberg announces a personal goal. In 2016, it was to run 365 miles; the following year, to milk cows.",
    "source_hash": "972eedbb1d04",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/biegiem-po-wodzie-156824": {
    "title_en": "Running on water",
-   "lead_en": "Geckos, tiny agile lizards, can run superbly on the surface of water, and scientists finally understand how. Washing powder and a camera helped.",
+   "lead_en": "Geckos, tiny and agile lizards, are remarkably good at running across water. Scientists have finally worked out how, with the help of washing powder and a camera.",
    "source_hash": "5082e30bdd0d",
    "status": "complete"
   },
@@ -2452,7 +2453,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/jaka-moralnosc-zaszczepimy-maszynom-156036": {
-   "title_en": "What morality will we instil in machines?",
+   "title_en": "What moral code will we give our machines?",
    "lead_en": "Given the choice, will we let an old man or a child die? A puppy or a kitten?",
    "source_hash": "e7acff0435d5",
    "status": "complete"
@@ -2483,7 +2484,7 @@
   },
   "https://www.tygodnikpowszechny.pl/norwedzy-elektryfikuja-lotnictwo-154980": {
    "title_en": "Norway is electrifying aviation",
-   "lead_en": "Europe's oil producers have had enough of exhaust fumes. More than half the cars registered in Norway are already hybrids or electric, and that is only the beginning. Oslo wants to electrify aviation.",
+   "lead_en": "Europe's oil producers have had enough of exhaust fumes. More than half the cars registered in Norway are hybrids or electric, and that's just the beginning. Oslo wants to electrify aviation.",
    "source_hash": "4b7d23a770e1",
    "status": "complete"
   },
@@ -2518,14 +2519,14 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/ziemia-wystawia-nam-rachunek-154019": {
-   "title_en": "The Earth is presenting us with the bill",
+   "title_en": "The Earth is sending us the bill",
    "lead_en": "More than 60 people killed by floods in Japan. Dozens killed by heat in Canada.",
    "source_hash": "ecaef946cb18",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/nasa-nowe-tropy-marsjanskiego-zycia-153357": {
    "title_en": "NASA: new leads to life on Mars?",
-   "lead_en": "The Red Planet has just become a much more interesting place, and potentially a much more living one. NASA has announced the discovery of huge deposits of organic molecules, which until recently we thought should not be there at all.",
+   "lead_en": "The Red Planet just got a lot more interesting, and possibly a lot more alive. NASA has announced the discovery of large deposits of organic molecules that, until recently, we thought shouldn't be there at all.",
    "source_hash": "269d7406bc4e",
    "status": "complete"
   },
@@ -2578,7 +2579,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/w-kosmosie-chinczycy-trzymaja-sie-mocno-151722": {
-   "title_en": "The Chinese are holding firm in space",
+   "title_en": "China holds its own in space",
    "lead_en": "A falling object appears in the sky. Nervous laughter can be heard off camera.",
    "source_hash": "b8f39b8faeec",
    "status": "complete"
@@ -2602,8 +2603,8 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/czas-zmieniac-czas-150432": {
-   "title_en": "Time to change the time?",
-   "lead_en": "We may be turning the clocks back for the last time. The PSL party wants Poland to abandon summer and winter time (meant to save energy) and stay on summer time after the spring change.",
+   "title_en": "Is it time to change the clocks?",
+   "lead_en": "We may be turning our clocks back for the last time. The Polish People's Party wants Poland to stop changing the clocks, supposedly to save energy, and remain on summer time after the spring change.",
    "source_hash": "769c13f078b7",
    "status": "complete"
   },
@@ -2626,13 +2627,13 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/klucz-do-kresu-komarow-149355": {
-   "title_en": "The key to ending mosquitoes",
+   "title_en": "The key to eliminating mosquitoes",
    "lead_en": "Paradise beaches and tropical resorts usually have a drawback that brochures rarely mention.",
    "source_hash": "b33d11cd7e2c",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/fake-video-nowa-bomba-propagandowa-149051": {
-   "title_en": "\"Fake video\": a new propaganda bomb",
+   "title_en": "Fake video: a new weapon of propaganda",
    "lead_en": "Scientists have just developed software that can reproduce anyone's facial expressions and create an image that matches lip movements to any text.",
    "source_hash": "dc793886d381",
    "status": "complete"
@@ -2644,14 +2645,14 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/peperoni-na-orbite-poprosze-148828": {
-   "title_en": "Pepperoni to orbit, please",
+   "title_en": "A pepperoni to orbit, please",
    "lead_en": "Sending a person into space takes billions of dollars and years of preparation. Making them want to stay in space longer takes a decent dinner.",
    "source_hash": "99bafc0b3287",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/wielki-final-sondy-cassini-147787": {
    "title_en": "Cassini's Grand Finale",
-   "lead_en": "If you must go, go out with a bang. That could be the motto of the Cassini mission. The probe, which has been studying Saturn up close for 13 years, is doomed. But its final months are meant to be a finale worthy of a Hollywood blockbuster.",
+   "lead_en": "If you have to go, go out with a bang. That could be the motto of the Cassini mission. The probe has spent 13 years studying Saturn up close and is now doomed, but its final months are intended to provide a finale worthy of a Hollywood blockbuster.",
    "source_hash": "bd05b4d0dad7",
    "status": "complete"
   },
@@ -2669,7 +2670,7 @@
   },
   "https://www.tygodnikpowszechny.pl/bron-masowego-cyberrazenia-146404": {
    "title_en": "Weapons of mass cyber-destruction",
-   "lead_en": "A digital arms race is under way in the information space. The balance of power is different from before: Europe has overslept, unlike Russia and China. Meanwhile cyberwar is already threatening democracy.",
+   "lead_en": "A digital arms race is under way in the world of information. The balance of power has shifted: Europe has been caught napping, while Russia and China have not. Cyberwarfare is already threatening democracy.",
    "source_hash": "f750050e97d8",
    "status": "complete"
   },
@@ -2692,8 +2693,8 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/budzimy-sie-z-reka-w-facebooku-68410": {
-   "title_en": "We wake up with our hand in Facebook",
-   "lead_en": "Facebook's only goal is for people to spend as much time on it as possible. Algorithms select the content on users' walls to encourage them to click. They choose posts that stir emotions and do not clash with the user's worldview…",
+   "title_en": "Waking up with Facebook",
+   "lead_en": "Facebook's sole aim is to keep people on the platform for as long as possible. Algorithms pick the content for users' feeds to entice them to click, selecting posts that stir emotions and reinforce their worldview…",
    "source": "claude-2026-12-21 (korekta)",
    "source_hash": "33a6d369681a",
    "status": "complete"
@@ -2712,7 +2713,7 @@
   },
   "https://www.tygodnikpowszechny.pl/tabloidowa-astronomia-35811": {
    "title_en": "Tabloid astronomy",
-   "lead_en": "It is rare for news from three thousand years ago to go round every website, let alone for the world's largest space agency to have to explain itself over it.",
+   "lead_en": "It's rare for a story from 3,000 years ago to make headlines on every website, much less force the world's largest space agency to explain itself.",
    "source_hash": "f3e0387e6334",
    "status": "complete"
   },
@@ -2735,20 +2736,20 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/energia-sloneczna-pulap-mozliwosci-34920": {
-   "title_en": "Solar energy: the ceiling of possibility",
+   "title_en": "Solar energy: how far can it take us?",
    "lead_en": "A trip around the world, excitement, breathtaking views: yes, that part of the Solar Impulse mission sounds wonderful.",
    "source_hash": "afdc2c0e77fb",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/robot-w-domu-i-w-zagrodzie-34741": {
    "title_en": "A robot at home and on the farm",
-   "lead_en": "Who wouldn't want a cyber-housekeeper? The problem is that the simplest household chores turn out to be a challenge for machines. They cope easily with static tasks. Dealing with people is another matter.",
+   "lead_en": "Who wouldn't want a robot housekeeper? The problem is that even the simplest household chores are a challenge for machines. They're good at predictable tasks; dealing with people is another matter.",
    "source_hash": "0be3ff8ca429",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/odtajniono-kod-programu-misji-na-ksiezyc-34573": {
-   "title_en": "The code for the Moon mission programme declassified",
-   "lead_en": "One walk on the Moon was enough for the world to learn the names Armstrong and Aldrin. But they were taken to the Moon by a 24-year-old working mother, who also laid the foundations of the modern world.",
+   "title_en": "The code behind the Moon missions is declassified",
+   "lead_en": "A single walk on the Moon was enough to make Armstrong and Aldrin household names. But it was a 24-year-old working mother who got them there, and in the process laid the foundations of the modern world.",
    "source_hash": "97488f5045eb",
    "status": "complete"
   },
@@ -2838,7 +2839,7 @@
   },
   "https://www.tygodnikpowszechny.pl/z-perspektywy-360-stopni-31977": {
    "title_en": "From a 360-degree perspective",
-   "lead_en": "2016 is meant to be the year of virtual reality. The biggest players in computing, smartphones and entertainment have invested billions in it. But the new technology also raises ethical challenges.",
+   "lead_en": "2016 is supposed to be the year of virtual reality. The biggest names in computing, mobile phones and entertainment have poured billions into it. But the new technology raises ethical questions, too.",
    "source_hash": "d042f0e916b7",
    "status": "complete"
   },
@@ -2861,7 +2862,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/sluchacz-gwiazd-31020": {
-   "title_en": "The listener to the stars",
+   "title_en": "Listening to the stars",
    "lead_en": "SETI radio astronomer Seth Shostak: I'll bet you a cup of coffee that we'll find intelligent life within 20 years.",
    "source_hash": "b8ff5b11a218",
    "status": "complete"
@@ -2880,7 +2881,7 @@
   },
   "https://www.tygodnikpowszechny.pl/gdzie-oni-sa-30200": {
    "title_en": "Where are they?",
-   "lead_en": "The search for aliens has long ceased to be science fiction and has become serious science. Stephen Hawking has announced the start of the biggest hunt for other intelligences in history.",
+   "lead_en": "The search for extraterrestrial life has long since left science fiction behind and become serious science. Stephen Hawking has announced the biggest search for extraterrestrial intelligence in history.",
    "source_hash": "25f49db4aa8d",
    "status": "complete"
   },
@@ -2891,13 +2892,13 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/internet-rzeczy-bez-hamulca-29532": {
-   "title_en": "The internet of things without brakes",
+   "title_en": "The internet of things, with no brakes",
    "lead_en": "Everyday objects connected to the internet are meant to make daily tasks easier. For now they put our privacy and health at risk.",
    "source_hash": "5c87ac9f45a2",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/popsulismy-atmosfere-29337": {
-   "title_en": "We have spoiled the atmosphere",
+   "title_en": "We've damaged the atmosphere",
    "lead_en": "Heatwaves and devastating storms? It will only get worse. The world will become a more dangerous place, Poland included.",
    "source_hash": "27f06a4f7d70",
    "status": "complete"
@@ -2933,8 +2934,8 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/nadchodza-czasy-gwiezdnej-flotylli-28349": {
-   "title_en": "The age of the star fleet is coming",
-   "lead_en": "We are in a crisis: humanity has nothing to fly into space with. But work is under way on new vehicles that will completely change life on Earth.",
+   "title_en": "The age of the star fleet is approaching",
+   "lead_en": "We're in a crisis: humanity has nothing to fly into space in. But new spacecraft are being developed that will transform life on Earth.",
    "source_hash": "ad2c26742b15",
    "status": "complete"
   },
@@ -2981,20 +2982,20 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/karzel-z-rubiezy-25675": {
-   "title_en": "The dwarf from the outer edges",
+   "title_en": "A dwarf from the outer reaches",
    "lead_en": "After nine years the New Horizons mission is nearing its climax. It is to study one of the most mysterious objects in the Solar System: asteroid 134340, better known as Pluto.",
    "source_hash": "960219f7151f",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/czego-wiara-naucza-o-wierze-w-nauke-25586": {
-   "title_en": "What faith teaches about faith in science",
+   "title_en": "What faith teaches us about trust in science",
    "lead_en": "Religious beliefs have a strong influence on how space research is perceived.",
    "source_hash": "e55294286353",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/wiecej-niz-gra-25195": {
    "title_en": "More than a game",
-   "lead_en": "This is a war computer game that gives the player fear, desperation and helplessness instead of a sense of power and strength.",
+   "lead_en": "This war game makes players feel fear, desperation and helplessness rather than giving them a sense of power and strength.",
    "source_hash": "4e4e8b60e46c",
    "status": "complete"
   },
@@ -3005,14 +3006,14 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/rejs-w-kosmos-to-trzeba-przezyc-24843": {
-   "title_en": "A cruise into space: something you have to survive",
-   "lead_en": "Test pilot Peter Siebold should hardly have survived the crash. What lessons does his case hold for the future of space flight?",
+   "title_en": "A cruise into space: an experience you have to survive",
+   "lead_en": "By rights, test pilot Peter Siebold shouldn't have survived the crash. What can his experience teach us about the future of spaceflight?",
    "source_hash": "3cd563d65f0c",
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/nauka-ma-przyszlosc-24282": {
    "title_en": "Science has a future",
-   "lead_en": "There is good news: we roughly know what we don't know. So we can concentrate on solving the puzzles posed by the universe, or by our brain.",
+   "lead_en": "The good news is that we have a rough idea of what we don't know. We can focus on solving the mysteries of the universe or the human brain.",
    "source_hash": "a6902c91064a",
    "status": "complete"
   },
@@ -3029,7 +3030,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/mh17-lecial-tamtedy-zeby-bylo-bezpieczniej-23612": {
-   "title_en": "MH17 flew that way… to be safer",
+   "title_en": "MH17 took that route… because it was considered safer",
    "lead_en": "From 10,000 metres it is hard to spot the traces of war with the naked eye. To the crew of flight MH17, Donbas would have looked like any other part of Ukraine. Peaceful.",
    "source_hash": "88498712d91a",
    "status": "complete"
@@ -3054,7 +3055,7 @@
   },
   "https://www.tygodnikpowszechny.pl/archeologia-w-czasach-zarazy": {
    "title_en": "Archaeology in the time of plague",
-   "lead_en": "Doctors hope that the skeletons of Black Death victims will help us prepare for a possible great pandemic, because, appearances notwithstanding, one still threatens us.",
+   "lead_en": "Doctors hope the skeletons of Black Death victims will help us prepare for a possible future pandemic. Contrary to appearances, a threat of that scale still hangs over us.",
    "source_hash": "60451596dda1",
    "status": "complete"
   },
@@ -3072,7 +3073,7 @@
   },
   "https://www.tygodnikpowszechny.pl/0003-sekundy-od-chwaly-22022": {
    "title_en": "0.003 seconds from glory",
-   "lead_en": "Sports timing systems demand far more precision and skill from engineers than Olympians have to show.",
+   "lead_en": "Engineers designing sports timing systems must work with even greater precision and skill than the Olympians themselves.",
    "source_hash": "5b9931b96c53",
    "status": "complete"
   },
@@ -3083,7 +3084,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/sprawnosci-robotow-21645": {
-   "title_en": "Robots' abilities",
+   "title_en": "What robots can do",
    "lead_en": "Advances in robotics will make wheelchairs obsolete. Robots are also meant to support people in rescue operations. A big step in that direction will be taken this year, or more precisely, a kick.",
    "source_hash": "a5037f2756e1",
    "status": "complete"
@@ -3107,8 +3108,8 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/vademecum-jak-zyc-z-wielkimi-bracmi-20734": {
-   "title_en": "A handbook for living with Big Brothers",
-   "lead_en": "We will not disappear from the sights of the companies and institutions collecting data about us. But we do not have to make their lives easier. We can at least try to fight for our privacy.",
+   "title_en": "A guide to living with Big Brothers",
+   "lead_en": "We can't escape the gaze of companies and institutions collecting data about us. But we don't have to make their job any easier. We can at least try to defend our privacy.",
    "source_hash": "81c67725fd6f",
    "status": "complete"
   },
@@ -3144,7 +3145,7 @@
   },
   "https://www.tygodnikpowszechny.pl/najwazniejsze-pytanie-ludzkosci-17405": {
    "title_en": "Humanity's most important question",
-   "lead_en": "Astronaut Marsha Ivins: for 50 years crewed flights have explored only our orbit, our immediate neighbourhood. We have sent only a few probes and 12 people to our own Moon and have explored only a tiny part of it. The age of explorers is far from over.",
+   "lead_en": "Astronaut Marsha Ivins: for 50 years crewed spaceflight has taken us no further than Earth's orbit, our immediate neighbourhood. We've sent only a few probes and 12 people to our own Moon and explored only a small fraction of it. The age of exploration is far from over.",
    "source_hash": "3f6c806f2199",
    "status": "complete"
   },
@@ -3173,7 +3174,7 @@
    "status": "complete"
   },
   "https://www.tygodnikpowszechny.pl/kosmiczne-kwoty-139922": {
-   "title_en": "Space sums",
+   "title_en": "Astronomical sums",
    "lead_en": "What is the end of an era for NASA is a new beginning for others. A new space race is starting. This time it will not end with planting a flag and declaring victory.",
    "source_hash": "4e41cf8bbace",
    "status": "complete"
