@@ -51,7 +51,8 @@ Strict rules:
 - If the Polish text is cut off mid-sentence, translate only what is there and end with "…". Never complete an unfinished sentence.
 - Each item is independent: never move information from one item to another.
 - Keep proper names as they are. Do not translate titles of books ("Strefy cyberwojny", "Co to będzie?", "Krzemowa kompania") or series names ("WybierAI: algorytmy demokracji", "Algorytmy demokracji 2023", "Miłego antropocenu!"); keep them exactly in Polish.
-- British spelling and conventions; sober and concise, no clickbait, no added emphasis.
+- Write fluent, idiomatic British English as a professional news editor would: concise headlines and readable standfirsts, natural collocations and rhythm. Avoid word-for-word Polish syntax, bureaucratic jargon, unnecessary abstractions and generic promotional language. Prefer concrete verbs, active voice and sentence case where natural. Do not introduce clickbait or add emphasis.
+- Reread each translation against the original before returning it; preserve ambiguity, qualifications, quoted speech and the author's tone. Keep deliberate wordplay when possible; choose a natural equivalent only if it preserves meaning.
 - Drop bracketed section tags such as [Tematy Tygodnika] or [JAGIELSKI STORY #48].
 Return only JSON: {"items": [{"id": <id>, "title_en": "...", "lead_en": "..."}]} with exactly one entry per input id; lead_en is "" when the input lead is empty."""
 

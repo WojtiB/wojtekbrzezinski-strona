@@ -1,10 +1,11 @@
-# Książki. Tytuły i podtytuły zawsze w oryginale (także w wersji EN).
+# Książki. Tytuły i podtytuły zawsze w oryginale (także w wersji EN); title_gloss_en to wyłącznie objaśniające tłumaczenie tytułu, nie tytuł wydania.
 # desc: akapity; w katalogu pokazywany jest pierwszy, na podstronie całość.
 # Sekcje reviews / interviews / events / excerpt / related (lista adresów tekstów) pokazują się tylko, gdy nie są puste.
 # editions: lista wydań (na przyszłość kolejnych wydań).
 - slug: krzemowa-kompania
   title: Krzemowa kompania
   subtitle: Jak kolonizuje nas Big Tech
+  title_gloss_en: "The Silicon Company: How Big Tech Is Colonising Us"
   authors: [Agata Kaźmierska, Wojciech Brzeziński]
   publisher: { pl: Wydawnictwo Port, en: Port }
   year: 2026
@@ -18,9 +19,9 @@
 
       Największe firmy technologiczne kontrolują infrastrukturę, za pośrednictwem której pracujemy, rozmawiamy, robimy zakupy i dowiadujemy się o świecie. Od ich decyzji coraz częściej zależy także funkcjonowanie państw. Przyglądamy się temu, jak powstała ta potęga, kto sprawuje nad nią kontrolę i ile suwerenności jesteśmy gotowi oddać w zamian za wygodę.
     en: |
-      Centuries ago, European trading companies built empires, ruled territories and assumed the powers of governments. Today, we're witnessing the rise of a different kind of empire.
+      Centuries ago, European trading companies built empires, governed territories and wielded powers usually reserved for states. Today, a different kind of empire is emerging.
 
-      The world's largest technology companies control much of the infrastructure through which we work, communicate, shop and learn about the world. Governments, too, increasingly depend on their decisions. We explore how these companies acquired their power, who can hold them accountable, and how much sovereignty we're willing to trade for convenience.
+      The world's largest technology companies control much of the infrastructure on which we depend to work, communicate, shop and learn about the world. Governments increasingly depend on their decisions, too. How did these companies become so powerful? Who can hold them accountable? And how much sovereignty are we prepared to trade for convenience?
   reviews: []
   interviews: []
   events: []
@@ -30,6 +31,7 @@
 - slug: co-to-bedzie
   title: Co to będzie?
   subtitle: Krótki przewodnik po końcach świata
+  title_gloss_en: "What Comes Next? A Brief Guide to the Ends of the World"
   authors: [Agata Kaźmierska, Wojciech Brzeziński]
   publisher: { pl: Wydawnictwo Port, en: Port }
   year: 2025
@@ -45,9 +47,9 @@
 
       Przyglądamy się możliwym scenariuszom końca świata, sprawdzamy, jak blisko katastrofy znaleźliśmy się już w przeszłości, i zastanawiamy się, czy na koniec świata można się przygotować. O sprawach śmiertelnie poważnych piszemy z przymrużeniem oka.
     en: |
-      The world was supposed to end many times. We're still here, but there's a remarkably long list of things that could go wrong: cosmic disasters, climate change, pandemics, rebellious robots and even the collapse of the internet.
+      The world has been predicted to end countless times. So far, it hasn't. But there's no shortage of things that could go wrong: cosmic catastrophes, climate change, pandemics, rebellious robots and even the collapse of the internet.
 
-      We explore possible scenarios for the end of the world, examine how close humanity has already come to catastrophe, and ask whether there's anything we can do to prepare. A book about deadly serious subjects, written with a sense of humour.
+      We look at the many ways civilisation might meet its end, how close humanity has already come to catastrophe and whether we can prepare for the next one. A book about deadly serious subjects that doesn't always take itself too seriously.
   reviews: []
   interviews: []
   events: []
@@ -57,6 +59,7 @@
 - slug: strefy-cyberwojny
   title: Strefy cyberwojny
   subtitle: ""
+  title_gloss_en: "Cyberwar Zones"
   authors: [Agata Kaźmierska, Wojciech Brzeziński]
   publisher: { pl: Oficyna 4eM, en: Oficyna 4eM }
   year: 2018
@@ -69,9 +72,9 @@
 
       Przyglądamy się mechanizmom internetowej propagandy, cyfrowej inwigilacji i zagrożeniom związanym z algorytmami. Pokazujemy, jak działają i co możemy zrobić, żeby się przed nimi bronić.
     en: |
-      The internet gives us access to vast amounts of knowledge, connects us with people around the world and makes everyday life easier. It also provides powerful tools for those who want to manipulate us, influence our decisions and exploit our data.
+      The internet gives us unprecedented access to knowledge, connects us with people around the world and makes everyday life easier. It also gives those who would manipulate us, shape our decisions and exploit our data powerful new tools.
 
-      We examine online propaganda, digital surveillance and the threats posed by algorithms, exploring how they work and what we can do to protect ourselves.
+      We investigate the machinery of online propaganda, digital surveillance and the dangers of algorithms, showing how they work and what we can do to protect ourselves.
   reviews: []
   interviews: []
   events: []

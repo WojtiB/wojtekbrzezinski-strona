@@ -360,7 +360,7 @@ def page(key, title, body, desc='', slug=None, alt=None, ld=None, image=None, og
 <div><p class="serif" style="margin:0">Wojciech Brzeziński</p>
 <p class="muted" style="margin:10px 0 0">{e(statement)}</p>
 <p style="margin:16px 0 0"><a class="mail" href="mailto:{site['email']}">{site['email']}</a></p></div>
-<div><h2>{t('Na skróty', 'Shortcuts')}</h2><ul>
+<div><h2>{t('Na skróty', 'Quick links')}</h2><ul>
 <li><a href="{U('speaking', 'materialy-prasowe')}">{t('Dla redakcji', 'For editors')}</a></li>
 <li><a href="{U('speaking', 'dla-organizatorow')}">{t('Dla organizatorów', 'For event organisers')}</a></li>
 <li><a href="{U('science', 'dydaktyka')}">{t('Dla studentów', 'For students')}</a></li>
@@ -431,12 +431,19 @@ def press_kit(id_):
         photos += (f'<figure><a href="{A(p["file"])}" download><img src="{A(p["file"])}" alt="Wojciech Brzeziński — {e(tr(p["caption"]))}" loading="lazy"></a>'
                    f'<figcaption class="meta">{e(tr(p["caption"]))} · <a class="link" href="{A(p["file"])}" download>JPG, {t("pełna rozdzielczość", "full resolution")}</a>' + (f'<br>{cr}' if cr else '') + '</figcaption></figure>')
     terms = f'<p class="meta" style="margin-top:16px">{e(tr(bios.get("photo_terms")))}</p>' if bios.get('photo_terms') else ''
-    return section(id_, t('Biogramy i zdjęcia prasowe', 'Biographies and press photographs'),
+    return section(id_, t('Biogramy i zdjęcia prasowe', 'Press biographies and photographs'),
                    f'<div class="cols-2 press-kit"><div>{bios_html}</div><div><div class="press">{photos}</div>{terms}</div></div>')
 
 
 # ---------------------------------------------------------------- strony
 BOOK = {b['slug']: b for b in books}
+
+
+def book_title_gloss(b):
+    """Unofficial English rendering; never replace the original published title."""
+    if LANG == 'en' and b.get('title_gloss_en'):
+        return f'<p class="meta">English title translation: {e(b["title_gloss_en"])}</p>'
+    return ''
 
 
 def book_short(b):
@@ -448,9 +455,9 @@ def p_home():
     f = pages.get('featured') or {}
     if f.get('type') == 'book' and f.get('ref') in BOOK:
         b = BOOK[f['ref']]
-        feat = f'''<section class="section wrap" aria-labelledby="feat"><div class="section-head"><p class="label" id="feat">{t('Na pierwszym planie', 'In focus')}</p></div>
+        feat = f'''<section class="section wrap" aria-labelledby="feat"><div class="section-head"><p class="label" id="feat">{t('Na pierwszym planie', 'Featured')}</p></div>
 <div class="feature"><a href="{U('book', slug=b['slug'])}"><img class="cover" src="{A(b['cover'])}" alt="{t('Okładka książki', 'Book cover')}: {e(b['title'])}" width="376" height="531"></a>
-<div><p class="label">{t('Książka', 'Book')} · {b['year']}</p><h2 lang="pl"><a href="{U('book', slug=b['slug'])}">{e(b['title'])}</a></h2>{f'<p class="sub" lang="pl">{e(b["subtitle"])}</p>' if b.get('subtitle') else ''}
+<div><p class="label">{t('Książka', 'Book')} · {b['year']}</p><h2 lang="pl"><a href="{U('book', slug=b['slug'])}">{e(b['title'])}</a></h2>{f'<p class="sub" lang="pl">{e(b["subtitle"])}</p>' if b.get('subtitle') else ''}{book_title_gloss(b)}
 <p class="desc">{e(book_short(b))}</p><p class="meta">{t('z Agatą Kaźmierską', 'with Agata Kaźmierska')} · {e(tr(b['publisher']))}{'' if LANG == 'pl' else ' · <span class="lang">In Polish</span>'}</p>
 <p style="margin:16px 0 0"><a class="more" href="{U('book', slug=b['slug'])}">{t('O książce', 'About the book')} →</a></p></div></div></section>'''
     latest = ''.join(entry(kind_label(a) + ' · ' + e(a['outlet']), art_title(a), art_meta(a, outlet=False)) for a in ARTS[:5])
@@ -461,7 +468,7 @@ def p_home():
 <figure><img src="{A('portret-biurko.jpg')}" alt="Wojciech Brzeziński" width="2048" height="1366">{photo_credit('portret-biurko.jpg')}</figure></section>
 {feat}
 <div class="wrap section"><div class="cols-2">
-<section class="latest" aria-labelledby="h-latest"><div class="section-head"><h2 id="h-latest">{t('Najnowsze publikacje', 'Latest publications')}</h2><a class="more" href="{U('writing')}">{t('Wszystkie teksty', 'All writing')} →</a></div>{latest}</section>
+<section class="latest" aria-labelledby="h-latest"><div class="section-head"><h2 id="h-latest">{t('Najnowsze publikacje', 'Recent work')}</h2><a class="more" href="{U('writing')}">{t('Wszystkie teksty', 'All writing')} →</a></div>{latest}</section>
 {now_section()}
 </div></div>
 {section('obszary', t('Czym się zajmuję', 'What I do'), '<div class="areas">' + ''.join(f'<a href="{U(x["key"])}"><h3>{e(tr(x["title"]))}</h3><p>{e(tr(x["text"]))}</p></a>' for x in pages['areas']) + '</div>')}
@@ -521,7 +528,7 @@ def now_section():
     if not items:
         return ''
     items.sort(key=lambda i: i[0])
-    return f'<section aria-labelledby="h-now"><div class="section-head"><h2 id="h-now">{t("Teraz i wkrótce", "Now and next")}</h2></div>{"".join(i[2] for i in items)}</section>'
+    return f'<section aria-labelledby="h-now"><div class="section-head"><h2 id="h-now">{t("Teraz i wkrótce", "Now & upcoming")}</h2></div>{"".join(i[2] for i in items)}</section>'
 
 
 def p_about():
@@ -539,7 +546,7 @@ def p_about():
     langs = research.get('languages', {}).get(LANG, '')
     body = head(t('O mnie', 'About'), tr(pages['personal_statement']), photo=('portret-postac.jpg', '50% 12%', 'Grażyna Makara'),
                 extra=on_page([('przebieg', t('Przebieg pracy', 'Career')), ('stypendia' if fel else '', t('Stypendia', 'Fellowships')),
-                               ('nagrody', t('Nagrody', 'Awards')), ('wyksztalcenie', t('Wykształcenie', 'Education')), ('biogramy', t('Biogramy i zdjęcia', 'Biographies and photos'))]))
+                               ('nagrody', t('Nagrody', 'Awards')), ('wyksztalcenie', t('Wykształcenie', 'Education')), ('biogramy', t('Biogramy i zdjęcia', 'Press biographies and photos'))]))
     body += f'<div class="wrap section"><div class="prose about">{paras(tr(pages["about"]))}</div></div>'
     body += section('przebieg', t('Przebieg pracy', 'Career'), exp)
     body += section('stypendia', t('Stypendia', 'Fellowships'), fel)
@@ -582,7 +589,7 @@ def p_writing():
 </form>
 <div class="result-bar"><span class="count" role="status" aria-live="polite"></span><button class="link-btn clear" type="button" hidden>{t('Wyczyść filtry', 'Clear all filters')}</button></div>
 <div class="results"></div>
-<p style="margin:32px 0 0"><button class="btn load-more" type="button">{t('Pokaż starsze', 'Show older')}</button></p>
+<p style="margin:32px 0 0"><button class="btn load-more" type="button">{t('Pokaż starsze', 'Show more')}</button></p>
 ''' + (f'<p class="meta" style="margin-top:32px">{t("Krótsze formy", "Shorter pieces")}: ' + ', '.join(f'<a class="link" href="{e(o["url"])}">{e(o["name"])}</a>' for o in sec) + '.</p>' if sec else '') + f'''
 </section>
 <script>window.TOPICS={json.dumps({k: topic(k) for k in TOPICS}, ensure_ascii=False)};window.MONTHS={json.dumps(MONTHS[LANG], ensure_ascii=False)};</script>
@@ -640,7 +647,7 @@ def p_books():
     for b in books:
         note = f'<p style="margin:12px 0 0"><span class="label special">{e(tr(b["note"]))}</span></p>' if b.get('note') else ''
         rows += f'''<article class="book"><a href="{U('book', slug=b['slug'])}"><img class="cover" src="{A(b['cover'])}" alt="{t('Okładka', 'Cover')}: {e(b['title'])}" width="376" height="531"></a><div>
-<p class="label">{e(tr(b['publisher']))} · {b['year']}</p><h2 lang="pl"><a href="{U('book', slug=b['slug'])}">{e(b['title'])}</a></h2>{f'<p class="sub" lang="pl">{e(b["subtitle"])}</p>' if b.get('subtitle') else ''}
+<p class="label">{e(tr(b['publisher']))} · {b['year']}</p><h2 lang="pl"><a href="{U('book', slug=b['slug'])}">{e(b['title'])}</a></h2>{f'<p class="sub" lang="pl">{e(b["subtitle"])}</p>' if b.get('subtitle') else ''}{book_title_gloss(b)}
 <p style="margin:16px 0 0;max-width:40em">{e(book_short(b))}</p><p class="meta">{t('z Agatą Kaźmierską', 'with Agata Kaźmierska')}{'' if LANG == 'pl' else ' · <span class="lang">In Polish</span>'}</p>{note}
 <p style="margin:16px 0 0"><a class="more" href="{U('book', slug=b['slug'])}">{t('O książce', 'About the book')} →</a></p></div></article>'''
     tl = ''.join(dated_row(str(x.get('year', '')), f'<span class="t">{e(x["title"])} — {t("polski przekład", "Polish translation")}</span>', e(tr(x['desc']))) for x in translations)
@@ -660,14 +667,14 @@ def p_book(b):
         facts += f'<dt>ISBN</dt><dd>{e(ed["isbn"])}</dd>'
     facts += f'<dt>{t("Język", "Language")}</dt><dd>{t("polski", "Polish")}</dd>'
     if b.get('note'):
-        facts += f'<dt>{t("Wyróżnienie", "Distinction")}</dt><dd>{e(tr(b["note"]))}</dd>'
+        facts += f'<dt>{t("Wyróżnienie", "Recognition")}</dt><dd>{e(tr(b["note"]))}</dd>'
     rel = [x for x in ARTS if x['url'] in (b.get('related') or [])]
     def lst(key, pl, en):
         xs = b.get(key) or []
         return section(key, t(pl, en), ''.join(entry(e(tr(x.get('label', ''))), f'<span class="t"><a href="{e(x.get("url", "#"))}">{e(tr(x.get("title", "")))}</a></span>', e(tr(x.get('note', '')))) for x in xs))
     body = f'''<section class="wrap page-head"><nav class="crumbs" aria-label="{t('Ścieżka', 'Breadcrumbs')}"><a href="{U('books')}">{t('Książki', 'Books')}</a></nav>
 <div class="book single"><img class="cover" src="{A(b['cover'])}" alt="{t('Okładka', 'Cover')}: {e(b['title'])}" width="376" height="531">
-<div><p class="label">{t('Książka', 'Book')} · {b['year']}{'' if LANG == 'pl' else ' · <span class="lang">In Polish</span>'}</p><h1 lang="pl" style="margin-top:8px">{e(b['title'])}</h1>{f'<p class="sub big" lang="pl">{e(b["subtitle"])}</p>' if b.get('subtitle') else ''}
+<div><p class="label">{t('Książka', 'Book')} · {b['year']}{'' if LANG == 'pl' else ' · <span class="lang">In Polish</span>'}</p><h1 lang="pl" style="margin-top:8px">{e(b['title'])}</h1>{f'<p class="sub big" lang="pl">{e(b["subtitle"])}</p>' if b.get('subtitle') else ''}{book_title_gloss(b)}
 <div class="prose" style="margin-top:20px">{paras(tr(b['desc']))}</div>
 <dl class="facts">{facts}</dl>
 {f'<p style="margin:24px 0 0"><a class="btn solid" href="{e(b["url"])}">{t("Strona książki u wydawcy", "Publisher’s page")} →</a></p>' if b.get('url') else ''}</div></div></section>
@@ -706,7 +713,7 @@ def p_science():
     body = head(t('Nauka', 'Research & Teaching'), tr(sci['intro']), photo=('portret-kolumny.jpg', '50% 18%'), extra=on_page([('dydaktyka', t('Dydaktyka', 'Teaching')), ('badania', t('Zainteresowania badawcze', 'Research interests')), ('wspolpraca', t('Współpraca naukowa', 'Research collaboration'))]))
     body += section('dydaktyka', t('Dydaktyka', 'Teaching'), f'<div class="prose">{paras(tr(sci["teaching"]))}</div><div style="margin-top:24px">{courses}</div>')
     body += section('szkolenia', t('Szkolenia i warsztaty', 'Training and workshops'), training)
-    body += section('rady', t('Rady i jury', 'Boards and juries'), boards)
+    body += section('rady', t('Rady i jury', 'Boards and judging panels'), boards)
     body += section('badania', t('Zainteresowania badawcze', 'Research interests'), f'<div class="side-layout"><div class="prose">{paras(tr(sci["research"]))}</div><aside><p class="label">ORCID</p><p style="margin:8px 0 0"><a class="link" href="https://orcid.org/{site["links"][2]["url"].rsplit("/", 1)[-1]}">{site["links"][2]["url"].rsplit("/", 1)[-1]}</a></p></aside></div>')
     body += section('projekty', t('Projekty badawcze', 'Research projects'), projects)
     body += section('publikacje', t('Publikacje naukowe', 'Academic publications'), pubs)
@@ -726,7 +733,7 @@ def p_course(c):
         facts += f'<dt>{t("Język zajęć", "Language")}</dt><dd>{e(tr(c["language"]))}</dd>'
     if c.get('format') and tr(c['format']):
         facts += f'<dt>{t("Forma", "Format")}</dt><dd>{e(tr(c["format"]))}</dd>'
-    facts += f'<dt>{t("Prowadzący", "Teaching")}</dt><dd>Wojciech Brzeziński' + (f', {e(", ".join(c["co_teachers"]))}' if c.get('co_teachers') else '') + '</dd>'
+    facts += f'<dt>{t("Prowadzący", "Instructor")}</dt><dd>Wojciech Brzeziński' + (f', {e(", ".join(c["co_teachers"]))}' if c.get('co_teachers') else '') + '</dd>'
     sched = ''.join(dated_row(fdate(s['date']), f'<span class="t">{t("Zajęcia", "Session")} {i}</span>', e(s.get('time', ''))) for i, s in enumerate(c.get('schedule') or [], 1))
     reading = ''.join(entry(t('Lektura', 'Reading'), f'<span class="t">{e(r["title"])}</span>', e(tr(r.get('note', '')))) for r in c.get('reading') or [])
     mats = ''.join(f'<li><a href="{e(m["url"])}">{e(tr(m["title"]))}</a></li>' for m in c.get('materials') or [])
@@ -843,7 +850,7 @@ def p_series(s):
 
 
 def p_contact():
-    links = [(U('speaking', 'materialy-prasowe'), t('Redakcje', 'Editors'), t('Biogramy i zdjęcia prasowe', 'Biographies and press photographs')),
+    links = [(U('speaking', 'materialy-prasowe'), t('Redakcje', 'Editors'), t('Biogramy i zdjęcia prasowe', 'Press biographies and photographs')),
              (U('speaking', 'dla-organizatorow'), t('Organizatorzy wydarzeń', 'Event organisers'), t('Tematy i formy wystąpień', 'Topics and formats')),
              (U('science', 'dydaktyka'), t('Studenci', 'Students'), t('Prowadzone zajęcia', 'Courses I teach')),
              (U('science', 'wspolpraca'), t('Partnerzy badawczy', 'Research partners'), t('Zainteresowania i współpraca naukowa', 'Research interests and collaboration'))]

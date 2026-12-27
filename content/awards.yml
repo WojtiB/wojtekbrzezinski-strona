@@ -7,11 +7,11 @@
 - year: 2024
   kind: nomination
   title: { pl: "Grand Press — nominacja", en: "Grand Press — nomination" }
-  note: { pl: "kategoria Dziennikarstwo specjalistyczne i nowe formy dziennikarstwa, „Czy media społecznościowe są dzieciom potrzebne do szczęścia?” („Tygodnik Powszechny”, z Agatą Kaźmierską)", en: "specialist journalism category, for “Czy media społecznościowe są dzieciom potrzebne do szczęścia?” (Tygodnik Powszechny, with Agata Kaźmierska)" }
+  note: { pl: "kategoria Dziennikarstwo specjalistyczne i nowe formy dziennikarstwa, „Czy media społecznościowe są dzieciom potrzebne do szczęścia?” („Tygodnik Powszechny”, z Agatą Kaźmierską)", en: "specialist journalism and new forms of journalism category, for “Czy media społecznościowe są dzieciom potrzebne do szczęścia?” (Tygodnik Powszechny, with Agata Kaźmierska)" }
 - year: 2023
   kind: nomination
   title: { pl: "Pióro Nadziei — nominacja", en: "Pióro Nadziei — nomination" }
-  note: { pl: "nagroda Amnesty International; długa lista nominowanych (z Agatą Kaźmierską)", en: "Amnesty International Poland award; longlist (with Agata Kaźmierska)" }
+  note: { pl: "nagroda Amnesty International; długa lista nominowanych (z Agatą Kaźmierską)", en: "Amnesty International Poland award; longlisted (with Agata Kaźmierska)" }
   url: "https://www.amnesty.org.pl/pioro-nadziei-2023-znamy-dluga-liste-osob-nominowanych-do-nagrody/"
 - year: 2025
   kind: nomination
@@ -20,7 +20,7 @@
 - year: 2014
   kind: award
   title: { pl: "Halabarda rektora Akademii Obrony Narodowej", en: "Halabarda" }
-  note: { pl: "za materiały o technologiach wojskowych", en: "awarded by the rector of Poland's National Defense University (AON), for reporting on military technology" }
+  note: { pl: "za materiały o technologiach wojskowych", en: "awarded by the rector of Poland's National Defense University (AON) for reporting on military technology" }
 - year: 2006
   kind: award
   title: { pl: "Prix CIRCOM Regional", en: "Prix CIRCOM Regional" }

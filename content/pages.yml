@@ -3,7 +3,7 @@
 
 personal_statement:
   pl: Zajmuję się nauką, technologią i tym, jak zmieniają nasze społeczeństwo.
-  en: I explore science, technology, and how they shape our society.
+  en: I write about science, technology and the world they are shaping.
 
 # Linia afiliacji pod nazwiskiem — dwa rzędy
 affiliations:
@@ -24,27 +24,27 @@ areas:
     title: { pl: Teksty, en: Writing }
     text:
       pl: Od tajemnic Wszechświata po kulisy działania cyfrowych imperiów. Artykuły, reportaże, analizy i wywiady.
-      en: From the mysteries of the universe to the inner workings of digital empires. Features, reporting, analysis and interviews.
+      en: From the mysteries of the universe to the inner workings of digital empires. Features, reportage, analysis and interviews.
   - key: books
     title: { pl: Książki, en: Books }
     text:
       pl: O manipulacji w internecie, końcach świata i potędze technologicznych gigantów.
-      en: Online manipulation, the ends of the world and the power of technology giants.
+      en: Online manipulation, the many ways the world could end and the power of technology giants.
   - key: science
     title: { pl: Nauka, en: Research & Teaching }
     text:
       pl: Uczę przyszłych dziennikarzy. Moje zainteresowania badawcze obejmują sztuczną inteligencję, dezinformację i zmiany zachodzące w mediach.
-      en: Teaching the next generation of journalists and exploring questions about artificial intelligence, disinformation and the changing media landscape.
+      en: Teaching future journalists and exploring how AI and disinformation are changing the media.
   - key: speaking
     title: { pl: Wystąpienia, en: Speaking }
     text:
       pl: Wykłady, konferencje, debaty i warsztaty poświęcone nauce, technologii i ich wpływowi na społeczeństwo.
-      en: Lectures, conferences, discussions and workshops on science, technology and their impact on society.
+      en: Talks, panel discussions and workshops on science, technology and their place in society.
   - key: av
     title: { pl: Audio i wideo, en: Audio & Video }
     text:
       pl: Podcasty, programy telewizyjne, rozmowy i komentarze. Moja praca przed kamerą i mikrofonem.
-      en: Podcasts, television programmes, interviews and commentary. My work in front of a camera and behind a microphone.
+      en: My work on television, radio and podcasts, including interviews and commentary.
 
 about:
   pl: |
@@ -58,15 +58,15 @@ about:
 
     Dziś, obok pracy dziennikarskiej i redakcyjnej, prowadzę zajęcia na Uniwersytecie Civitas i Uniwersytecie Jagiellońskim. Jestem redaktorem portalu Academia Polskiej Akademii Nauk i współpracuję z Interią. Moje zainteresowania badawcze koncentrują się wokół sztucznej inteligencji, dezinformacji i zmian zachodzących w mediach.
   en: |
-    I've spent more than a quarter of a century asking questions for a living. For much of that time, I did so in front of a television camera. These days, I mostly write. I'm interested in what science tells us about the world and what we choose to do with that knowledge. That's why my writing about physics, biology or astronomy so often sits alongside stories about politics, economics and the future of democracy.
+    I've spent more than a quarter of a century asking questions for a living. For much of that time, I did so in front of a television camera. These days, I mostly write. I'm interested in what science tells us about the world and what we choose to do with that knowledge. That's why my writing on physics, biology and astronomy so often sits alongside stories about politics, economics and the future of democracy.
 
-    I began my career in television, working in investigative journalism and news reporting. I also worked for the newspaper Polska The Times. During my thirteen years at Polsat News, I created and hosted Horyzont zdarzeń, Poland's first weekly television magazine dedicated to science and technology. We produced more than 340 episodes. My reporting has taken me across Europe, the United States and China.
+    I started out in television, working for TVN's investigative programme Superwizjer, Kraków's regional news programme Kronika and TVP's Wiadomości. I also worked for the newspaper Polska The Times. Over thirteen years at Polsat News, I created and hosted Horyzont zdarzeń, Poland's first weekly science and technology programme on television. We made more than 340 episodes. As a science reporter, I've worked across Europe, the United States and China.
 
-    Since 2011, I've been writing for Tygodnik Powszechny, a Polish weekly magazine. Together with Agata Kaźmierska, I explore how the internet, artificial intelligence and technology companies are reshaping our lives. We have co-written three books: Strefy cyberwojny, Co to będzie? and Krzemowa kompania. In 2023, we received the Grand Press Digital and Technology award for our series WybierAI: algorytmy demokracji, examining the impact of artificial intelligence on democratic processes.
+    Since 2011, I've been writing for Tygodnik Powszechny, a Polish weekly magazine. Agata Kaźmierska and I write about how the internet, artificial intelligence and technology companies are reshaping our lives. We've written three books together: Strefy cyberwojny, Co to będzie? and Krzemowa kompania. In 2023, we received the Grand Press Digital and Technology award for our series WybierAI: algorytmy demokracji, on how artificial intelligence is changing democracy.
 
-    I spent the 2022–23 academic year at the Massachusetts Institute of Technology as a Knight Science Journalism Fellow. My educational background includes journalism and social communication, cybersecurity and international relations.
+    I spent the 2022–23 academic year at the Massachusetts Institute of Technology as a Knight Science Journalism Fellow. I hold degrees in journalism and social communication, cybersecurity and international relations.
 
-    Alongside my work as a journalist and editor, I now teach at Civitas University and Jagiellonian University. I'm an editor at Academia, the Polish Academy of Sciences' science communication website, and a contributor to Interia. My research interests focus on artificial intelligence, disinformation and the changing media landscape.
+    Alongside my work as a journalist and editor, I now teach at Civitas University and Jagiellonian University. I'm an editor at Academia, the Polish Academy of Sciences' online popular science publication, and a contributor to Interia. My research interests include artificial intelligence, disinformation and the future of journalism.
 
 writing_intro:
   pl: |
@@ -74,16 +74,16 @@ writing_intro:
 
     Tutaj znajdziesz wybór moich artykułów, reportaży, analiz i wywiadów publikowanych na przestrzeni lat — przede wszystkim większe teksty, nie wszystkie publikacje.
   en: |
-    I write about scientific discoveries, emerging technologies and their consequences for our lives. My subjects range from research laboratories and distant planets to Silicon Valley and the inner workings of election campaigns.
+    I write about scientific discoveries, new technologies and what they mean for us. My reporting takes me from research labs and distant planets to Silicon Valley and the world of election campaigns.
 
-    This is a selection of my features, reporting, analysis and interviews published over the years — mainly longer pieces rather than everything I have published. Most of my published work is in Polish.
+    This is a selection of my work over the years, mainly longer features, analysis and interviews. Most of the articles are in Polish.
 
 books_intro:
   pl: "Niektóre historie są zbyt duże, by zmieścić je w artykule. Wspólnie z Agatą Kaźmierską napisaliśmy trzy książki: o manipulacji w internecie, zagrożeniach dla przyszłości naszej cywilizacji i rosnącej potędze firm technologicznych."
   en: |
-    Some stories are too big to fit into an article. Together with Agata Kaźmierska, I have written three books exploring online manipulation, threats to the future of civilisation and the growing power of technology companies.
+    Some stories take more than an article to tell. Agata Kaźmierska and I have written three books together, on online manipulation, threats to the future of civilisation and the rise of the technology giants.
 
-    All three books are published in Polish.
+    All three are available in Polish.
 
 science:
   intro:
@@ -92,30 +92,30 @@ science:
 
       Doświadczenia z pracy w redakcjach wykorzystuję podczas zajęć ze studentami. Moje zainteresowania badawcze dotyczą przede wszystkim tego, jak nowe technologie zmieniają sposób, w jaki zdobywamy wiedzę, komunikujemy się i podejmujemy decyzje.
     en: |
-      Journalism and science have much in common. Both require us to ask good questions, look for reliable answers and be willing to change our minds when new evidence emerges.
+      Journalism and science have much in common. Both depend on asking good questions, finding reliable answers and being willing to change our minds when the evidence demands it.
 
-      I bring my experience as a journalist into the classroom. My research interests focus on how emerging technologies are changing the ways we acquire knowledge, communicate and make decisions.
+      I bring my newsroom experience into the classroom. I'm particularly interested in how new technologies change the ways we learn, communicate and make decisions.
   teaching:
     pl: |
       Przyszli dziennikarze będą pracować w świecie, który pod wieloma względami różni się od tego, w którym sam zaczynałem. Mają do dyspozycji narzędzia, o jakich jeszcze niedawno mogliśmy tylko marzyć, ale muszą też nauczyć się radzić sobie z problemami, których skali wcześniej nie znaliśmy.
 
       Prowadzę zajęcia na Uniwersytecie Civitas i Uniwersytecie Jagiellońskim. Zajmuję się między innymi dokumentacją dziennikarską, komunikowaniem nauki, tworzeniem podcastów, dezinformacją i zastosowaniami sztucznej inteligencji w pracy dziennikarzy.
     en: |
-      The next generation of journalists will work in a world quite different from the one in which I began my career. They have access to tools we could barely have imagined, but they also face challenges on a scale we've never encountered before.
+      Today's journalism students are entering a profession very different from the one I knew when I started out. They have tools my generation could hardly have imagined, along with challenges that are just as unfamiliar.
 
-      I teach at Civitas University and Jagiellonian University. My courses and workshops cover subjects including journalistic research, science communication, podcast production, disinformation and the use of artificial intelligence in journalism.
+      I teach at Civitas University and Jagiellonian University. My courses and workshops cover journalistic research, science communication, podcast production, disinformation and AI in the newsroom.
   research:
     pl: |
       Jak sztuczna inteligencja zmienia obieg informacji? Jak wpływa na pracę dziennikarzy, wiarygodność mediów i funkcjonowanie demokracji? To zagadnienia, które szczególnie mnie interesują.
 
       Do tego dochodzą pytania o mechanizmy dezinformacji, władzę platform technologicznych oraz sposoby regulowania ich działalności.
     en: |
-      How is artificial intelligence changing the information environment? What does it mean for journalists, the reliability of the media and the functioning of democracy? These are among the questions I'm particularly interested in.
+      How is artificial intelligence changing the way information reaches us? What does that mean for journalists, the trustworthiness of the media and the way democracies function? These questions are at the heart of my research interests.
 
-      My interests also include the mechanisms of disinformation, the power of technology platforms and their regulation.
+      I'm also interested in how disinformation spreads, the power of technology platforms and how to regulate them.
   collaboration:
     pl: Interesują mnie projekty łączące badania nad technologią, mediami i dezinformacją z praktyką dziennikarską. Zarówno same badania, jak i sposoby, w jakie ich wyniki można przekazywać szerszej publiczności.
-    en: I'm interested in collaborative projects connecting research on technology, media and disinformation with journalistic practice. This includes both the research itself and finding effective ways to communicate its findings to wider audiences.
+    en: I'd welcome opportunities to work with researchers studying technology, media and disinformation, particularly where their work intersects with journalism. I'm interested in both the research itself and how to share its findings with the wider public.
 
 speaking:
   intro:
@@ -124,49 +124,49 @@ speaking:
 
       Występuję po polsku i po angielsku.
     en: |
-      I talk about science and technology beyond the newsroom and the classroom. At conferences, public lectures, discussions and workshops, I explore how the world is changing and how we can make better sense of those changes.
+      I give talks, chair panel discussions and run workshops on science, technology and their implications for society. I draw on my experience as a reporter, editor and teacher.
 
-      I speak in Polish and English.
+      I speak in both English and Polish.
   # Propozycje wystąpień — nie wykaz wygłoszonych prelekcji
   topics:
     - title: { pl: "Czy sztuczna inteligencja może zmienić wynik wyborów?", en: "Can artificial intelligence change the outcome of an election?" }
       text:
         pl: O politycznych zastosowaniach AI, nowych narzędziach propagandy i kampaniach wyborczych prowadzonych w świecie algorytmów.
-        en: The political uses of AI, emerging tools of propaganda and election campaigns in an algorithm-driven world.
+        en: How AI is used in politics, what it means for propaganda and how algorithms shape election campaigns.
     - title: { pl: "Nowe imperia Doliny Krzemowej", en: "The new empires of Silicon Valley" }
       text:
         pl: Jak największe firmy technologiczne zdobyły władzę, którą jeszcze niedawno dysponowały przede wszystkim państwa? Co ta władza oznacza dla nas wszystkich?
-        en: How did the world's largest technology companies acquire powers once associated primarily with nation states? What does that mean for the rest of us?
+        en: How did the world's largest technology companies amass powers once reserved largely for states? What does that mean for the rest of us?
     - title: { pl: "Komu wierzyć w świecie sztucznej inteligencji?", en: "Who can we trust in the age of AI?" }
       text:
         pl: O dezinformacji, fałszywych obrazach i nagraniach oraz o tym, jak zachować orientację w świecie, w którym coraz trudniej odróżnić prawdę od fikcji.
-        en: Disinformation, synthetic media and finding our bearings in a world where distinguishing fact from fiction is becoming increasingly difficult.
+        en: Disinformation, synthetic media and how to tell fact from fiction when even seeing and hearing are no guarantee of authenticity.
     - title: { pl: "Wojny, których nie widać", en: "The invisible wars" }
       text:
         pl: O cyberbezpieczeństwie, cyfrowym szpiegostwie i konfliktach, których skutki często odczuwamy, nawet o tym nie wiedząc.
-        en: Cybersecurity, digital espionage and conflicts whose consequences we often experience without even realising it.
+        en: Cybersecurity, digital espionage and conflicts that affect our lives, often without our knowing it.
     - title: { pl: "Jak opowiadać o nauce?", en: "How to tell stories about science" }
       text:
         pl: O tym, jak mówić i pisać o skomplikowanych odkryciach, nie tracąc po drodze ani zainteresowania odbiorców, ani naukowej rzetelności.
-        en: Making complex scientific discoveries accessible without losing either the audience's interest or scientific accuracy.
+        en: How to make complex science compelling and accessible without sacrificing accuracy.
     - title: { pl: "Sztuczna inteligencja w pracy dziennikarza", en: "Artificial intelligence in the newsroom" }
       text:
         pl: Co nowe narzędzia potrafią zrobić za nas, w czym mogą nam pomóc, a czego nie powinniśmy im powierzać? O praktycznych zastosowaniach AI, odpowiedzialności i przyszłości zawodu.
-        en: What can AI do for journalists, where can it help, and what should we never delegate to it? Practical applications, professional responsibility and the future of journalism.
+        en: What can journalists use AI for, and what should we never entrust to it? A practical look at the tools, professional responsibility and the future of journalism.
   organisers:
     pl: |
       Prowadzę wykłady i warsztaty, uczestniczę w debatach i moderuję rozmowy. Temat oraz formę wystąpienia możemy dopasować do charakteru wydarzenia i zainteresowań publiczności.
 
       Jeśli planujesz konferencję lub inne wydarzenie, napisz do mnie. Poniżej znajdziesz również biogramy i zdjęcia prasowe.
     en: |
-      I give talks, run workshops, take part in panel discussions and moderate conversations. I'm happy to discuss how a topic or format can be adapted to your event and audience.
+      I give talks, run workshops, join panel discussions and act as a moderator. I'm happy to tailor the subject and format to your event and audience.
 
-      If you're planning a conference or another event, please get in touch. Biographies and press photographs are available below.
+      If you're organising a conference or another event, please get in touch. Press biographies and photographs are available below.
 
 av_intro:
   pl: Przez wiele lat opowiadałem o świecie w telewizji. Później dołączyły do niej podcasty. Tutaj znajdziesz moje programy, rozmowy z naukowcami i wystąpienia w innych mediach.
-  en: For many years, television was my main medium as a journalist. Podcasts came later. Here you'll find my television work, conversations with scientists and appearances in other media.
+  en: I spent much of my career in television journalism. Podcasts came later. Here you'll find my programmes, conversations with scientists and appearances on other shows.
 
 contact:
   pl: Masz ciekawy temat, pomysł na wspólny projekt albo chcesz zaprosić mnie do rozmowy? Napisz do mnie.
-  en: Have a story worth exploring, an idea for a collaborative project or an invitation to speak? Please get in touch.
+  en: Have a story you'd like me to cover, an idea for a project or an invitation to speak? I'd love to hear from you.

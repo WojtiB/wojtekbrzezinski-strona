@@ -3,10 +3,10 @@
 # date może być miesiącem (RRRR-MM), gdy dokładne dni nie są jeszcze znane.
 - date: "2027-03"
   type: workshop
-  title: { pl: "Wiosenna Szkoła Dziennikarstwa o Nauce", en: "Wiosenna Szkoła Dziennikarstwa o Nauce (spring school of science journalism)" }
+  title: { pl: "Wiosenna Szkoła Dziennikarstwa o Nauce", en: "Spring School in Science Journalism (Wiosenna Szkoła Dziennikarstwa o Nauce)" }
   event: { pl: "szkolenie dla dziennikarzy", en: "training for journalists" }
   place: { pl: "z Uniwersytetem Civitas", en: "with Civitas University" }
-  role: { pl: "jeden z prowadzących", en: "one of the trainers" }
+  role: { pl: "jeden z prowadzących", en: "instructor" }
 - date: 2026-12-03
   type: talk
   title: { pl: "„Welcome to the brand-new AI world!” — wystąpienie otwierające", en: "“Welcome to the brand-new AI world!” — opening talk" }
@@ -23,7 +23,7 @@
   featured: true   # pokazywane na stronie głównej
 - date: 2026-05-08
   type: talk
-  title: { pl: "Konferencja Tygodnika Trzeciego Wieku", en: "Konferencja Tygodnika Trzeciego Wieku" }
+  title: { pl: "Konferencja Tygodnika Trzeciego Wieku", en: "Tygodnik Trzeciego Wieku conference" }
   event: { pl: "Tygodnik Trzeciego Wieku", en: "Tygodnik Trzeciego Wieku" }
   place: { pl: "Kraków, Narodowe Centrum Kultury", en: "Kraków, National Centre for Culture" }
   role: { pl: "prelegent", en: "speaker" }
@@ -35,13 +35,13 @@
   role: { pl: "moderator", en: "moderator" }
   url: "https://www.youtube.com/watch?v=sYhInD1--Hk"
   video: sYhInD1--Hk
-  video_note: { pl: "Relacja wideo z całej debaty (3 min), kanał „Tygodnika Powszechnego”.", en: "Video report from the whole debate (3 min), Tygodnik Powszechny channel." }
+  video_note: { pl: "Relacja wideo z całej debaty (3 min), kanał „Tygodnika Powszechnego”.", en: "Three-minute video report on the debate, from Tygodnik Powszechny's channel." }
 - date: 2026-02-27
   type: panel
   title: { pl: "„Nauka mówi. (Nie)Ludzka sztuczna inteligencja”", en: "“Nauka mówi. (Nie)Ludzka sztuczna inteligencja” — on artificial empathy" }
   event: { pl: "Hevelianum, cykl „Nauka mówi”", en: "Hevelianum, Nauka mówi series" }
   place: { pl: "Gdańsk", en: "Gdańsk" }
-  role: { pl: "moderator debaty z prof. Włodzisławem Duchem i dr Adą Florentyną Pawlak", en: "moderator; with Prof. Włodzisław Duch and Dr Ada Florentyna Pawlak" }
+  role: { pl: "moderator debaty z prof. Włodzisławem Duchem i dr Adą Florentyną Pawlak", en: "moderator, with Professor Włodzisław Duch and Dr Ada Florentyna Pawlak" }
 - date: "2024-05"
   type: talk
   title: { pl: "Cyber-Wawer", en: "Cyber-Wawer" }
