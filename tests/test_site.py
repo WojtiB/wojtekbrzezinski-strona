@@ -67,6 +67,15 @@ def main():
         print(build(tmp, prod, SITE_ORIGIN="https://wojtekbrzezinski.pl", BASE_PATH="/").strip())
         P = pages(prod)
 
+        # --- Academia PAN: tylko zweryfikowane autorstwo
+        sys.path.insert(0, str(tmp / "scripts"))
+        from common import is_visible, visibility_rules
+        rules = visibility_rules()
+        academy = [a for a in json.loads((tmp / "data/articles.json").read_text()) if a.get("outlet") == "Academia PAN"]
+        verified = [a for a in academy if a.get("authorship_verified") is True]
+        check("Academia PAN: podpisane publikacje widoczne, niezweryfikowane ukryte", bool(verified) and all(is_visible(a, rules) and not is_visible(dict(a, authorship_verified=False), rules) for a in verified))
+        sys.path.pop(0)
+
         # --- linki, pliki
         bad = links_ok(prod, "/")
         check("produkcja: wszystkie wewnętrzne linki i zasoby istnieją", not bad, bad[:5])

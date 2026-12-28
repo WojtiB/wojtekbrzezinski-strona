@@ -149,7 +149,10 @@ def is_visible(a: dict, rules: dict | None = None) -> bool:
         return False
     if norm_url(a["url"]) in r["hidden"]:
         return False
-    if a.get("outlet") in r["outlets_none"] or a.get("outlet") == "Academia PAN":
+    if a.get("outlet") in r["outlets_none"]:
+        return False
+    # Academia: wyłącznie ręcznie zweryfikowane autorstwo, bez automatycznego importu.
+    if a.get("outlet") == "Academia PAN" and a.get("authorship_verified") is not True:
         return False
     return True
 

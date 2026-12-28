@@ -3184,6 +3184,66 @@
    "lead_en": "Never before or since have two superpowers spent such enormous sums on science and technology as after that pioneering flight. Although Gagarin was only a passenger on Vostok, he opened up entirely new horizons for humanity.",
    "source_hash": "18ee91696d23",
    "status": "complete"
+  },
+  "https://academia.pan.pl/historia-druku-tajemnice-dawnych-ksiazek": {
+   "title_en": "A make-believe Wittenberg and imaginary animals: the secrets of early books",
+   "lead_en": "False publication imprints and fantastical animals in early books reveal much about the past.",
+   "status": "complete",
+   "source_hash": "571c01a8173d"
+  },
+  "https://academia.pan.pl/nauka-pod-wskazniki-nie-tworzy-przelomow": {
+   "title_en": "Science driven by metrics produces no breakthroughs",
+   "lead_en": "On research assessment, taking risks and creating the conditions for breakthrough discoveries.",
+   "status": "complete",
+   "source_hash": "38cf9b49e2b6"
+  },
+  "https://academia.pan.pl/prawdziwa-nauka-nie-rodzi-sie-z-punktow": {
+   "title_en": "Real science is not made by scoring points",
+   "lead_en": "On the limitations of points-based research assessment and how to support outstanding researchers.",
+   "status": "complete",
+   "source_hash": "9920c54108b3"
+  },
+  "https://academia.pan.pl/wielka-nauka-zaczyna-sie-od-ambitnych-wyzwan": {
+   "title_en": "Great science begins with ambitious challenges",
+   "lead_en": "On scientific ambition and the institutions that foster research of the highest calibre.",
+   "status": "complete",
+   "source_hash": "30517619c0a2"
+  },
+  "https://academia.pan.pl/polska-nauka-boi-sie-stawiac-wymagania": {
+   "title_en": "Polish science is afraid to set high standards",
+   "lead_en": "On funding leading research teams, centres of excellence and international collaboration.",
+   "status": "complete",
+   "source_hash": "98f7cfdac99a"
+  },
+  "https://academia.pan.pl/bardziej-inwestujemy-w-mury-niz-w-naukowcow": {
+   "title_en": "We invest more in buildings than in scientists",
+   "lead_en": "On the fragmentation of research funding and the need to invest in people and high-quality science.",
+   "status": "complete",
+   "source_hash": "bdf90c6ea86d"
+  },
+  "https://academia.pan.pl/roze-polskiej-nauki-juz-sa-trzeba-je-tylko-zauwazyc": {
+   "title_en": "Polish science is already in bloom — we just need to notice",
+   "lead_en": "On the strengths of Polish science and the conditions that allow researchers to fulfil their potential.",
+   "status": "complete",
+   "source_hash": "52130bff0e52"
+  },
+  "https://academia.pan.pl/nobla-nie-robi-sie-walczac-o-kolejne-granty": {
+   "title_en": "You don’t win a Nobel Prize by chasing the next grant",
+   "lead_en": "On the unpredictability of major discoveries and the tension between research and the pursuit of funding.",
+   "status": "complete",
+   "source_hash": "d3871affa3a9"
+  },
+  "https://academia.pan.pl/matematyka-w-polsce-potencjal-i-kryzys": {
+   "title_en": "Mathematics in Poland: potential and crisis",
+   "lead_en": "On the achievements of young mathematicians and the challenges facing mathematical education and research funding.",
+   "status": "complete",
+   "source_hash": "04b5851ec9a6"
+  },
+  "https://academia.pan.pl/kliknij-i-wykop-archeolodzy-alarmuja-panstwo-traci-kontrole-nad-zabytkami": {
+   "title_en": "Click and dig: archaeologists warn Poland is losing control of its heritage",
+   "lead_en": "On the rules governing the search for antiquities and the risks to Poland’s archaeological heritage.",
+   "status": "complete",
+   "source_hash": "487bd4d801e0"
   }
  }
 }
