@@ -31,9 +31,9 @@
   url: https://web.archive.org/web/2019/https://www.logo24.pl/   # magazyn zamknięty — link do archiwum
   desc: { pl: "Reportaże o przygodzie, nauce i technologii — m.in. komercyjne loty kosmiczne i darknet. Magazyn już nie istnieje; linki prowadzą do Internet Archive.", en: "Features on adventure, science and technology, including commercial spaceflight and the darknet. The magazine has closed; links go to the Internet Archive." }
 - name: Academia PAN
-  url: https://academia.pan.pl
-  listing: none   # afiliacja; teksty niepodpisane — bez importu i bez listy
-  desc: { pl: "Wywiady z naukowcami i materiały multimedialne.", en: "Interviews with scientists and multimedia features." }
+  url: https://academia.pan.pl/authors/wojciech-brzezinski/
+  listing: main   # tylko ręcznie zweryfikowane autorstwo
+  desc: { pl: "Podpisane artykuły i wywiady z naukowcami.", en: "Bylined articles and interviews with scientists." }
 - name: Substack
   url: https://wojtekb.substack.com
   listing: main

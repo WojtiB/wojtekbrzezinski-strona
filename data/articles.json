@@ -52,6 +52,33 @@
   "slug": "twoje-dane-sa-zaszyfrowane-jak-dlugo-pozostana-tajemnica"
  },
  {
+  "url": "https://academia.pan.pl/historia-druku-tajemnice-dawnych-ksiazek",
+  "title": "Wittenberga na niby i zwierzęta z wyobraźni. Tajemnice dawnych książek",
+  "outlet": "Academia PAN",
+  "date": "2026-12-04",
+  "lead": "Fałszywe adresy wydawnicze i fantastyczne zwierzęta na kartach dawnych książek mówią wiele o przeszłości.",
+  "image": null,
+  "issue": null,
+  "people": [],
+  "topics": [
+   "science"
+  ],
+  "kind": "article",
+  "lang": "pl",
+  "source": "manual",
+  "listing": "main",
+  "needs_refresh": false,
+  "imported": "2026-12-28",
+  "coauthors": [],
+  "guests": [],
+  "interviewees": [],
+  "genre": "article",
+  "authorship_verified": true,
+  "authorship_source": "https://academia.pan.pl/authors/wojciech-brzezinski/",
+  "id": "p-440a9ea005",
+  "slug": "wittenberga-na-niby-i-zwierzeta-z-wyobrazni-tajemnice-dawnych-ksiazek"
+ },
+ {
   "url": "https://www.tygodnikpowszechny.pl/cyberatak-na-autopay-sztuczna-inteligencja-zmienia-metody-dzialania-hakerow",
   "title": "Cyberatak na Autopay. Sztuczna inteligencja zmienia metody działania hakerów",
   "outlet": "Tygodnik Powszechny",
@@ -365,6 +392,35 @@
   "slug": "perseidy-w-tym-roku-deszcz-meteorow-spadnie-w-wyjatkowych-okolicznosci"
  },
  {
+  "url": "https://academia.pan.pl/nauka-pod-wskazniki-nie-tworzy-przelomow",
+  "title": "Nauka pod wskaźniki nie tworzy przełomów",
+  "outlet": "Academia PAN",
+  "date": "2026-08-09",
+  "lead": "O ocenie nauki, podejmowaniu ryzyka i warunkach potrzebnych do przełomowych odkryć.",
+  "image": null,
+  "issue": "1/8/2026",
+  "people": [],
+  "topics": [
+   "science"
+  ],
+  "kind": "article",
+  "lang": "pl",
+  "source": "manual",
+  "listing": "main",
+  "needs_refresh": false,
+  "imported": "2026-12-28",
+  "coauthors": [],
+  "guests": [],
+  "interviewees": [
+   "Wojciech Fendler"
+  ],
+  "genre": "interview",
+  "authorship_verified": true,
+  "authorship_source": "https://academia.pan.pl/authors/wojciech-brzezinski/",
+  "id": "p-a501389368",
+  "slug": "nauka-pod-wskazniki-nie-tworzy-przelomow"
+ },
+ {
   "url": "https://www.tygodnikpowszechny.pl/szturm-na-ceute-kto-stoi-za-kampania-dezinformacyjna-wobec-migrantow",
   "title": "Szturm na Ceutę. Kto stoi za kampanią dezinformacyjną wobec migrantów",
   "outlet": "Tygodnik Powszechny",
@@ -418,6 +474,35 @@
   "slug": "pozary-w-europie-kontynent-bedzie-plonac-coraz-czesciej"
  },
  {
+  "url": "https://academia.pan.pl/prawdziwa-nauka-nie-rodzi-sie-z-punktow",
+  "title": "Prawdziwa nauka nie rodzi się z punktów",
+  "outlet": "Academia PAN",
+  "date": "2026-07-26",
+  "lead": "O ograniczeniach punktowej oceny dorobku i wspieraniu wybitnych badaczy.",
+  "image": null,
+  "issue": "1/8/2026",
+  "people": [],
+  "topics": [
+   "science"
+  ],
+  "kind": "article",
+  "lang": "pl",
+  "source": "manual",
+  "listing": "main",
+  "needs_refresh": false,
+  "imported": "2026-12-28",
+  "coauthors": [],
+  "guests": [],
+  "interviewees": [
+   "Jacek Kuźnicki"
+  ],
+  "genre": "interview",
+  "authorship_verified": true,
+  "authorship_source": "https://academia.pan.pl/authors/wojciech-brzezinski/",
+  "id": "p-3380ed2b2d",
+  "slug": "prawdziwa-nauka-nie-rodzi-sie-z-punktow"
+ },
+ {
   "url": "https://www.tygodnikpowszechny.pl/ptasia-grypa-nie-ma-juz-granic-jeden-chory-wydrzyk-domknal-mape",
   "title": "Ptasia grypa nie ma już granic. Jeden chory wydrzyk domknął mapę",
   "outlet": "Tygodnik Powszechny",
@@ -438,6 +523,122 @@
   "guests": [],
   "id": "p-24ff67e84b",
   "slug": "ptasia-grypa-nie-ma-juz-granic-jeden-chory-wydrzyk-domknal-mape"
+ },
+ {
+  "url": "https://academia.pan.pl/wielka-nauka-zaczyna-sie-od-ambitnych-wyzwan",
+  "title": "Wielka nauka zaczyna się od ambitnych wyzwań",
+  "outlet": "Academia PAN",
+  "date": "2026-07-19",
+  "lead": "O ambicji w nauce i instytucjach sprzyjających badaniom najwyższej jakości.",
+  "image": null,
+  "issue": "1/8/2026",
+  "people": [],
+  "topics": [
+   "science"
+  ],
+  "kind": "article",
+  "lang": "pl",
+  "source": "manual",
+  "listing": "main",
+  "needs_refresh": false,
+  "imported": "2026-12-28",
+  "coauthors": [],
+  "guests": [],
+  "interviewees": [
+   "Tomasz Dietl"
+  ],
+  "genre": "interview",
+  "authorship_verified": true,
+  "authorship_source": "https://academia.pan.pl/authors/wojciech-brzezinski/",
+  "id": "p-7a9252afe6",
+  "slug": "wielka-nauka-zaczyna-sie-od-ambitnych-wyzwan"
+ },
+ {
+  "url": "https://academia.pan.pl/polska-nauka-boi-sie-stawiac-wymagania",
+  "title": "Polska nauka boi się stawiać wymagania",
+  "outlet": "Academia PAN",
+  "date": "2026-07-12",
+  "lead": "O finansowaniu najlepszych zespołów, ośrodkach doskonałości i międzynarodowej współpracy badawczej.",
+  "image": null,
+  "issue": "1/8/2026",
+  "people": [],
+  "topics": [
+   "science"
+  ],
+  "kind": "article",
+  "lang": "pl",
+  "source": "manual",
+  "listing": "main",
+  "needs_refresh": false,
+  "imported": "2026-12-28",
+  "coauthors": [],
+  "guests": [],
+  "interviewees": [
+   "Anetta Undas"
+  ],
+  "genre": "interview",
+  "authorship_verified": true,
+  "authorship_source": "https://academia.pan.pl/authors/wojciech-brzezinski/",
+  "id": "p-e6253f389e",
+  "slug": "polska-nauka-boi-sie-stawiac-wymagania"
+ },
+ {
+  "url": "https://academia.pan.pl/bardziej-inwestujemy-w-mury-niz-w-naukowcow",
+  "title": "Bardziej inwestujemy w mury niż w naukowców",
+  "outlet": "Academia PAN",
+  "date": "2026-07-05",
+  "lead": "O rozproszeniu środków na badania i potrzebie inwestowania w ludzi oraz jakość nauki.",
+  "image": null,
+  "issue": "1/8/2026",
+  "people": [],
+  "topics": [
+   "science"
+  ],
+  "kind": "article",
+  "lang": "pl",
+  "source": "manual",
+  "listing": "main",
+  "needs_refresh": false,
+  "imported": "2026-12-28",
+  "coauthors": [],
+  "guests": [],
+  "interviewees": [
+   "Andrzej Jajszczyk"
+  ],
+  "genre": "interview",
+  "authorship_verified": true,
+  "authorship_source": "https://academia.pan.pl/authors/wojciech-brzezinski/",
+  "id": "p-6d4f20b12c",
+  "slug": "bardziej-inwestujemy-w-mury-niz-w-naukowcow"
+ },
+ {
+  "url": "https://academia.pan.pl/roze-polskiej-nauki-juz-sa-trzeba-je-tylko-zauwazyc",
+  "title": "Róże polskiej nauki już są, trzeba je tylko zauważyć",
+  "outlet": "Academia PAN",
+  "date": "2026-06-28",
+  "lead": "O mocnych stronach polskiej nauki i warunkach, które pozwalają wykorzystać potencjał badaczy.",
+  "image": null,
+  "issue": "1/8/2026",
+  "people": [],
+  "topics": [
+   "science"
+  ],
+  "kind": "article",
+  "lang": "pl",
+  "source": "manual",
+  "listing": "main",
+  "needs_refresh": false,
+  "imported": "2026-12-28",
+  "coauthors": [],
+  "guests": [],
+  "interviewees": [
+   "Marek Konarzewski"
+  ],
+  "genre": "interview",
+  "authorship_verified": true,
+  "authorship_source": "https://academia.pan.pl/authors/wojciech-brzezinski/",
+  "id": "p-05b2eb1228",
+  "slug": "roze-polskiej-nauki-juz-sa-trzeba-je-tylko-zauwazyc"
  },
  {
   "url": "https://www.tygodnikpowszechny.pl/autonomiczne-drony-i-ai-na-wojnie-kto-odpowiada-gdy-maszyna-zabija",
@@ -602,6 +803,64 @@
   "guests": [],
   "id": "p-8506d32686",
   "slug": "komandos-znal-tajna-operacje-i-wygral-fortune-czy-on-jeden"
+ },
+ {
+  "url": "https://academia.pan.pl/nobla-nie-robi-sie-walczac-o-kolejne-granty",
+  "title": "Nobla nie robi się, walcząc o kolejne granty",
+  "outlet": "Academia PAN",
+  "date": "2026-04-15",
+  "lead": "O nieprzewidywalności wielkich odkryć i napięciu między pracą badawczą a pogonią za finansowaniem.",
+  "image": null,
+  "issue": "1/8/2026",
+  "people": [],
+  "topics": [
+   "science"
+  ],
+  "kind": "article",
+  "lang": "pl",
+  "source": "manual",
+  "listing": "main",
+  "needs_refresh": false,
+  "imported": "2026-12-28",
+  "coauthors": [],
+  "guests": [],
+  "interviewees": [
+   "Dorota Gryko"
+  ],
+  "genre": "interview",
+  "authorship_verified": true,
+  "authorship_source": "https://academia.pan.pl/authors/wojciech-brzezinski/",
+  "id": "p-effcf16fd7",
+  "slug": "nobla-nie-robi-sie-walczac-o-kolejne-granty"
+ },
+ {
+  "url": "https://academia.pan.pl/matematyka-w-polsce-potencjal-i-kryzys",
+  "title": "Matematyka w Polsce: potencjał i kryzys",
+  "outlet": "Academia PAN",
+  "date": "2026-04-15",
+  "lead": "O sukcesach młodych matematyków i wyzwaniach związanych z kształceniem oraz finansowaniem badań.",
+  "image": null,
+  "issue": "1/8/2026",
+  "people": [],
+  "topics": [
+   "science"
+  ],
+  "kind": "article",
+  "lang": "pl",
+  "source": "manual",
+  "listing": "main",
+  "needs_refresh": false,
+  "imported": "2026-12-28",
+  "coauthors": [],
+  "guests": [],
+  "interviewees": [
+   "Tomasz Łuczak"
+  ],
+  "genre": "interview",
+  "authorship_verified": true,
+  "authorship_source": "https://academia.pan.pl/authors/wojciech-brzezinski/",
+  "id": "p-4110e64853",
+  "slug": "matematyka-w-polsce-potencjal-i-kryzys"
  },
  {
   "url": "https://www.tygodnikpowszechny.pl/program-artemis-wchodzi-w-faze-zalogowa-dlaczego-amerykanie-chca-wrocic-na-ksiezyc-193266",
@@ -1597,6 +1856,33 @@
   "guests": [],
   "id": "p-de3e35d13a",
   "slug": "kosmiczne-ambicje-polski-nie-tylko-misja-ignis"
+ },
+ {
+  "url": "https://academia.pan.pl/kliknij-i-wykop-archeolodzy-alarmuja-panstwo-traci-kontrole-nad-zabytkami",
+  "title": "Kliknij i wykop. Archeolodzy alarmują: państwo traci kontrolę nad zabytkami",
+  "outlet": "Academia PAN",
+  "date": "2025-06-27",
+  "lead": "O przepisach dotyczących poszukiwania zabytków i zagrożeniach dla dziedzictwa archeologicznego.",
+  "image": null,
+  "issue": "2/82/2025",
+  "people": [],
+  "topics": [
+   "science"
+  ],
+  "kind": "article",
+  "lang": "pl",
+  "source": "manual",
+  "listing": "main",
+  "needs_refresh": false,
+  "imported": "2026-12-28",
+  "coauthors": [],
+  "guests": [],
+  "interviewees": [],
+  "genre": "article",
+  "authorship_verified": true,
+  "authorship_source": "https://academia.pan.pl/academia-nr-2-2025-spoleczna-odpowiedzialnosc-nauki-2/",
+  "id": "p-9c9daca460",
+  "slug": "kliknij-i-wykop-archeolodzy-alarmuja-panstwo-traci-kontrole-nad-zabytk"
  },
  {
   "url": "https://www.tygodnikpowszechny.pl/kosmos-zaczyna-sie-w-klasie-czego-uczniowie-naprawde-potrzebuja-zeby-zainteresowac-sie-nauka-191095",

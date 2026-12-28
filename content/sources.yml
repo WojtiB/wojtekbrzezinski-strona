@@ -12,7 +12,7 @@ feeds:
     url: https://wojtekb.substack.com/feed
     kind: newsletter
     lang: pl
-  # Academia PAN — NIE importować automatycznie: teksty w portalu nie są podpisywane
+  # Academia PAN — NIE importować automatycznie: wyłącznie ręcznie zweryfikowane autorstwo
   # nazwiskami autorów. Pojedyncze materiały dodaje się ręcznie (content/to_import.txt).
 
 orcid: 0009-0007-5343-5955
