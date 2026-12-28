@@ -556,6 +556,18 @@ def p_about():
     return page('about', t('O mnie', 'About'), body, ld=[person_ld()], image='portret-postac.jpg', og_type='profile')
 
 
+def archive_script(lang):
+    items = [{'slug': a['slug'], 'title': a['display_title'], 'title_en': a['title_en'], 'outlet': a['outlet'], 'date': a['date'], 'kind': a['kind'],
+              'topics': a['topics'], 'co': a['coauthors'], 'iv': a['interviewees'], 'genre': a['genre'], 'guests': a['guests'], 'lang': a['lang'], 'series': a['series']} for a in ARTS]
+    return f'window.ARTICLES={json.dumps(items, ensure_ascii=False)};window.PIECE_DIR="{BASE + SUBDIR["piece"][0 if lang == "pl" else 1]}";'
+
+
+def archive_path(lang):
+    # Content-addressed data keeps cached files in sync with the filter options in HTML.
+    digest = hashlib.sha256(archive_script(lang).encode('utf-8')).hexdigest()[:16]
+    return f'assets/teksty-{lang}-{digest}.js'
+
+
 def p_writing():
     years = sorted({a['date'][:4] for a in ARTS if a['date']}, reverse=True)
     outl = sorted({a['outlet'] for a in ARTS})
@@ -593,7 +605,7 @@ def p_writing():
 ''' + (f'<p class="meta" style="margin-top:32px">{t("Krótsze formy", "Shorter pieces")}: ' + ', '.join(f'<a class="link" href="{e(o["url"])}">{e(o["name"])}</a>' for o in sec) + '.</p>' if sec else '') + f'''
 </section>
 <script>window.TOPICS={json.dumps({k: topic(k) for k in TOPICS}, ensure_ascii=False)};window.MONTHS={json.dumps(MONTHS[LANG], ensure_ascii=False)};</script>
-<script src="{BASE}assets/teksty-{LANG}.js"></script>'''
+<script src="{BASE}{archive_path(LANG)}"></script>'''
     return page('writing', t('Teksty', 'Writing'), body)
 
 
@@ -1024,9 +1036,8 @@ def main():
         for s in media.get('series', []):
             ALT[rel('series', s['slug'])] = rel('series', s['slug'], o)
             write_page(rel('series', s['slug']), p_series(s))
-        js = [{'slug': a['slug'], 'title': a['display_title'], 'title_en': a['title_en'], 'outlet': a['outlet'], 'date': a['date'], 'kind': a['kind'],
-               'topics': a['topics'], 'co': a['coauthors'], 'iv': a['interviewees'], 'genre': a['genre'], 'guests': a['guests'], 'lang': a['lang'], 'series': a['series']} for a in ARTS]
-        write(f'assets/teksty-{L}.js', f'window.ARTICLES={json.dumps(js, ensure_ascii=False)};window.PIECE_DIR="{BASE + SUBDIR["piece"][0 if L == "pl" else 1]}";')
+        write(f'assets/teksty-{L}.js', archive_script(L))  # compatibility with older cached HTML
+        write(archive_path(L), archive_script(L))
     for kind in ('short', 'long'):
         for L in ('pl', 'en'):
             write(f'assets/biogram-{kind}-{L}.txt', bios[kind][L].strip() + '\n')

@@ -75,6 +75,12 @@ def main():
         verified = [a for a in academy if a.get("authorship_verified") is True]
         check("Academia PAN: podpisane publikacje widoczne, niezweryfikowane ukryte", bool(verified) and all(is_visible(a, rules) and not is_visible(dict(a, authorship_verified=False), rules) for a in verified))
         sys.path.pop(0)
+        for lang, page_path in (("pl", "teksty/index.html"), ("en", "en/writing/index.html")):
+            match = re.search(r'src="/(assets/teksty-' + lang + r'-[0-9a-f]{16}\.js)"', P[page_path])
+            data_file = prod / match.group(1) if match else None
+            payload = data_file.read_text() if data_file and data_file.exists() else ""
+            check(f"Academia PAN {lang}: wersjonowany indeks zawiera wszystkie podpisane teksty",
+                  bool(payload) and all(a["slug"] in payload for a in verified))
 
         # --- linki, pliki
         bad = links_ok(prod, "/")
