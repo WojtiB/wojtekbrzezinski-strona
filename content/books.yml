@@ -23,7 +23,11 @@
 
       The world's largest technology companies control much of the infrastructure on which we depend to work, communicate, shop and learn about the world. Governments increasingly depend on their decisions, too. How did these companies become so powerful? Who can hold them accountable? And how much sovereignty are we prepared to trade for convenience?
   reviews: []
-  interviews: []
+  interviews:
+    - label: { pl: "Teoria spisku · 5.09.2026", en: "Teoria spisku · 5 September 2026" }
+      title: { pl: "Kto naprawdę rządzi światem? O tym, jak staliśmy się niewolnikami Big Techów", en: "Who really rules the world? How we became dependent on Big Tech" }
+      note: { pl: "Rozmowa Karoliny Opolskiej z autorami książki (Sekielski Brothers Studio).", en: "Karolina Opolska interviews the authors on Sekielski Brothers Studio (in Polish)." }
+      url: "https://www.youtube.com/watch?v=by-osxnWQrw"
   events: []
   excerpt: null
   related: []
