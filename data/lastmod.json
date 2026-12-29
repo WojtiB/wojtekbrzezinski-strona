@@ -1,7 +1,7 @@
 {
 "": {
-"hash": "4ad6b9b6af8cf4f9",
-"lastmod": "2026-12-28"
+"hash": "452c193ed9eb6c28",
+"lastmod": "2026-12-29"
 },
 "audio-i-wideo/": {
 "hash": "fcc2f6de5e49d0ef",
@@ -16,8 +16,8 @@
 "lastmod": "2026-12-22"
 },
 "en/": {
-"hash": "857e481c426f9813",
-"lastmod": "2026-12-28"
+"hash": "bb9e7a60daf5600b",
+"lastmod": "2026-12-29"
 },
 "en/about/": {
 "hash": "516b97c5e71ce0b0",
@@ -64,8 +64,8 @@
 "lastmod": "2026-12-27"
 },
 "en/writing/": {
-"hash": "1e7404ada18baa44",
-"lastmod": "2026-12-28"
+"hash": "3a62251d9f5bd0d9",
+"lastmod": "2026-12-29"
 },
 "en/writing/0-003-sekundy-od-chwaly/": {
 "hash": "b6903f5df83d0192",
@@ -534,6 +534,10 @@
 "en/writing/dlaczego-jeff-bezos-nie-pozwolil-redakcji-washington-post-poprzec-kama/": {
 "hash": "efbd182edc6e736a",
 "lastmod": "2026-12-27"
+},
+"en/writing/dlaczego-klipy-znikaja-skoro-ogladamy-wiecej-filmow-niz-kiedykolwiek/": {
+"hash": "c2536a7b1d609311",
+"lastmod": "2026-12-29"
 },
 "en/writing/dlaczego-nie-mamy-latajacych-taksowek/": {
 "hash": "c72a62ecc6b7a769",
@@ -2248,8 +2252,8 @@
 "lastmod": "2026-12-27"
 },
 "teksty/": {
-"hash": "965b3b1e4082994e",
-"lastmod": "2026-12-28"
+"hash": "b82a482e0d3b8d26",
+"lastmod": "2026-12-29"
 },
 "teksty/0-003-sekundy-od-chwaly/": {
 "hash": "ae77d5f8a751a751",
@@ -2718,6 +2722,10 @@
 "teksty/dlaczego-jeff-bezos-nie-pozwolil-redakcji-washington-post-poprzec-kama/": {
 "hash": "ca2eae5ba38a9c7d",
 "lastmod": "2026-12-22"
+},
+"teksty/dlaczego-klipy-znikaja-skoro-ogladamy-wiecej-filmow-niz-kiedykolwiek/": {
+"hash": "c1723d8fc56ba1a0",
+"lastmod": "2026-12-29"
 },
 "teksty/dlaczego-nie-mamy-latajacych-taksowek/": {
 "hash": "820fab171d46d158",
