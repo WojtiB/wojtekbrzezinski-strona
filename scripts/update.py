@@ -241,6 +241,16 @@ def update_feed(cfg, items):
 
 # ---------------------------------------------------------------- dowolny artykuł (metadane z og:/JSON-LD)
 
+def interia_author_verified(meta):
+    """Only explicit authors of the article, never names in recommendations."""
+    import unicodedata
+    def normalise(name):
+        return " ".join(unicodedata.normalize("NFKC", name).casefold().split())
+    return any(normalise(name) in {"wojciech brzeziński", "wojciech brzezinski",
+                                   "wojtek brzeziński", "wojtek brzezinski"}
+               for name in meta.get("article_authors", []) if isinstance(name, str))
+
+
 def generic_meta(url):
     r = get(url)
     if not r:
@@ -258,6 +268,7 @@ def generic_meta(url):
          "image": meta("og:image"), "date": iso_date(meta("article:published_time", "date", "dcterms.date")),
          "outlet": meta("og:site_name")}
     people = []
+    article_authors = []
     for sc in soup.find_all("script", type="application/ld+json"):
         try:
             j = json.loads(sc.string or "{}")
@@ -272,6 +283,19 @@ def generic_meta(url):
             if not d["title"] and n.get("headline"):
                 d["title"] = n["headline"]
             au = n.get("author")
+            types = n.get("@type", [])
+            types = [types] if isinstance(types, str) else types
+            if isinstance(types, list) and any(t in ("Article", "NewsArticle", "ReportageNewsArticle", "BlogPosting") for t in types):
+                # Require the node to describe this article, not a recommended one.
+                node_url = n.get("url") or n.get("mainEntityOfPage") or n.get("@id")
+                if isinstance(node_url, dict):
+                    node_url = node_url.get("@id") or node_url.get("url")
+                if isinstance(node_url, str) and norm_url(node_url) == norm_url(url):
+                    for author in (au if isinstance(au, list) else [au]):
+                        if isinstance(author, dict) and isinstance(author.get("name"), str):
+                            article_authors.append(author["name"])
+                        elif isinstance(author, str):
+                            article_authors.append(author)
             for a in (au if isinstance(au, list) else [au] if au else []):
                 if isinstance(a, dict) and a.get("name"):
                     people.append(a["name"].split(" - ")[0])
@@ -279,6 +303,7 @@ def generic_meta(url):
         d["title"] = soup.title.get_text(strip=True)
     if d["title"]:
         d["title"] = re.sub(r"\s+[-|–]\s+(TVN24|Tygodnik w INTERIA\.PL|Zielona w INTERIA\.PL|INTERIA\.PL).*$", "", d["title"])
+    d["article_authors"] = article_authors
     d["authors_raw"] = people
     d["people"] = clean_people(people)
     return {k: v for k, v in d.items() if v}
@@ -379,6 +404,17 @@ def update_author_page(cfg, items):
             t = a.get_text(" ", strip=True)
             if len(t) > 15:
                 it["title"] = t
+            if cfg["id"] == "tygodnik-interia":
+                m = generic_meta(u)
+                time.sleep(PAUSE)
+                if not interia_author_verified(m):
+                    print(f"  ! Interia: do ręcznej weryfikacji autorstwa: {u}")
+                    continue
+                for k in ("title", "lead", "image", "date", "people"):
+                    if m.get(k):
+                        it[k] = m[k]
+                it["authorship_verified"] = True
+                it["needs_refresh"] = False
             items.append(it)
             have.add(u)
             added += 1
