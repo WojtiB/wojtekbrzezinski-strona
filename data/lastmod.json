@@ -1,11 +1,11 @@
 {
 "": {
-"hash": "7564362f2a4a20a2",
+"hash": "452c193ed9eb6c28",
 "lastmod": "2027-01-02"
 },
 "audio-i-wideo/": {
-"hash": "fcc2f6de5e49d0ef",
-"lastmod": "2026-12-28"
+"hash": "e51551e148df2fd6",
+"lastmod": "2027-01-02"
 },
 "audio-i-wideo/horyzont-zdarzen/": {
 "hash": "2b03280213d042fc",
@@ -16,7 +16,7 @@
 "lastmod": "2026-12-22"
 },
 "en/": {
-"hash": "b86db542e039d8c0",
+"hash": "bb9e7a60daf5600b",
 "lastmod": "2027-01-02"
 },
 "en/about/": {
@@ -24,8 +24,8 @@
 "lastmod": "2026-12-27"
 },
 "en/audio-video/": {
-"hash": "d0f17c0086ccecf8",
-"lastmod": "2026-12-28"
+"hash": "20c7d053b50b3b3c",
+"lastmod": "2027-01-02"
 },
 "en/audio-video/horyzont-zdarzen/": {
 "hash": "50bb3c617e564015",
@@ -64,7 +64,7 @@
 "lastmod": "2026-12-27"
 },
 "en/writing/": {
-"hash": "0b050ea227300074",
+"hash": "3a62251d9f5bd0d9",
 "lastmod": "2027-01-02"
 },
 "en/writing/0-003-sekundy-od-chwaly/": {
@@ -1179,10 +1179,6 @@
 "hash": "14b923f1e05d4c6c",
 "lastmod": "2026-12-27"
 },
-"en/writing/narzekaja-na-polskie-kino-maja-pewien-obiektywny-powod-oto-on/": {
-"hash": "045a6609271150de",
-"lastmod": "2027-01-02"
-},
 "en/writing/nasa-nowe-tropy-marsjanskiego-zycia/": {
 "hash": "7874c66eeea5e35c",
 "lastmod": "2026-12-27"
@@ -2256,7 +2252,7 @@
 "lastmod": "2026-12-27"
 },
 "teksty/": {
-"hash": "19adb7d8067d555d",
+"hash": "b82a482e0d3b8d26",
 "lastmod": "2027-01-02"
 },
 "teksty/0-003-sekundy-od-chwaly/": {
@@ -3370,10 +3366,6 @@
 "teksty/najwieksza-przygoda-w-dziejach/": {
 "hash": "97cea20b437a71f9",
 "lastmod": "2026-12-22"
-},
-"teksty/narzekaja-na-polskie-kino-maja-pewien-obiektywny-powod-oto-on/": {
-"hash": "bf2d41a84aa635a8",
-"lastmod": "2027-01-02"
 },
 "teksty/nasa-nowe-tropy-marsjanskiego-zycia/": {
 "hash": "b60aafc93635035e",

@@ -1,15 +1,12 @@
 {
- "started": "2027-01-02T05:56+00:00",
+ "started": "2027-01-02T10:33+00:00",
  "model": "gemini-flash-latest",
  "translated": 0,
  "incomplete": 0,
  "skipped_manual": 0,
- "problems": [
-  "https://tygodnik.interia.pl/tygodnik/news-narzekaja-na-polskie-kino-maja-pewien-obiektywny-powod-oto-o,nId,23594789…: id 0: brak/niepoprawny title_en",
-  "https://tygodnik.interia.pl/tygodnik/news-narzekaja-na-polskie-kino-maja-pewien-obiektywny-powod-oto-o,nId,23594789…: brak odpowiedzi dla id: [0]"
- ],
+ "problems": [],
  "stopped": "",
- "queued": 1,
+ "queued": 0,
  "endpoint": "generativelanguage.googleapis.com",
- "finished": "2027-01-02T05:56+00:00"
+ "finished": "2027-01-02T10:33+00:00"
 }
