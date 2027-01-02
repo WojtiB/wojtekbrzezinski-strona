@@ -67,6 +67,7 @@ series:
     episodes: []
     partners: []
 guest:
+  - { date: "2027-01-02", station: "TOK FM", title: "Co nam przyniósł 2026 rok w technologii i czego możemy spodziewać się w roku 2027?", note: { pl: "Rozmowa o technologii", en: "Radio interview" }, about_en: "The major technological developments of 2026 and what to expect in 2027.", url: "https://audycje.tokfm.pl/podcast/202727,Co-nam-przyniosl-2026-rok-w-technologii-i-czego-mozemy-spodziewac-sie-w-roku-2027" }
   # Gościnne wystąpienia w telewizji, radiu i podcastach (daty według publikacji nagrań).
   - { date: "2026-12-20", station: "TOK FM", title: "Czy człowiek przestał być najinteligentniejszą istotą na Ziemi?", note: { pl: "Niedzielny Poranek TOK FM, prow. Michał Tomasik", en: "Niedzielny Poranek TOK FM, host: Michał Tomasik" }, about_en: "Are humans still the most intelligent beings on Earth? A discussion about AI.", url: "https://audycje.tokfm.pl/podcast/202271,Czy-czlowiek-przestal-byc-najinteligentniejsza-istota-na-Ziemi" }
   - { date: "2026-11-15", station: "TVP World", language: en, title: "Europe held hostage by U.S. tech giants? A wake-up call for Brussels", note: { pl: "Rozmowa o awarii Microsoftu i suwerenności cyfrowej Europy", en: "Television interview" }, about_en: "The Microsoft outage, Europe’s dependence on US tech companies and the risks of replacing experienced workers with AI.", url: "https://www.youtube.com/watch?v=rwkiafIyan0" }
