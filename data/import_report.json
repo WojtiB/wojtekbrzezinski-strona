@@ -1,5 +1,5 @@
 {
- "started": "2027-01-01T06:09+00:00",
+ "started": "2027-01-02T05:55+00:00",
  "sources": [
   {
    "source": "tygodnik_powszechny",
@@ -38,9 +38,9 @@
   }
  ],
  "errors": 0,
- "finished": "2027-01-01T06:10+00:00",
- "count": 552,
- "added": 0,
- "new_ids": 0,
+ "finished": "2027-01-02T05:56+00:00",
+ "count": 553,
+ "added": 1,
+ "new_ids": 1,
  "moved": 0
 }
